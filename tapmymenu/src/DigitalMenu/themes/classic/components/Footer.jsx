@@ -1,9 +1,8 @@
 import React from "react";
+import PoweredBy from "../../shared/PoweredBy";
 
 export default function Footer({ owner }) {
   const { menu_owner_phone, menu_owner_name } = owner;
-  if (!menu_owner_phone && !menu_owner_name) return null;
-
   return (
     <footer className="dm-footer">
       <div className="dm-footer-divider" aria-hidden="true" />
@@ -15,6 +14,7 @@ export default function Footer({ owner }) {
           <a href={`tel:${menu_owner_phone}`}>{menu_owner_phone}</a>
         </p>
       ) : null}
+      <PoweredBy />
     </footer>
   );
 }

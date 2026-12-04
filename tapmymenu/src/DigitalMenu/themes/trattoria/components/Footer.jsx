@@ -1,5 +1,6 @@
 import React from "react";
 import { ReviewLinks } from "../../shared/menuKit";
+import PoweredBy from "../../shared/PoweredBy";
 
 // The reference's wooden serving-board sign with a handle, lettered with
 // the hours and phone; Wi-Fi, reviews and the legal line below.
@@ -34,6 +35,7 @@ export default function Footer({ owner, strings }) {
         © {new Date().getFullYear()}
         {name ? ` ${name}.` : ""} {strings.rights}
       </p>
+      <PoweredBy />
     </footer>
   );
 }

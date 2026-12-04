@@ -30,6 +30,7 @@ import TableButton from "./components/TableButton";
 import Toast from "./components/Toast";
 import Bursts from "./components/Bursts";
 import Blobs from "./components/Blobs";
+import PoweredBy from "../shared/PoweredBy";
 
 const getStrings = makeStrings({
   bg: {
@@ -319,6 +320,7 @@ export default function CraveTheme(props) {
           © {new Date().getFullYear()}
           {owner.menu_owner_name ? ` ${owner.menu_owner_name}.` : ""} {strings.rights}
         </p>
+        <PoweredBy />
       </footer>
 
       <Feed

@@ -1,0 +1,37 @@
+import React from "react";
+import { useOptionalAnalytics } from "../../core/Analytics";
+
+// Small "Powered by TapMyMenu" credit for the very bottom of every theme.
+// It inherits the theme's text colour and font, so it matches each design,
+// and stays quiet (small, faded) so it never competes with the venue's menu.
+// Opens tapmy.menu in a new tab so the guest keeps their place in the menu.
+
+const wrap = {
+  display: "block",
+  margin: "14px 0 0",
+  padding: 0,
+  fontSize: "11px",
+  lineHeight: 1.4,
+  letterSpacing: "0.04em",
+  opacity: 0.6,
+  textAlign: "center",
+};
+const link = { color: "inherit", textDecoration: "none", fontWeight: 600 };
+
+export default function PoweredBy({ className = "", style }) {
+  const track = useOptionalAnalytics(); // null outside the analytics provider (e.g. a preview)
+  return (
+    <p className={`tmm-powered ${className}`.trim()} style={{ ...wrap, ...style }} translate="no">
+      Powered by{" "}
+      <a
+        href="https://tapmy.menu/"
+        target="_blank"
+        rel="noopener"
+        style={link}
+        onClick={() => track && track("powered_by_click", window.location.pathname)}
+      >
+        TapMyMenu
+      </a>
+    </p>
+  );
+}

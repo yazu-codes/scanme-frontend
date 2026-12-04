@@ -1,6 +1,7 @@
 import React from "react";
 import { ReviewLinks } from "../../shared/menuKit";
 import { LadleDoodle } from "./Doodles";
+import PoweredBy from "../../shared/PoweredBy";
 
 // The reference's round badge with phone and hours, next to a chalk
 // ladle; Wi-Fi, reviews and the legal line under it.
@@ -38,6 +39,7 @@ export default function Footer({ owner, strings }) {
         © {new Date().getFullYear()}
         {name ? ` ${name}.` : ""} {strings.rights}
       </p>
+      <PoweredBy />
     </footer>
   );
 }
