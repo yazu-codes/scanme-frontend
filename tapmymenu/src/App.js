@@ -99,13 +99,17 @@ function ReviewRoute() {
  * Routes so every route component can call useAnalytics().
  */
 function TrackedRoutes() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const skipView = REDIRECT_ONLY.some((re) => re.test(pathname));
+  // "?preview=1": the menu is shown as a hover preview on tapmy.menu/clients.
+  // Those aren't guest visits, so nothing is recorded in the client's analytics.
+  const isPreview = new URLSearchParams(search).get("preview") === "1";
 
   return (
     <AnalyticsProvider
       clientId={ANALYTICS_CLIENT_ID}
       path={skipView ? null : pathname}
+      disabled={isPreview}
     >
       <Routes>
         {/* <Route path="/" element={<LandingPage locale="en" />} /> */}

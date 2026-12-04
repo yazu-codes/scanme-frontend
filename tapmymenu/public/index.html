@@ -792,6 +792,21 @@ html[lang="bg"] #tmm-landing [data-tmm-l="en"],html[lang="en"] #tmm-landing [dat
 #tmm-landing .tmm-foot-links a:hover{color:var(--tmm-gold-light)}
 #tmm-landing .tmm-foot-area{color:var(--tmm-muted);font-size:15px;margin-top:14px}
 @media (max-width:700px){#tmm-landing .tmm-foot-links{grid-template-columns:1fr 1fr}}
+
+/* ---------- header nav + explore cards ---------- */
+#tmm-landing .tmm-nav{display:flex;gap:22px;align-items:center}
+#tmm-landing .tmm-nav a{color:var(--tmm-muted);text-decoration:none;font-size:15px;font-weight:600}
+#tmm-landing .tmm-nav a:hover{color:var(--tmm-gold-light)}
+@media (max-width:900px){#tmm-landing .tmm-nav{display:none}}
+#tmm-landing .tmm-explore-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+#tmm-landing .tmm-explore-grid > span{display:block}
+#tmm-landing .tmm-ex{display:flex;flex-direction:column;gap:8px;height:100%;border:1px solid var(--tmm-line);border-radius:4px;padding:24px;text-decoration:none;color:var(--tmm-cream);background:rgba(35,27,22,.6);transition:border-color .2s,transform .2s}
+#tmm-landing .tmm-ex:hover{border-color:var(--tmm-gold);transform:translateY(-2px)}
+#tmm-landing .tmm-ex strong{font-family:var(--tmm-serif);font-size:25px;font-weight:600;line-height:1.1}
+#tmm-landing .tmm-ex small{color:var(--tmm-muted);font-size:15px;line-height:1.5}
+#tmm-landing .tmm-ex em{margin-top:auto;padding-top:8px;color:var(--tmm-gold-light);font-style:normal;font-weight:700;font-size:14px}
+@media (max-width:960px){#tmm-landing .tmm-explore-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){#tmm-landing .tmm-explore-grid{grid-template-columns:1fr}}
 </style>
 <script>if (!window.__TMM_LANDING__) document.getElementById("tmm-landing-css").remove();</script>
 </head>
@@ -804,6 +819,7 @@ html[lang="bg"] #tmm-landing [data-tmm-l="en"],html[lang="en"] #tmm-landing [dat
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a11 11 0 0 1 16 0M7.5 14.5a6 6 0 0 1 9 0" fill="none" stroke="#C9A45C" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="18.5" r="2" fill="#C9A45C"/></svg>
       Tap<b>My</b>Menu
     </a>
+    <nav class="tmm-nav" aria-label="Main"><span data-tmm-l="bg"><a href="/roomservice">Рум сървис</a></span><span data-tmm-l="en"><a href="/en/roomservice">Room service</a></span><span data-tmm-l="bg"><a href="/clients">Клиенти</a></span><span data-tmm-l="en"><a href="/en/clients">Clients</a></span><span data-tmm-l="bg"><a href="/prices">Цени</a></span><span data-tmm-l="en"><a href="/en/prices">Prices</a></span><span data-tmm-l="bg"><a href="/blog">Блог</a></span><span data-tmm-l="en"><a href="/blog">Blog</a></span></nav>
     <div class="tmm-bar-right">
       <div class="tmm-lang" role="group" aria-label="Език / Language">
         <a href="/" hreflang="bg" lang="bg" data-tmm-set-lang="bg">БГ</a>
@@ -1039,6 +1055,23 @@ html[lang="bg"] #tmm-landing [data-tmm-l="en"],html[lang="en"] #tmm-landing [dat
 </section>
 
 <!-- ================= FAQ ================= -->
+<!-- ================= EXPLORE (links to the content pages) ================= -->
+<section class="tmm-explore">
+  <div class="tmm-wrap">
+    <h2><span data-tmm-l="bg">Научете повече</span><span data-tmm-l="en">Learn more</span></h2>
+    <div class="tmm-explore-grid">
+      <span data-tmm-l="bg"><a class="tmm-ex" href="/roomservice"><strong>Рум сървис</strong><small>Гостите поръчват до стаята от телефона си, на своя език.</small><em>Научете повече →</em></a></span><span data-tmm-l="en"><a class="tmm-ex" href="/en/roomservice"><strong>Room service</strong><small>Guests order to their room from their own phone, in their language.</small><em>Learn more →</em></a></span>
+      <span data-tmm-l="bg"><a class="tmm-ex" href="/nfc-menu"><strong>NFC меню</strong><small>Едно докосване с телефона и менюто е отворено.</small><em>Научете повече →</em></a></span><span data-tmm-l="en"><a class="tmm-ex" href="/en/nfc-menu"><strong>NFC menu</strong><small>One tap with the phone and the menu is open.</small><em>Learn more →</em></a></span>
+      <span data-tmm-l="bg"><a class="tmm-ex" href="/qr-menu"><strong>QR меню</strong><small>Истинско меню за телефон, не PDF зад QR код.</small><em>Научете повече →</em></a></span><span data-tmm-l="en"><a class="tmm-ex" href="/en/qr-menu"><strong>QR code menu</strong><small>A real menu made for phones, not a PDF behind a QR code.</small><em>Learn more →</em></a></span>
+      <span data-tmm-l="bg"><a class="tmm-ex" href="/wooden-menus"><strong>Дървени и 3D менюта</strong><small>Гравирано дърво, 3D предмети и стикери по ваш дизайн.</small><em>Научете повече →</em></a></span><span data-tmm-l="en"><a class="tmm-ex" href="/en/wooden-menus"><strong>Wooden and 3D menus</strong><small>Engraved wood, 3D pieces and stickers made to your design.</small><em>Learn more →</em></a></span>
+      <span data-tmm-l="bg"><a class="tmm-ex" href="/restaurants"><strong>За ресторанти, кафенета и барове</strong><small>Меню на всеки език, цени за секунди и повече отзиви.</small><em>Научете повече →</em></a></span><span data-tmm-l="en"><a class="tmm-ex" href="/en/restaurants"><strong>For restaurants, cafés and bars</strong><small>Every language, prices in seconds and more reviews.</small><em>Learn more →</em></a></span>
+      <span data-tmm-l="bg"><a class="tmm-ex" href="/clients"><strong>Клиенти</strong><small>Разгледайте менютата на наши клиенти на живо.</small><em>Научете повече →</em></a></span><span data-tmm-l="en"><a class="tmm-ex" href="/en/clients"><strong>Clients</strong><small>Browse our clients' menus live.</small><em>Learn more →</em></a></span>
+      <span data-tmm-l="bg"><a class="tmm-ex" href="/prices"><strong>Цени</strong><small>Как се формира цената и какво е включено.</small><em>Научете повече →</em></a></span><span data-tmm-l="en"><a class="tmm-ex" href="/en/prices"><strong>Prices</strong><small>How pricing works and what's included.</small><em>Learn more →</em></a></span>
+      <span data-tmm-l="bg"><a class="tmm-ex" href="/blog"><strong>Блог</strong><small>Алергени, отзиви в Google, рум сървис и още.</small><em>Научете повече →</em></a></span><span data-tmm-l="en"><a class="tmm-ex" href="/blog"><strong>Blog (Bulgarian)</strong><small>Allergens, Google reviews, room service and more.</small><em>Learn more →</em></a></span>
+    </div>
+  </div>
+</section>
+
 <section class="tmm-faq">
   <div class="tmm-wrap tmm-faq-grid">
     <h2><span data-tmm-l="bg">Въпроси, които собствениците задават</span><span data-tmm-l="en">Questions owners ask</span></h2>
