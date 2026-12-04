@@ -1,5 +1,6 @@
 import React from "react";
 import { Contacts, ReviewLinks, hasContacts } from "../../shared/menuKit";
+import PoweredBy from "../../shared/PoweredBy";
 
 // A smoked-glass panel with hours, phone and Wi-Fi, then reviews.
 export default function Footer({ owner, strings }) {
@@ -20,6 +21,7 @@ export default function Footer({ owner, strings }) {
         © {new Date().getFullYear()}
         {name ? ` ${name}.` : ""} {strings.rights}
       </p>
+      <PoweredBy />
     </footer>
   );
 }

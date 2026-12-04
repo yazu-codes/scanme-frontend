@@ -1,6 +1,7 @@
 import React from "react";
 import { Contacts, ReviewLinks, hasContacts } from "./ContactBlocks";
 import { LanternOrnament } from "./Ornaments";
+import PoweredBy from "../../shared/PoweredBy";
 
 export default function Footer({ owner, strings }) {
   const name = owner.menu_owner_name || "";
@@ -18,6 +19,7 @@ export default function Footer({ owner, strings }) {
         © {year}
         {name ? ` ${name}.` : ""} {strings.rights}
       </p>
+      <PoweredBy />
     </footer>
   );
 }

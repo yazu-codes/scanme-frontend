@@ -287,7 +287,10 @@ function menuPage(slug, menu) {
   const count = groups.reduce((n, [, list]) => n + list.length, 0);
   const cats = groups.map(([c]) => c);
 
-  const title = `${name} – меню и цени`;
+  // Venue first (what people search for), brand last; shortened so Google doesn't cut it (~60 chars).
+  const title = [`${name} – меню и цени | TapMyMenu`, `${name} – меню | TapMyMenu`, `${name} – меню и цени`].find(
+    (t, i, all) => t.length <= 60 || i === all.length - 1
+  );
   const generated =
     `Менюто на ${name}` +
     (cats.length ? `: ${cats.slice(0, 4).join(", ")}${cats.length > 4 ? " и още" : ""}` : "") +

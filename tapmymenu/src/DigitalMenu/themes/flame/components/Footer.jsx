@@ -1,5 +1,6 @@
 import React from "react";
 import { Contacts, ReviewLinks, hasContacts } from "../../shared/menuKit";
+import PoweredBy from "../../shared/PoweredBy";
 
 export default function Footer({ owner, strings }) {
   const name = owner.menu_owner_name || "";
@@ -20,6 +21,7 @@ export default function Footer({ owner, strings }) {
         © {new Date().getFullYear()}
         {name ? ` ${name}.` : ""} {strings.rights}
       </p>
+      <PoweredBy />
     </footer>
   );
 }

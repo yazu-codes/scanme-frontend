@@ -1,5 +1,6 @@
 import React from "react";
 import { ReviewLinks } from "../../shared/menuKit";
+import PoweredBy from "../../shared/PoweredBy";
 
 // The reference's bottom strip: an accent band of labels (OPEN • VISIT
 // US • DELIVERY) over three dashed-ruled columns. Here: hours, Wi-Fi and
@@ -47,6 +48,7 @@ export default function InfoStrip({ owner, strings }) {
         © {new Date().getFullYear()}
         {name ? ` ${name}.` : ""} {strings.rights}
       </p>
+      <PoweredBy />
     </footer>
   );
 }

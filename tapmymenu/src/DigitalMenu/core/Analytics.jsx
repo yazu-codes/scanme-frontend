@@ -124,6 +124,11 @@ export function AnalyticsProvider({
  *   const track = useAnalytics();
  *   track("submit", "contact_form");
  */
+/** Like useAnalytics, but returns null outside <AnalyticsProvider> instead of throwing. */
+export function useOptionalAnalytics() {
+  return useContext(AnalyticsContext);
+}
+
 export function useAnalytics() {
   const track = useContext(AnalyticsContext);
   if (!track) {

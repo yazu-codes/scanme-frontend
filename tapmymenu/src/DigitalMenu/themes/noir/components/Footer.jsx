@@ -1,5 +1,6 @@
 import React from "react";
 import { Contacts, SocialLinks, hasContacts } from "./ContactBlocks";
+import PoweredBy from "../../shared/PoweredBy";
 
 export default function Footer({ owner, nodes, strings, onOpenCategory }) {
   const name = owner.menu_owner_name || "";
@@ -49,6 +50,7 @@ export default function Footer({ owner, nodes, strings, onOpenCategory }) {
       <p className="nr-footer-legal">
         © {year} {name}. {strings.rights}
       </p>
+      <PoweredBy />
     </footer>
   );
 }

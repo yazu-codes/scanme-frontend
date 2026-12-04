@@ -1,6 +1,7 @@
 import React from "react";
 import { ReviewLinks } from "../../shared/menuKit";
 import { CrossRow } from "./Stitches";
+import PoweredBy from "../../shared/PoweredBy";
 
 // The reference's stitched sign-off: phone and hours in the stitch face,
 // between rows of cross-stitches.
@@ -31,6 +32,7 @@ export default function Footer({ owner, strings }) {
         © {new Date().getFullYear()}
         {name ? ` ${name}.` : ""} {strings.rights}
       </p>
+      <PoweredBy />
     </footer>
   );
 }
