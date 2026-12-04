@@ -7,16 +7,16 @@
      To show the landing on more paths, add them to the list below.
      ============================================================ -->
 <script>
-  window.__TMM_LANDING__ = ["/", "/index.html"].includes(location.pathname.replace(/\/+$/, "") || "/");
+  // server.js serves "/" (Bulgarian) and "/en/" (English) as separate pages.
+  window.__TMM_LANDING__ = ["/", "/index.html", "/en"].includes(location.pathname.replace(/\/+$/, "") || "/");
   if (!window.__TMM_LANDING__) document.documentElement.classList.add("tmm-app");
 </script>
 <style>html.tmm-app #tmm-landing{display:none !important}html:not(.tmm-app) #root{display:none !important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <!-- ============================ SEO ============================ -->
-<title>TapMyMenu - NFC и QR дигитални менюта за хотели и ресторанти</title>
+<title>Дигитални NFC и QR менюта за хотели и ресторанти | TapMyMenu</title>
 <meta name="description" content="Дървени и 3D менюта с NFC и QR за хотели и ресторанти: меню на всеки език, рум сървис, AI асистент, отзиви и анализи. Безплатно посещение и дизайн.">
-<meta name="keywords" content="дигитално меню, NFC меню, QR меню, меню за хотел, меню за ресторант, рум сървис, електронно меню, дървено меню, digital menu, NFC menu, QR menu, hotel room service">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <script>if (!window.__TMM_LANDING__) document.querySelector('meta[name="robots"]').content = "noindex, nofollow";</script>
 <meta name="author" content="TapMyMenu">
@@ -26,14 +26,14 @@
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://tapmy.menu/">
 <link rel="alternate" hreflang="bg" href="https://tapmy.menu/">
-<link rel="alternate" hreflang="en" href="https://tapmy.menu/?lang=en">
+<link rel="alternate" hreflang="en" href="https://tapmy.menu/en/">
 <link rel="alternate" hreflang="x-default" href="https://tapmy.menu/">
 <link rel="alternate" type="text/plain" href="https://tapmy.menu/llms.txt" title="LLM summary">
 
 <!-- Social sharing (Facebook, Viber, LinkedIn, WhatsApp, X) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TapMyMenu">
-<meta property="og:title" content="TapMyMenu - NFC и QR дигитални менюта за хотели и ресторанти">
+<meta property="og:title" content="Дигитални NFC и QR менюта за хотели и ресторанти | TapMyMenu">
 <meta property="og:description" content="Дървени и 3D менюта с NFC и QR за хотели и ресторанти: меню на всеки език, рум сървис, AI асистент, отзиви и анализи. Безплатно посещение и дизайн.">
 <meta property="og:url" content="https://tapmy.menu/">
 <meta property="og:image" content="https://tapmy.menu/og-image.png">
@@ -45,7 +45,7 @@
 <meta property="og:locale" content="bg_BG">
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TapMyMenu - NFC и QR дигитални менюта за хотели и ресторанти">
+<meta name="twitter:title" content="Дигитални NFC и QR менюта за хотели и ресторанти | TapMyMenu">
 <meta name="twitter:description" content="Дървени и 3D менюта с NFC и QR за хотели и ресторанти: меню на всеки език, рум сървис, AI асистент, отзиви и анализи. Безплатно посещение и дизайн.">
 <meta name="twitter:image" content="https://tapmy.menu/og-image.png">
 <meta name="twitter:image:alt" content="Дървено NFC меню TapMyMenu на маса в хотел">
@@ -56,7 +56,7 @@
 <link rel="manifest" href="%PUBLIC_URL%/manifest.json">
 
 <!-- Structured data for Google and AI assistants -->
-<script type="application/ld+json">
+<script type="application/ld+json" data-tmm-lang="bg">
 {
  "@context": "https://schema.org",
  "@graph": [
@@ -75,6 +75,10 @@
    "description": "TapMyMenu прави дървени и 3D дигитални менюта с NFC и QR за хотели и ресторанти, заедно със софтуер за рум сървис, AI асистент, отзиви и анализи.",
    "email": "office@tapmy.menu",
    "telephone": "+359878780915",
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "BG"
+   },
    "areaServed": {
     "@type": "Country",
     "name": "Bulgaria"
@@ -280,6 +284,234 @@
  ]
 }
 </script>
+<script type="application/ld+json" data-tmm-lang="en">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://tapmy.menu/#organization",
+   "name": "TapMyMenu",
+   "url": "https://tapmy.menu/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://tapmy.menu/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "image": "https://tapmy.menu/og-image.png",
+   "description": "TapMyMenu makes wooden and 3D-printed NFC and QR digital menus for hotels and restaurants across Bulgaria, together with room-service ordering, an AI assistant, reviews and analytics.",
+   "email": "office@tapmy.menu",
+   "telephone": "+359878780915",
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "BG"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Bulgaria"
+   },
+   "knowsLanguage": [
+    "bg",
+    "en"
+   ],
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "contactType": "sales",
+     "telephone": "+359878780915",
+     "email": "office@tapmy.menu",
+     "areaServed": "BG",
+     "availableLanguage": [
+      "Bulgarian",
+      "English"
+     ]
+    }
+   ],
+   "sameAs": []
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://tapmy.menu/#website",
+   "url": "https://tapmy.menu/",
+   "name": "TapMyMenu",
+   "publisher": {
+    "@id": "https://tapmy.menu/#organization"
+   },
+   "inLanguage": [
+    "bg",
+    "en"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://tapmy.menu/en/#webpage",
+   "url": "https://tapmy.menu/en/",
+   "name": "Digital NFC & QR Menus for Hotels & Restaurants | TapMyMenu",
+   "description": "Wooden and 3D NFC/QR menus made in your hotel's style. Room service orders from the guest's phone, menus in every language, reviews and analytics. Free visit.",
+   "isPartOf": {
+    "@id": "https://tapmy.menu/#website"
+   },
+   "about": {
+    "@id": "https://tapmy.menu/#organization"
+   },
+   "mainEntity": {
+    "@id": "https://tapmy.menu/en/#service"
+   },
+   "inLanguage": "en",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://tapmy.menu/og-image.png",
+    "width": 1200,
+    "height": 630
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://tapmy.menu/en/#service",
+   "name": "Digital NFC and QR menus for hotels and restaurants",
+   "serviceType": "Digital NFC and QR menus and room service for hotels and restaurants",
+   "provider": {
+    "@id": "https://tapmy.menu/#organization"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Bulgaria"
+   },
+   "audience": {
+    "@type": "BusinessAudience",
+    "audienceType": "Hotels and restaurants"
+   },
+   "description": "Physical NFC and QR menus made to the venue's design, plus software: menus in every language, room service, an AI assistant, reviews and analytics. A one-off production price and a monthly subscription with 7-day support. Production takes about 2 business weeks after the design is approved.",
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "TapMyMenu",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Wooden tablet with NFC and QR",
+       "description": "Engraved to the venue's design, for tables and rooms."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "3D-printed piece with NFC",
+       "description": "A shape that fits the venue's brand, with a built-in NFC chip."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "NFC sticker",
+       "description": "Discreet sticker for the bar, reception or spa."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Digital menu in every language",
+       "description": "Menu with photos, descriptions and allergens, always up to date."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Room service",
+       "description": "Guests order food to their room from their phone."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "AI assistant",
+       "description": "Answers guests' questions, trained only on the venue's own information."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Review system",
+       "description": "Links every review platform in a single tap."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Analytics and control panel",
+       "description": "Clicks per dish, how the menu was opened (NFC, QR, link), menu changes at any time."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://tapmy.menu/en/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much does it cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A one-off price for producing the physical menus, plus a monthly subscription that includes the control panel and 7-day support. The exact price depends on your number of tables and rooms - you'll get it at the visit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do guests need to download an app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. They tap their phone or scan the QR code and the menu opens in the browser."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if a guest's phone has no NFC?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every menu also has a QR code, and it can be opened with a direct link too."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many languages do you support?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "All of them. The menu shows in the guest's language."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I change the menu myself?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. From the control panel you change dishes, prices, photos and availability at any time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if something stops working?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Our support works 7 days a week, including during your season."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
@@ -329,8 +561,8 @@ html[lang="bg"] #tmm-landing [data-tmm-l="en"],html[lang="en"] #tmm-landing [dat
 #tmm-landing .tmm-logo b{color:var(--tmm-gold);font-weight:600}
 #tmm-landing .tmm-bar-right{display:flex;align-items:center;gap:14px}
 #tmm-landing .tmm-lang{display:flex;border:1px solid var(--tmm-line);border-radius:999px;padding:3px}
-#tmm-landing .tmm-lang button{background:none;border:0;color:var(--tmm-muted);font:600 13px var(--tmm-sans);padding:6px 11px;border-radius:999px;cursor:pointer}
-#tmm-landing .tmm-lang button[aria-pressed="true"]{background:var(--tmm-gold);color:var(--tmm-espresso)}
+#tmm-landing .tmm-lang a{text-decoration:none;background:none;border:0;color:var(--tmm-muted);font:600 13px var(--tmm-sans);padding:6px 11px;border-radius:999px;cursor:pointer}
+#tmm-landing .tmm-lang a[aria-current="page"]{background:var(--tmm-gold);color:var(--tmm-espresso)}
 #tmm-landing .tmm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--tmm-gold);color:var(--tmm-espresso);font:700 16px var(--tmm-sans);text-decoration:none;padding:15px 26px;border-radius:3px;border:1px solid var(--tmm-gold);cursor:pointer;transition:background .2s}
 #tmm-landing .tmm-btn:hover{background:var(--tmm-gold-light)}
 #tmm-landing .tmm-btn.tmm-ghost{background:transparent;color:var(--tmm-cream);border-color:var(--tmm-line)}
@@ -342,7 +574,8 @@ html[lang="bg"] #tmm-landing [data-tmm-l="en"],html[lang="en"] #tmm-landing [dat
 #tmm-landing .tmm-hero{padding:88px 0 104px;position:relative;overflow:hidden}
 #tmm-landing .tmm-hero::before{content:"";position:absolute;inset:auto -10% -40% 30%;height:70%;background:radial-gradient(ellipse at center,rgba(201,164,92,.13),transparent 65%);pointer-events:none}
 #tmm-landing .tmm-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-#tmm-landing .tmm-hero h1{font-size:clamp(42px,5.2vw,70px);max-width:14ch}
+#tmm-landing .tmm-hero .tmm-display{font-family:var(--tmm-serif);font-weight:600;line-height:1.08;letter-spacing:-.005em;font-size:clamp(42px,5.2vw,70px);max-width:14ch;margin-top:14px}
+#tmm-landing .tmm-hero h1.tmm-kicker{font-family:var(--tmm-sans);font-size:15px;font-weight:700;line-height:1.4;letter-spacing:.02em;color:var(--tmm-gold);max-width:52ch}
 #tmm-landing .tmm-hero .tmm-lead{margin-top:26px}
 #tmm-landing .tmm-hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 #tmm-landing .tmm-hero-note{margin-top:18px;color:var(--tmm-muted);font-size:15px;max-width:44ch}
@@ -556,8 +789,8 @@ html[lang="bg"] #tmm-landing [data-tmm-l="en"],html[lang="en"] #tmm-landing [dat
     </a>
     <div class="tmm-bar-right">
       <div class="tmm-lang" role="group" aria-label="Език / Language">
-        <button type="button" data-tmm-set-lang="bg" aria-pressed="true">БГ</button>
-        <button type="button" data-tmm-set-lang="en" aria-pressed="false">EN</button>
+        <a href="/" hreflang="bg" lang="bg" data-tmm-set-lang="bg">БГ</a>
+        <a href="/en/" hreflang="en" lang="en" data-tmm-set-lang="en">EN</a>
       </div>
       <a class="tmm-btn tmm-small" href="#tmm-book"><span data-tmm-l="bg">Запазете посещение</span><span data-tmm-l="en">Book a visit</span></a>
     </div>
@@ -570,10 +803,14 @@ html[lang="bg"] #tmm-landing [data-tmm-l="en"],html[lang="en"] #tmm-landing [dat
 <section class="tmm-hero">
   <div class="tmm-wrap tmm-hero-grid">
     <div>
-      <h1>
+      <h1 class="tmm-kicker">
+        <span data-tmm-l="bg">Дигитални NFC и QR менюта за хотели и ресторанти</span>
+        <span data-tmm-l="en">Digital NFC and QR menus for hotels and restaurants</span>
+      </h1>
+      <p class="tmm-display">
         <span data-tmm-l="bg">Менюто, което продава - на масата и в стаята.</span>
         <span data-tmm-l="en">The menu that sells - at the table and in the room.</span>
-      </h1>
+      </p>
       <p class="tmm-lead">
         <span data-tmm-l="bg">Дървени и 3D менюта с NFC и QR за хотели с ресторант. Гостите разглеждат, поръчват рум сървис и ви оставят отзив - на своя език, от своя телефон.</span>
         <span data-tmm-l="en">Wooden and 3D NFC and QR menus for hotels with a restaurant. Guests browse, order room service and leave you a review - in their own language, on their own phone.</span>
@@ -846,20 +1083,19 @@ const CONFIG = {
 
 /* ---------- language ---------- */
 const root = document.documentElement;
+// The address decides the language: "/" is Bulgarian, "/en/" is English.
+// server.js already sends each page in its own language (title, meta tags,
+// text); this only keeps the switch and the phone demo in step, and makes
+// "/en" work the same way under the local dev server.
+const PAGE_LANG = /^\/en(\/|$)/.test(location.pathname) ? "en" : "bg";
 function setLang(l){
   root.lang = l;
-  document.querySelectorAll("[data-tmm-set-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tmmSetLang === l)));
-  document.title = l === "bg" ? "TapMyMenu - NFC и QR дигитални менюта за хотели и ресторанти" : "TapMyMenu - NFC and QR digital menus for hotels and restaurants";
-  const desc = l === "bg" ? "Дървени и 3D менюта с NFC и QR за хотели и ресторанти: меню на всеки език, рум сървис, AI асистент, отзиви и анализи. Безплатно посещение и дизайн." : "Wooden and 3D NFC and QR menus for hotels and restaurants: menus in every language, room service, an AI assistant, reviews and analytics. Free visit and design.";
-  document.querySelector('meta[name="description"]').content = desc;
-  document.querySelector('meta[property="og:description"]').content = desc;
-  document.querySelector('meta[property="og:title"]').content = document.title;
-  document.querySelector('link[rel="canonical"]').href = l === "en" ? "https://tapmy.menu/?lang=en" : "https://tapmy.menu/";
-  try { const u = new URL(location.href); if (l === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang"); history.replaceState(null, "", u); } catch(e) {}
-  try { localStorage.setItem("tmm-lang", l); } catch(e) {}
+  document.querySelectorAll("[data-tmm-set-lang]").forEach(b => {
+    if (b.dataset.tmmSetLang === l) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
   renderScreen(true);
 }
-document.querySelectorAll("[data-tmm-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.tmmSetLang)));
 
 /* ---------- phone screen: one language cycle ---------- */
 const SCREEN = [
@@ -996,10 +1232,7 @@ document.getElementById("tmm-lnkEmail").href = "mailto:" + CONFIG.email;
 document.getElementById("tmm-lnkEmail").textContent = CONFIG.email;
 
 /* ---------- start ---------- */
-let saved = null;
-try { saved = localStorage.getItem("tmm-lang"); } catch(e) {}
-const urlLang = new URLSearchParams(location.search).get("lang");
-setLang(urlLang === "en" || urlLang === "bg" ? urlLang : (saved === "en" ? "en" : "bg"));
+setLang(PAGE_LANG);
 updateBooking();
 window.addEventListener("load", () => setTimeout(playCycle, 700));
 }

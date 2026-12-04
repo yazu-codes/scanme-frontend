@@ -4,14 +4,14 @@
     <loc>https://tapmy.menu/</loc>
     <lastmod>2026-09-29</lastmod>
     <xhtml:link rel="alternate" hreflang="bg" href="https://tapmy.menu/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tapmy.menu/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tapmy.menu/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tapmy.menu/"/>
   </url>
   <url>
-    <loc>https://tapmy.menu/?lang=en</loc>
+    <loc>https://tapmy.menu/en/</loc>
     <lastmod>2026-09-29</lastmod>
     <xhtml:link rel="alternate" hreflang="bg" href="https://tapmy.menu/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tapmy.menu/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tapmy.menu/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tapmy.menu/"/>
   </url>
 </urlset>
