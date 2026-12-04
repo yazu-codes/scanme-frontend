@@ -44,12 +44,10 @@ async function loadClients(getOwners, getMenu) {
 const STR = {
   bg: {
     title: "Клиенти – ресторанти и хотели с дигитално меню | TapMyMenu",
-    description: (n) =>
-      `${n} ресторанта, бара, кафенета и хотела в България работят с дигитално NFC и QR меню от TapMyMenu. Разгледайте менютата им на живо.`,
+    description: "Ресторанти, барове, кафенета и хотели в цяла България работят с дигитално NFC и QR меню от TapMyMenu. Разгледайте менютата им на живо.",
     h1: "Нашите клиенти",
     lead: "Ресторанти, барове, механи, кафенета и хотели, които вече работят с TapMyMenu. Отворете менюто на всеки от тях – точно както го виждат гостите им.",
-    venues: "обекта с дигитално меню",
-    dishes: "позиции в менютата",
+    venues: "хотела и ресторанта с дигитално меню",
     langs: "езика за всеки гост",
     langsVal: "Всички",
     items: "позиции",
@@ -61,12 +59,10 @@ const STR = {
   },
   en: {
     title: "Clients - Restaurants and Hotels with Digital Menus | TapMyMenu",
-    description: (n) =>
-      `${n} restaurants, bars, cafés and hotels in Bulgaria use a TapMyMenu NFC and QR digital menu. Browse their live menus.`,
+    description: "Restaurants, bars, cafés and hotels across Bulgaria use a TapMyMenu NFC and QR digital menu. Browse their live menus.",
     h1: "Our clients",
     lead: "Restaurants, bars, taverns, cafés and hotels already working with TapMyMenu. Open any of their menus - exactly as their guests see it.",
-    venues: "venues with a digital menu",
-    dishes: "items on their menus",
+    venues: "hotels and restaurants with a digital menu",
     langs: "languages for every guest",
     langsVal: "All",
     items: "items",
@@ -81,7 +77,6 @@ const STR = {
 function clientsPage(lang, clients) {
   const s = STR[lang];
   const shown = clients.filter((c) => c.name);
-  const totalItems = shown.reduce((n, c) => n + (c.stats ? c.stats.items : 0), 0);
 
   const cards = shown
     .map((c) => {
@@ -119,15 +114,15 @@ function clientsPage(lang, clients) {
   const stats =
     shown.length > 0
       ? '<div class="tmm-stats">' +
-        `<div><strong>${shown.length}</strong><span>${esc(s.venues)}</span></div>` +
-        (totalItems ? `<div><strong>${totalItems.toLocaleString(lang === "en" ? "en-GB" : "bg-BG")}</strong><span>${esc(s.dishes)}</span></div>` : "") +
+        // Same "25+" as the homepage: not every client is in the API's /yumm list.
+        `<div><strong>25+</strong><span>${esc(s.venues)}</span></div>` +
         `<div><strong>${esc(s.langsVal)}</strong><span>${esc(s.langs)}</span></div>` +
         "</div>"
       : "";
 
   return {
     title: s.title,
-    description: s.description(shown.length || (lang === "en" ? "Many" : "Много")),
+    description: s.description,
     h1: s.h1,
     lead: s.lead,
     meta: stats,
@@ -138,7 +133,6 @@ function clientsPage(lang, clients) {
           {
             "@type": "ItemList",
             name: s.h1,
-            numberOfItems: shown.length,
             itemListElement: shown.map((c, i) => ({
               "@type": "ListItem",
               position: i + 1,

@@ -471,7 +471,7 @@ const PAGES = {
 <h2>Как изглежда за госта</h2>
 <p>Гостът докосва <a href="/wooden-menus">дървения таблет</a> на масата или сканира QR кода. Менюто се отваря в браузъра на телефона, на неговия език, подредено по категории, със снимки и цени. Избира, преди сервитьорът да дойде, а масата се обслужва по-бързо.</p>
 <h2>Дизайн, който пасва на заведението</h2>
-<p>Менюто не изглежда като шаблон. Имаме над десет различни дизайна – от класически и минималистични до тъмни, ретро и игриви – и ги настройваме с вашите цветове и шрифт. Разгледайте <a href="/clients">менютата на наши клиенти</a>: ресторанти, барове, механи, пицарии и сладкарници.</p>
+<p>Менюто не изглежда като шаблон. Имаме десетки дизайна – от класически и минималистични до тъмни, ретро и игриви – и ги настройваме с вашите цветове и шрифт. Разгледайте <a href="/clients">менютата на наши клиенти</a>: ресторанти, барове, механи, пицарии и сладкарници.</p>
 <h2>Какво получавате</h2>
 <ul>
 <li><strong>Меню на всеки език</strong> – автоматично на езика на телефона на госта</li>
@@ -512,7 +512,7 @@ const PAGES = {
 <h2>What the guest sees</h2>
 <p>The guest taps the <a href="/en/wooden-menus">wooden tablet</a> on the table or scans the QR code. The menu opens in the phone's browser, in their language, sorted by category, with photos and prices. They decide before the waiter arrives, and tables turn faster.</p>
 <h2>A design that fits your venue</h2>
-<p>The menu doesn't look like a template. We have more than ten different designs - from classic and minimal to dark, retro and playful - and set them up with your colours and font. Browse <a href="/en/clients">our clients' menus</a>: restaurants, bars, taverns, pizzerias and cake shops.</p>
+<p>The menu doesn't look like a template. We have dozens of designs - from classic and minimal to dark, retro and playful - and set them up with your colours and font. Browse <a href="/en/clients">our clients' menus</a>: restaurants, bars, taverns, pizzerias and cake shops.</p>
 <h2>What you get</h2>
 <ul>
 <li><strong>A menu in every language</strong> - automatically in the language of the guest's phone</li>
