@@ -285,7 +285,7 @@ function menuPage(slug, menu) {
   const generated =
     `Менюто на ${name}` +
     (cats.length ? `: ${cats.slice(0, 4).join(", ")}${cats.length > 4 ? " и още" : ""}` : "") +
-    `. ${count} позиции с цени – на вашия език, без приложение.`;
+    `. ${count} предложения с цени – на вашия език, без приложение.`;
   const description = truncate(slogan ? `${slogan.replace(/[\s.!…]+$/u, "")}. ${generated}` : generated, 160);
 
   const venueId = `${url}#venue`;
