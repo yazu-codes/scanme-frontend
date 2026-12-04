@@ -26,7 +26,7 @@ export default function PoweredBy({ className = "", style }) {
       <a
         href="https://tapmy.menu/"
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         style={link}
         onClick={() => track && track("powered_by_click", window.location.pathname)}
       >
