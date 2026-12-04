@@ -74,6 +74,72 @@ const STR = {
   },
 };
 
+// Live menu preview shown next to a card on hover (mouse devices only).
+const PREVIEW = `
+<div class="tmm-preview" id="tmm-preview" hidden aria-hidden="true">
+<div class="tmm-preview-phone"><span class="tmm-preview-loading">…</span><iframe title="" tabindex="-1" loading="eager"></iframe></div>
+<p class="tmm-preview-name"></p>
+</div>
+<script>
+/* Hover preview: on devices with a mouse, resting on a client card for a moment
+   shows that venue's live menu in a phone frame next to the card. The menu loads
+   with ?preview=1, so it is not counted in the venue's analytics. Touch devices
+   just follow the link. */
+(function () {
+  if (!window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  var panel = document.getElementById("tmm-preview");
+  var phone = panel.querySelector(".tmm-preview-phone");
+  var frame = panel.querySelector("iframe");
+  var name = panel.querySelector(".tmm-preview-name");
+  var showT = 0, hideT = 0, current = "";
+  var PHONE_W = 375; // the menu is laid out at a real phone width, then scaled down
+  function size() {
+    var h = Math.min(640, innerHeight - 70), w = Math.round(h / 2.05), k = w / PHONE_W;
+    phone.style.width = w + "px"; phone.style.height = h + "px";
+    frame.style.width = PHONE_W + "px"; frame.style.height = Math.round(h / k) + "px";
+    frame.style.transform = "scale(" + k + ")";
+    return { w: w, h: h + 34 };
+  }
+  function place(card) {
+    var s = size(), r = card.getBoundingClientRect(), gap = 18;
+    var left = r.right + gap + s.w < innerWidth - 8 ? r.right + gap : r.left - gap - s.w > 8 ? r.left - gap - s.w : Math.max(8, (innerWidth - s.w) / 2);
+    var top = Math.min(Math.max(8, r.top + r.height / 2 - s.h / 2), innerHeight - s.h - 8);
+    panel.style.left = left + "px"; panel.style.top = top + "px";
+  }
+  function show(card) {
+    var href = card.getAttribute("href");
+    if (current !== href) {
+      current = href;
+      panel.classList.remove("loaded");
+      frame.src = href + "?preview=1";
+      frame.title = card.getAttribute("data-name") || "";
+      name.textContent = card.getAttribute("data-name") || "";
+    }
+    place(card);
+    panel.hidden = false;
+    requestAnimationFrame(function () { panel.classList.add("on"); });
+  }
+  function hide() {
+    panel.classList.remove("on");
+    hideT = setTimeout(function () { panel.hidden = true; }, 180);
+  }
+  frame.addEventListener("load", function () { panel.classList.add("loaded"); });
+  Array.prototype.forEach.call(document.querySelectorAll(".tmm-client"), function (card) {
+    card.addEventListener("mouseenter", function () {
+      clearTimeout(hideT); clearTimeout(showT);
+      showT = setTimeout(function () { show(card); }, 280);
+    });
+    card.addEventListener("mouseleave", function () {
+      clearTimeout(showT);
+      hideT = setTimeout(hide, 220);
+    });
+  });
+  panel.addEventListener("mouseenter", function () { clearTimeout(hideT); });
+  panel.addEventListener("mouseleave", function () { hideT = setTimeout(hide, 220); });
+  addEventListener("scroll", function () { if (!panel.hidden) { clearTimeout(showT); hide(); } }, { passive: true });
+})();
+</script>`;
+
 function clientsPage(lang, clients) {
   const s = STR[lang];
   const shown = clients.filter((c) => c.name);
@@ -86,7 +152,7 @@ function clientsPage(lang, clients) {
       const stats = c.stats && c.stats.items ? `${c.stats.items} ${s.items} · ${c.stats.cats.length} ${s.cats}` : "";
       const catsLine = c.stats && c.stats.cats.length ? c.stats.cats.slice(0, 4).join(", ") + (c.stats.cats.length > 4 ? "…" : "") : "";
       return (
-        `<a class="tmm-client" href="/${encodeURIComponent(c.slug)}">` +
+        `<a class="tmm-client" href="/${encodeURIComponent(c.slug)}" data-name="${esc(c.name)}">` +
         '<div class="tmm-client-cover">' +
         (c.cover ? `<img class="tmm-cover" src="${esc(c.cover)}" alt="${esc(c.name)}" loading="lazy" decoding="async">` : "") +
         (c.logo ? `<span class="tmm-client-logo"><img src="${esc(c.logo)}" alt="${esc(c.name)} logo" loading="lazy" decoding="async"></span>` : "") +
@@ -109,7 +175,8 @@ function clientsPage(lang, clients) {
     (shown.length
       ? `<div class="tmm-clients">${cards}</div>`
       : `<p class="tmm-lead">${esc(s.empty)}</p>`) +
-    "</div></section>";
+    "</div></section>" +
+    (shown.length ? PREVIEW : "");
 
   const stats =
     shown.length > 0

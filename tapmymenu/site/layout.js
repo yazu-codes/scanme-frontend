@@ -41,7 +41,6 @@ const T = {
       ["/restaurants", "Дигитално меню за ресторант"],
     ],
     companyLinks: [
-      ["/", "Начало"],
       ["/clients", "Клиенти"],
       ["/prices", "Цени"],
       ["/blog", "Блог"],
@@ -49,6 +48,7 @@ const T = {
     phone: "Телефон",
     message: "Пишете ни",
     area: "Работим с хотели и ресторанти в цяла България.",
+    where: "Къде работим",
     eik: "ЕИК",
     ctaTitle: "Вижте го на живо във вашия обект",
     ctaText: "Идваме с мостри и готов дизайн на вашето меню. Безплатно, около 30 минути, без ангажимент.",
@@ -78,7 +78,6 @@ const T = {
       ["/en/restaurants", "Digital menu for restaurants"],
     ],
     companyLinks: [
-      ["/en/", "Home"],
       ["/en/clients", "Clients"],
       ["/en/prices", "Prices"],
       ["/blog", "Blog (Bulgarian)"],
@@ -86,6 +85,7 @@ const T = {
     phone: "Phone",
     message: "Message us",
     area: "We work with hotels and restaurants across Bulgaria.",
+    where: "Where we work",
     eik: "Company ID",
     ctaTitle: "See it live at your venue",
     ctaText: "We come with samples and a ready design of your menu. Free, about 30 minutes, no commitment.",
@@ -133,13 +133,11 @@ const PAGE_CSS = `
 #tmm-landing .tmm-card p{color:var(--tmm-muted);font-size:15.5px}
 #tmm-landing .tmm-card a{color:var(--tmm-gold-light)}
 @media (max-width:900px){#tmm-landing .tmm-grid3{grid-template-columns:1fr}}
-#tmm-landing .tmm-faq-block{padding:72px 0;background:var(--tmm-charcoal);margin-top:56px}
-#tmm-landing .tmm-faq-block h2{margin-bottom:28px}
 #tmm-landing .tmm-cta-band{padding:80px 0;text-align:left}
 #tmm-landing .tmm-cta-band .tmm-cta-box{border:1px solid var(--tmm-gold);border-radius:4px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(201,164,92,.10),transparent 60%)}
 #tmm-landing .tmm-cta-band h2{font-size:clamp(30px,3.4vw,42px);max-width:22ch}
 #tmm-landing .tmm-cta-band p{color:var(--tmm-muted);margin-top:10px;max-width:52ch}
-#tmm-landing .tmm-related{padding:0 0 72px}
+#tmm-landing .tmm-related{padding:64px 0 0}
 #tmm-landing .tmm-related h2{font-size:30px;margin-bottom:20px}
 #tmm-landing .tmm-related ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
 #tmm-landing .tmm-related a{display:inline-block;border:1px solid var(--tmm-line);border-radius:999px;padding:10px 18px;color:var(--tmm-cream);text-decoration:none;font-size:15px}
@@ -148,17 +146,7 @@ const PAGE_CSS = `
 #tmm-landing .tmm-nav a{color:var(--tmm-muted);text-decoration:none;font-size:15px;font-weight:600}
 #tmm-landing .tmm-nav a:hover,#tmm-landing .tmm-nav a[aria-current="page"]{color:var(--tmm-gold-light)}
 @media (max-width:900px){#tmm-landing .tmm-nav{display:none}}
-#tmm-landing .tmm-foot-cols{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.3fr;gap:40px;align-items:start}
-#tmm-landing .tmm-foot-cols h3{font-family:var(--tmm-sans);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tmm-gold);margin-bottom:14px}
-#tmm-landing .tmm-foot-cols ul{list-style:none}
-#tmm-landing .tmm-foot-cols li{margin-top:8px}
-#tmm-landing .tmm-foot-cols a{color:var(--tmm-cream);text-decoration:none;font-size:15px}
-#tmm-landing .tmm-foot-cols a:hover{color:var(--tmm-gold-light)}
-#tmm-landing .tmm-foot-cols p{color:var(--tmm-muted);font-size:15px;margin-top:12px}
-@media (max-width:860px){#tmm-landing .tmm-foot-cols{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){#tmm-landing .tmm-foot-cols{grid-template-columns:1fr}}
-#tmm-landing footer{padding:64px 0 40px;border-top:1px solid var(--tmm-line)}
-/* clients */
+@media (max-width:860px){@media (max-width:520px){/* clients */
 #tmm-landing .tmm-clients{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
 @media (max-width:960px){#tmm-landing .tmm-clients{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){#tmm-landing .tmm-clients{grid-template-columns:1fr}}
@@ -177,11 +165,22 @@ const PAGE_CSS = `
 #tmm-landing .tmm-stats{display:flex;gap:48px;flex-wrap:wrap;margin-top:34px}
 #tmm-landing .tmm-stats strong{display:block;font-family:var(--tmm-serif);font-size:48px;color:var(--tmm-gold);line-height:1}
 #tmm-landing .tmm-stats span{color:var(--tmm-muted);font-size:15px}
+
+/* hover preview of a client's live menu */
+#tmm-landing .tmm-preview{position:fixed;z-index:50;opacity:0;transform:translateY(6px) scale(.98);transition:opacity .18s,transform .18s;pointer-events:auto}
+#tmm-landing .tmm-preview[hidden]{display:none}
+#tmm-landing .tmm-preview.on{opacity:1;transform:none}
+#tmm-landing .tmm-preview-phone{position:relative;overflow:hidden;border-radius:28px;background:#0e0b09;border:8px solid #0e0b09;box-shadow:0 30px 60px -20px rgba(0,0,0,.85),0 0 0 1px rgba(227,201,142,.25)}
+#tmm-landing .tmm-preview-phone iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff;opacity:0;transition:opacity .2s}
+#tmm-landing .tmm-preview.loaded .tmm-preview-phone iframe{opacity:1}
+#tmm-landing .tmm-preview-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--tmm-gold);font-size:28px;letter-spacing:.2em;animation:tmmPulse 1s infinite alternate}
+@keyframes tmmPulse{from{opacity:.3}to{opacity:1}}
+#tmm-landing .tmm-preview-name{margin:10px auto 0;width:max-content;max-width:100%;padding:5px 12px;border-radius:999px;background:var(--tmm-espresso);border:1px solid var(--tmm-line);color:var(--tmm-cream);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* blog */
 #tmm-landing .tmm-posts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 @media (max-width:760px){#tmm-landing .tmm-posts{grid-template-columns:1fr}}
-#tmm-landing .tmm-post{border:1px solid var(--tmm-line);border-radius:4px;padding:28px;text-decoration:none;color:var(--tmm-cream);display:flex;flex-direction:column;gap:10px;background:rgba(35,27,22,.6);transition:border-color .2s}
-#tmm-landing .tmm-post:hover{border-color:var(--tmm-gold)}
+#tmm-landing .tmm-post{border:1px solid var(--tmm-line);border-radius:4px;padding:28px;text-decoration:none;color:var(--tmm-cream);display:flex;flex-direction:column;gap:10px;background:rgba(35,27,22,.6);transition:border-color .2s,transform .2s}
+#tmm-landing .tmm-post:hover{border-color:var(--tmm-gold);transform:translateY(-2px)}
 #tmm-landing .tmm-post h2{font-size:28px;max-width:none}
 #tmm-landing .tmm-post p{color:var(--tmm-muted);font-size:15.5px}
 #tmm-landing .tmm-post small{color:var(--tmm-gold);font-size:13px;font-weight:700}
@@ -209,9 +208,9 @@ function breadcrumbLd(items) {
 function faqHtml(lang, faq) {
   if (!faq || !faq.length) return "";
   return (
-    '<section class="tmm-faq-block"><div class="tmm-wrap"><h2>' +
+    '<section class="tmm-faq"><div class="tmm-wrap tmm-faq-grid"><h2>' +
     esc(T[lang].faq) +
-    '</h2><div class="tmm-faq-list">' +
+    "</h2><div>" +
     faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("") +
     "</div></div></section>"
   );
@@ -297,11 +296,13 @@ function renderPage(shared, o) {
   const nav = t.nav
     .map(([href, label]) => `<a href="${href}"${href === o.path ? ' aria-current="page"' : ""}>${esc(label)}</a>`)
     .join("");
-  const langSwitch = otherLang
+  const enHome = !otherLang && o.lang === "bg" ? ["en", "/en/"] : null;
+  const switchTo = otherLang || enHome;
+  const langSwitch = switchTo
     ? `<div class="tmm-lang" role="group" aria-label="${t.langLabel}">` +
       (o.lang === "bg"
-        ? `<a href="${o.path}" aria-current="page" lang="bg">БГ</a><a href="${otherLang[1]}" hreflang="en" lang="en">EN</a>`
-        : `<a href="${otherLang[1]}" hreflang="bg" lang="bg">БГ</a><a href="${o.path}" aria-current="page" lang="en">EN</a>`) +
+        ? `<a href="${o.path}" aria-current="page" lang="bg">БГ</a><a href="${switchTo[1]}" hreflang="en" lang="en">EN</a>`
+        : `<a href="${switchTo[1]}" hreflang="bg" lang="bg">БГ</a><a href="${o.path}" aria-current="page" lang="en">EN</a>`) +
       "</div>"
     : "";
 
@@ -342,15 +343,20 @@ function renderPage(shared, o) {
       : "";
 
   const companyLine = [COMPANY.legalName, COMPANY.eik ? `${t.eik} ${COMPANY.eik}` : ""].filter(Boolean).join(" · ");
+  // Same markup and classes as the homepage footer (public/index.html), so both look identical.
   const footer =
-    '<footer><div class="tmm-wrap"><div class="tmm-foot-cols">' +
-    `<div><a class="tmm-logo" href="${t.home}" aria-label="TapMyMenu">${LOGO_SVG}Tap<b>My</b>Menu</a><p>${esc(t.area)}</p></div>` +
+    "<footer><div class=\"tmm-wrap\">" +
+    '<div class="tmm-foot">' +
+    `<a class="tmm-logo" href="${t.home}" aria-label="TapMyMenu">${LOGO_SVG}Tap<b>My</b>Menu</a>` +
+    '<div class="tmm-foot-contacts">' +
+    `<div><span>${esc(t.phone)}</span><a href="tel:+359878780915">+359 878 780 915</a></div>` +
+    `<div><span>Viber</span><a href="viber://chat?number=%2B359878780915">${esc(t.message)}</a></div>` +
+    '<div><span>Email</span><a href="mailto:office@tapmy.menu">office@tapmy.menu</a></div>' +
+    "</div></div>" +
+    '<div class="tmm-foot-links">' +
     `<div><h3>${esc(t.products)}</h3><ul>${t.productLinks.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></div>` +
     `<div><h3>${esc(t.company)}</h3><ul>${t.companyLinks.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></div>` +
-    `<div><h3>${esc(t.contact)}</h3><ul>` +
-    `<li><a href="tel:+359878780915">+359 878 780 915</a></li>` +
-    `<li><a href="viber://chat?number=%2B359878780915">Viber · ${esc(t.message)}</a></li>` +
-    `<li><a href="mailto:office@tapmy.menu">office@tapmy.menu</a></li></ul></div>` +
+    `<div><h3>${esc(t.where)}</h3><p class="tmm-foot-area">${esc(t.area)}</p></div>` +
     "</div>" +
     `<p class="tmm-copy">© ${new Date().getFullYear()} TapMyMenu${companyLine ? ` · ${esc(companyLine)}` : ""}</p>` +
     "</div></footer>";

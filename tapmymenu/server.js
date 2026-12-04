@@ -563,7 +563,12 @@ async function handle(req, res) {
     const slug = parts[0];
     try {
       const menu = await getMenu(slug);
-      if (menu) return sendHtml(req, res, menuPage(slug, menu), 200, "public, max-age=60");
+      if (menu) {
+        let html = menuPage(slug, menu);
+        // Hover previews on /clients load "?preview=1": same canonical, but never indexed.
+        if (url.searchParams.has("preview")) html = html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">');
+        return sendHtml(req, res, html, 200, "public, max-age=60");
+      }
       // No such menu: React sends the visitor to the landing page; crawlers get a 404.
       return sendHtml(req, res, NOINDEX(), 404, "public, max-age=60");
     } catch (err) {
