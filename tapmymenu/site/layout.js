@@ -146,17 +146,17 @@ const PAGE_CSS = `
 #tmm-landing .tmm-nav a{color:var(--tmm-muted);text-decoration:none;font-size:15px;font-weight:600}
 #tmm-landing .tmm-nav a:hover,#tmm-landing .tmm-nav a[aria-current="page"]{color:var(--tmm-gold-light)}
 @media (max-width:900px){#tmm-landing .tmm-nav{display:none}}
-@media (max-width:860px){@media (max-width:520px){/* clients */
+/* clients */
 #tmm-landing .tmm-clients{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
 @media (max-width:960px){#tmm-landing .tmm-clients{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){#tmm-landing .tmm-clients{grid-template-columns:1fr}}
 #tmm-landing .tmm-client{display:flex;flex-direction:column;border:1px solid var(--tmm-line);border-radius:6px;overflow:hidden;background:var(--tmm-charcoal);text-decoration:none;color:var(--tmm-cream);transition:border-color .2s,transform .2s}
 #tmm-landing .tmm-client:hover{border-color:var(--tmm-gold);transform:translateY(-2px)}
-#tmm-landing .tmm-client-cover{position:relative;aspect-ratio:16/9;background:linear-gradient(160deg,var(--tmm-oak),var(--tmm-walnut));overflow:visible;z-index:1}
-#tmm-landing .tmm-client-cover img.tmm-cover{width:100%;height:100%;object-fit:cover;display:block;opacity:.88}
-#tmm-landing .tmm-client-logo{position:absolute;left:16px;bottom:-26px;width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--tmm-charcoal);overflow:hidden;display:grid;place-items:center}
-#tmm-landing .tmm-client-logo img{width:100%;height:100%;object-fit:contain}
-#tmm-landing .tmm-client-body{padding:36px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+#tmm-landing .tmm-client-cover{position:relative;aspect-ratio:16/9;min-height:0;background:linear-gradient(160deg,var(--tmm-oak),var(--tmm-walnut));overflow:hidden}
+#tmm-landing .tmm-client-cover img.tmm-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:.88}
+#tmm-landing .tmm-client-logo{position:relative;z-index:1;flex:none;margin:-50px 0 6px;width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--tmm-charcoal);overflow:hidden;display:grid;place-items:center}
+#tmm-landing .tmm-client-logo img{width:100%;height:100%;object-fit:contain;padding:6px}
+#tmm-landing .tmm-client-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 #tmm-landing .tmm-client-type{color:var(--tmm-gold);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 #tmm-landing .tmm-client h2{font-size:26px;max-width:none}
 #tmm-landing .tmm-client p{color:var(--tmm-muted);font-size:15px}
@@ -185,6 +185,13 @@ const PAGE_CSS = `
 #tmm-landing .tmm-post p{color:var(--tmm-muted);font-size:15.5px}
 #tmm-landing .tmm-post small{color:var(--tmm-gold);font-size:13px;font-weight:700}
 `;
+
+// Guard: an unclosed "{" here silently disables every style after it (this broke /clients once).
+{
+  let depth = 0, min = 0;
+  for (const ch of PAGE_CSS) { if (ch === "{") depth++; if (ch === "}") depth--; min = Math.min(min, depth); }
+  if (depth !== 0 || min < 0) console.error(`site/layout.js: PAGE_CSS has unbalanced braces (${depth}); page styles will break`);
+}
 
 function crumbs(items) {
   return (

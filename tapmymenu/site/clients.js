@@ -155,9 +155,9 @@ function clientsPage(lang, clients) {
         `<a class="tmm-client" href="/${encodeURIComponent(c.slug)}" data-name="${esc(c.name)}">` +
         '<div class="tmm-client-cover">' +
         (c.cover ? `<img class="tmm-cover" src="${esc(c.cover)}" alt="${esc(c.name)}" loading="lazy" decoding="async">` : "") +
-        (c.logo ? `<span class="tmm-client-logo"><img src="${esc(c.logo)}" alt="${esc(c.name)} logo" loading="lazy" decoding="async"></span>` : "") +
         "</div>" +
         '<div class="tmm-client-body">' +
+        (c.logo ? `<span class="tmm-client-logo"><img src="${esc(c.logo)}" alt="${esc(c.name)} logo" loading="lazy" decoding="async"></span>` : "") +
         `<span class="tmm-client-type">${esc(type)}</span>` +
         `<h2>${esc(c.name)}</h2>` +
         (slogan ? `<p>${esc(slogan)}</p>` : "") +
