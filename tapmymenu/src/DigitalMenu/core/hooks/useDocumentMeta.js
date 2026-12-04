@@ -9,6 +9,15 @@ export default function useDocumentMeta(menu) {
     if (!menu) return;
 
     const owner = menu.menu_owner || {};
+
+    // In production server.js already wrote the title, description, social tags
+    // and structured data for this menu. Keep them (Google reads the page after
+    // React runs) and only swap the favicon.
+    if (document.documentElement.dataset.tmmSsr === "menu") {
+      setFavicon(owner.menu_owner_logo_url);
+      return;
+    }
+
     const title = owner.menu_owner_name ? `${owner.menu_owner_name} | Menu` : "Menu";
     const description =
       owner.menu_owner_slogan || `View the menu for ${owner.menu_owner_name || "this restaurant"}`;
