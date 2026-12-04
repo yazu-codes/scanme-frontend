@@ -48,26 +48,8 @@ const API_TIMEOUT = 4000;
 
 // ---------------------------------------------------------------- helpers
 
-const esc = (v) =>
-  String(v == null ? "" : v)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-
-const clean = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
-
-function truncate(text, max) {
-  const t = clean(text);
-  if (t.length <= max) return t;
-  const cut = t.slice(0, max - 1);
-  return cut.slice(0, Math.max(cut.lastIndexOf(" "), max - 20)).replace(/[\s,.;:–-]+$/, "") + "…";
-}
-
-const ldJson = (data) =>
-  '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, "\\u003c") + "</script>";
-
-const isHttpUrl = (u) => typeof u === "string" && /^https?:\/\/\S+$/i.test(u.trim());
+const { esc, clean, meaningful, truncate, ldJson, isHttpUrl } = require("./site/util");
+const { createSite } = require("./site");
 
 async function getJson(url) {
   const ctrl = new AbortController();
@@ -160,7 +142,7 @@ const LANDING = {
     description:
       "Wooden and 3D NFC/QR menus made in your hotel's style. Room service orders from the guest's phone, menus in every language, reviews and analytics. Free visit.",
     canonical: `${SITE}/en/`,
-    og: { locale: "en_GB", localeAlt: "bg_BG", imageAlt: "TapMyMenu wooden NFC menu on a hotel table" },
+    og: { locale: "en_GB", localeAlt: "bg_BG", imageAlt: "TapMyMenu wooden NFC menu on a hotel table", image: `${SITE}/og-image-en.png` },
   },
 };
 
@@ -173,7 +155,7 @@ function landingPage(lang) {
       ...L,
       robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       alternates: [["bg", `${SITE}/`], ["en", `${SITE}/en/`], ["x-default", `${SITE}/`]],
-      og: { ...L.og, image: `${SITE}/og-image.png`, imageWidth: 1200, imageHeight: 630, large: true },
+      og: { image: `${SITE}/og-image.png`, ...L.og, imageWidth: 1200, imageHeight: 630, large: true },
       ld: ldBlock(lang),
     })
   );
@@ -205,6 +187,7 @@ function appShell() {
 }
 
 const SHELL = appShell();
+const site = createSite({ RAW, getOwners: () => getOwners(), getMenu: (slug) => getMenu(slug) });
 const PAGES = { bg: landingPage("bg"), en: landingPage("en") };
 
 function shellPage(meta, bodyHtml = "") {
@@ -236,7 +219,15 @@ async function getOwners() {
   try {
     const data = await getJson(`${API}/yumm`);
     const owners = (Array.isArray(data && data.owners) ? data.owners : [])
-      .map((o) => ({ slug: clean(o.menu_owner_url_name), name: clean(o.menu_owner_name), slogan: clean(o.menu_owner_slogan) }))
+      .map((o) => ({
+        slug: clean(o.menu_owner_url_name),
+        name: clean(o.menu_owner_name),
+        slogan: meaningful(o.menu_owner_slogan) ? clean(o.menu_owner_slogan) : "",
+        sloganEn: meaningful(o.menu_owner_slogan_en) ? clean(o.menu_owner_slogan_en) : "",
+        hours: String(o.menu_owner_working_schedule || ""),
+        logo: isHttpUrl(o.menu_owner_logo_url) ? o.menu_owner_logo_url.trim() : "",
+        cover: isHttpUrl(o.menu_owner_place_background_url) ? o.menu_owner_place_background_url.trim() : "",
+      }))
       .filter((o) => /^[a-z0-9][a-z0-9_-]*$/i.test(o.slug));
     ownersCache = { at: Date.now(), owners };
   } catch (err) {
@@ -278,7 +269,7 @@ const priceOf = (item) => {
 function menuPage(slug, menu) {
   const owner = menu.menu_owner || {};
   const name = clean(owner.menu_owner_name) || slug;
-  const slogan = clean(owner.menu_owner_slogan);
+  const slogan = meaningful(owner.menu_owner_slogan) ? clean(owner.menu_owner_slogan) : "";
   const phone = clean(owner.menu_owner_phone);
   const logo = isHttpUrl(owner.menu_owner_logo_url) ? owner.menu_owner_logo_url.trim() : "";
   const cover = isHttpUrl(owner.menu_owner_place_background_url) ? owner.menu_owner_place_background_url.trim() : "";
@@ -295,7 +286,7 @@ function menuPage(slug, menu) {
     `Менюто на ${name}` +
     (cats.length ? `: ${cats.slice(0, 4).join(", ")}${cats.length > 4 ? " и още" : ""}` : "") +
     `. ${count} позиции с цени – на вашия език, без приложение.`;
-  const description = truncate(slogan.length >= 50 ? slogan : slogan ? `${slogan}. ${generated}` : generated, 160);
+  const description = truncate(slogan ? `${slogan.replace(/[\s.!…]+$/u, "")}. ${generated}` : generated, 160);
 
   const venueId = `${url}#venue`;
   const ld = ldJson({
@@ -406,6 +397,12 @@ async function sitemap() {
   const urls = [
     `<url><loc>${SITE}/</loc>${alt()}</url>`,
     `<url><loc>${SITE}/en/</loc>${alt()}</url>`,
+    ...site.urls().map(
+      (u) =>
+        `<url><loc>${SITE}${u.path}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}` +
+        (u.alternates || []).map(([l, p]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${p}"/>`).join("") +
+        "</url>"
+    ),
     ...owners.map((o) => `<url><loc>${esc(`${SITE}/${o.slug}`)}</loc></url>`),
   ];
   return (
@@ -424,14 +421,31 @@ try {
 }
 async function llms() {
   const owners = await getOwners();
-  if (!owners.length) return llmsBase + "\n";
+  const base = llmsBase + "\n" + site.llmsSection();
+  if (!owners.length) return base + "\n";
   return (
-    llmsBase +
+    base +
     "\n\n## Venues with a TapMyMenu digital menu\n" +
     "Each link opens the venue's current menu with prices (Bulgarian, translated on the page into the guest's language).\n" +
     owners.map((o) => `- [${o.name || o.slug}](${SITE}/${o.slug})${o.slogan ? `: ${o.slogan}` : ""}`).join("\n") +
     "\n"
   );
+}
+
+// Client logos under the landing hero (placeholder <div id="tmm-client-logos"></div> in index.html).
+async function withLogos(html, lang) {
+  const owners = (await getOwners()).filter((o) => o.logo && o.name).slice(0, 14);
+  if (!owners.length) return html;
+  const clientsHref = lang === "en" ? "/en/clients" : "/clients";
+  const strip =
+    `<section class="tmm-logos" aria-label="${lang === "en" ? "Clients" : "Клиенти"}"><div class="tmm-wrap">` +
+    `<p class="tmm-logos-title">${lang === "en" ? "Already on the table at" : "Вече на масите в"}</p><ul>` +
+    owners
+      .map((o) => `<li><a href="/${encodeURIComponent(o.slug)}" title="${esc(o.name)}"><img src="${esc(o.logo)}" alt="${esc(o.name)}" loading="lazy" decoding="async" width="56" height="56"></a></li>`)
+      .join("") +
+    `</ul><a class="tmm-logos-all" href="${clientsHref}">${lang === "en" ? "See all clients and their menus →" : "Вижте всички клиенти и менютата им →"}</a>` +
+    "</div></section>";
+  return html.replace('<div id="tmm-client-logos"></div>', strip);
 }
 
 // ---------------------------------------------------------------- static files
@@ -527,10 +541,10 @@ async function handle(req, res) {
   if (p === "/" || p === "/index.html") {
     if (url.searchParams.get("lang") === "en") return redirect(res, "/en/");
     if (p === "/index.html") return redirect(res, "/");
-    return sendHtml(req, res, PAGES.bg);
+    return sendHtml(req, res, await withLogos(PAGES.bg, "bg"));
   }
   if (p === "/en" || p === "/en/index.html") return redirect(res, "/en/" + url.search);
-  if (p === "/en/") return sendHtml(req, res, PAGES.en);
+  if (p === "/en/") return sendHtml(req, res, await withLogos(PAGES.en, "en"));
 
   if (p === "/sitemap.xml") return send(req, res, 200, TYPES[".xml"], await sitemap(), "public, max-age=3600");
   if (p === "/llms.txt") return send(req, res, 200, TYPES[".txt"], await llms(), "public, max-age=3600");
@@ -540,6 +554,9 @@ async function handle(req, res) {
     const cache = p.startsWith("/static/") ? "public, max-age=31536000, immutable" : "public, max-age=3600";
     return send(req, res, 200, file.type, file.body, cache, file.gz);
   }
+
+  const page = await site.handle(p);
+  if (page) return page.redirect ? redirect(res, page.redirect) : sendHtml(req, res, page.html, page.status, page.cache);
 
   const parts = p.split("/").filter(Boolean);
   if (parts.length === 1 && MENU_SLUG.test(parts[0]) && !path.extname(parts[0])) {

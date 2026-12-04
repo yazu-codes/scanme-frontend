@@ -1,0 +1,365 @@
+"use strict";
+
+// Shared layout for the server-rendered content pages (product pages, clients,
+// prices, blog). Reuses the landing page's own stylesheet (taken from the built
+// index.html at startup), so every page matches tapmy.menu's look, plus a few
+// rules for long-form text, cards and the blog. No React, no client JS.
+
+const { esc, ldJson } = require("./util");
+
+const SITE = (process.env.SITE_URL || "https://tapmy.menu").replace(/\/+$/, "");
+
+const LOGO_SVG =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a11 11 0 0 1 16 0M7.5 14.5a6 6 0 0 1 9 0" fill="none" stroke="#C9A45C" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="18.5" r="2" fill="#C9A45C"/></svg>';
+
+// Company details for the footer. Fill these in (Railway variables or here) and
+// they appear on every page; empty values are simply not shown.
+const COMPANY = {
+  legalName: process.env.COMPANY_LEGAL_NAME || "",
+  eik: process.env.COMPANY_EIK || "",
+};
+
+const T = {
+  bg: {
+    home: "/",
+    nav: [
+      ["/roomservice", "Рум сървис"],
+      ["/clients", "Клиенти"],
+      ["/prices", "Цени"],
+      ["/blog", "Блог"],
+    ],
+    book: "Запазете посещение",
+    bookHref: "/#tmm-book",
+    products: "Продукти",
+    company: "TapMyMenu",
+    contact: "Контакти",
+    productLinks: [
+      ["/nfc-menu", "NFC меню"],
+      ["/qr-menu", "QR меню"],
+      ["/wooden-menus", "Дървени и 3D менюта"],
+      ["/roomservice", "Рум сървис"],
+      ["/restaurants", "Дигитално меню за ресторант"],
+    ],
+    companyLinks: [
+      ["/", "Начало"],
+      ["/clients", "Клиенти"],
+      ["/prices", "Цени"],
+      ["/blog", "Блог"],
+    ],
+    phone: "Телефон",
+    message: "Пишете ни",
+    area: "Работим с хотели и ресторанти в цяла България.",
+    eik: "ЕИК",
+    ctaTitle: "Вижте го на живо във вашия обект",
+    ctaText: "Идваме с мостри и готов дизайн на вашето меню. Безплатно, около 30 минути, без ангажимент.",
+    ctaBtn: "Запазете безплатно посещение",
+    faq: "Често задавани въпроси",
+    crumbHome: "Начало",
+    langLabel: "Език / Language",
+  },
+  en: {
+    home: "/en/",
+    nav: [
+      ["/en/roomservice", "Room service"],
+      ["/en/clients", "Clients"],
+      ["/en/prices", "Prices"],
+      ["/blog", "Blog (BG)"],
+    ],
+    book: "Book a visit",
+    bookHref: "/en/#tmm-book",
+    products: "Products",
+    company: "TapMyMenu",
+    contact: "Contact",
+    productLinks: [
+      ["/en/nfc-menu", "NFC menu"],
+      ["/en/qr-menu", "QR code menu"],
+      ["/en/wooden-menus", "Wooden and 3D menus"],
+      ["/en/roomservice", "Room service"],
+      ["/en/restaurants", "Digital menu for restaurants"],
+    ],
+    companyLinks: [
+      ["/en/", "Home"],
+      ["/en/clients", "Clients"],
+      ["/en/prices", "Prices"],
+      ["/blog", "Blog (Bulgarian)"],
+    ],
+    phone: "Phone",
+    message: "Message us",
+    area: "We work with hotels and restaurants across Bulgaria.",
+    eik: "Company ID",
+    ctaTitle: "See it live at your venue",
+    ctaText: "We come with samples and a ready design of your menu. Free, about 30 minutes, no commitment.",
+    ctaBtn: "Book a free visit",
+    faq: "Frequently asked questions",
+    crumbHome: "Home",
+    langLabel: "Език / Language",
+  },
+};
+
+// Extra styles for content pages, scoped like the landing page's own CSS.
+const PAGE_CSS = `
+#tmm-landing .tmm-page-hero{padding:72px 0 56px;border-bottom:1px solid var(--tmm-line);position:relative;overflow:hidden}
+#tmm-landing .tmm-page-hero::before{content:"";position:absolute;inset:auto -10% -60% 40%;height:90%;background:radial-gradient(ellipse at center,rgba(201,164,92,.12),transparent 65%);pointer-events:none}
+#tmm-landing .tmm-crumbs{display:flex;flex-wrap:wrap;gap:8px;color:var(--tmm-muted);font-size:14px;margin-bottom:22px}
+#tmm-landing .tmm-crumbs a{color:var(--tmm-muted);text-decoration:none}
+#tmm-landing .tmm-crumbs a:hover{color:var(--tmm-gold-light)}
+#tmm-landing .tmm-crumbs span[aria-hidden]{opacity:.5}
+#tmm-landing .tmm-page-hero h1{font-size:clamp(38px,4.6vw,60px);max-width:20ch}
+#tmm-landing .tmm-page-hero .tmm-lead{margin-top:22px;max-width:62ch}
+#tmm-landing .tmm-page-hero .tmm-hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+#tmm-landing .tmm-meta{color:var(--tmm-muted);font-size:14px;margin-top:18px}
+#tmm-landing .tmm-prose-wrap{padding:64px 0 24px}
+#tmm-landing .tmm-prose{max-width:760px}
+#tmm-landing .tmm-prose > * + *{margin-top:18px}
+#tmm-landing .tmm-prose h2{font-size:clamp(30px,3.4vw,40px);max-width:none;margin-top:56px}
+#tmm-landing .tmm-prose h2:first-child{margin-top:0}
+#tmm-landing .tmm-prose h3{font-size:24px;margin-top:32px}
+#tmm-landing .tmm-prose p,#tmm-landing .tmm-prose li{color:#E2D7C5;font-size:17.5px;line-height:1.7}
+#tmm-landing .tmm-prose ul,#tmm-landing .tmm-prose ol{padding-left:22px}
+#tmm-landing .tmm-prose ul{list-style:disc}
+#tmm-landing .tmm-prose ol{list-style:decimal}
+#tmm-landing .tmm-prose li{margin-top:8px}
+#tmm-landing .tmm-prose li::marker{color:var(--tmm-gold)}
+#tmm-landing .tmm-prose strong{color:var(--tmm-cream)}
+#tmm-landing .tmm-prose a{color:var(--tmm-gold-light);text-decoration:underline;text-underline-offset:3px}
+#tmm-landing .tmm-prose blockquote{border-left:2px solid var(--tmm-gold);padding:6px 0 6px 20px;color:var(--tmm-cream);font-family:var(--tmm-serif);font-size:24px;line-height:1.35}
+#tmm-landing .tmm-prose table{width:100%;border-collapse:collapse;font-size:16px;margin-top:22px}
+#tmm-landing .tmm-prose th,#tmm-landing .tmm-prose td{border-bottom:1px solid var(--tmm-line);padding:12px 10px;text-align:left;vertical-align:top;color:#E2D7C5}
+#tmm-landing .tmm-prose th{color:var(--tmm-gold-light);font-weight:700}
+#tmm-landing .tmm-prose .tmm-note{border:1px solid var(--tmm-line);background:rgba(201,164,92,.06);padding:18px 20px;border-radius:3px}
+#tmm-landing .tmm-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+#tmm-landing .tmm-card{border:1px solid var(--tmm-line);border-radius:4px;padding:24px;background:rgba(35,27,22,.6)}
+#tmm-landing .tmm-card h3{font-size:24px;margin:0 0 8px}
+#tmm-landing .tmm-card p{color:var(--tmm-muted);font-size:15.5px}
+#tmm-landing .tmm-card a{color:var(--tmm-gold-light)}
+@media (max-width:900px){#tmm-landing .tmm-grid3{grid-template-columns:1fr}}
+#tmm-landing .tmm-faq-block{padding:72px 0;background:var(--tmm-charcoal);margin-top:56px}
+#tmm-landing .tmm-faq-block h2{margin-bottom:28px}
+#tmm-landing .tmm-cta-band{padding:80px 0;text-align:left}
+#tmm-landing .tmm-cta-band .tmm-cta-box{border:1px solid var(--tmm-gold);border-radius:4px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(201,164,92,.10),transparent 60%)}
+#tmm-landing .tmm-cta-band h2{font-size:clamp(30px,3.4vw,42px);max-width:22ch}
+#tmm-landing .tmm-cta-band p{color:var(--tmm-muted);margin-top:10px;max-width:52ch}
+#tmm-landing .tmm-related{padding:0 0 72px}
+#tmm-landing .tmm-related h2{font-size:30px;margin-bottom:20px}
+#tmm-landing .tmm-related ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+#tmm-landing .tmm-related a{display:inline-block;border:1px solid var(--tmm-line);border-radius:999px;padding:10px 18px;color:var(--tmm-cream);text-decoration:none;font-size:15px}
+#tmm-landing .tmm-related a:hover{border-color:var(--tmm-gold);color:var(--tmm-gold-light)}
+#tmm-landing .tmm-nav{display:flex;gap:22px;align-items:center}
+#tmm-landing .tmm-nav a{color:var(--tmm-muted);text-decoration:none;font-size:15px;font-weight:600}
+#tmm-landing .tmm-nav a:hover,#tmm-landing .tmm-nav a[aria-current="page"]{color:var(--tmm-gold-light)}
+@media (max-width:900px){#tmm-landing .tmm-nav{display:none}}
+#tmm-landing .tmm-foot-cols{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.3fr;gap:40px;align-items:start}
+#tmm-landing .tmm-foot-cols h3{font-family:var(--tmm-sans);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tmm-gold);margin-bottom:14px}
+#tmm-landing .tmm-foot-cols ul{list-style:none}
+#tmm-landing .tmm-foot-cols li{margin-top:8px}
+#tmm-landing .tmm-foot-cols a{color:var(--tmm-cream);text-decoration:none;font-size:15px}
+#tmm-landing .tmm-foot-cols a:hover{color:var(--tmm-gold-light)}
+#tmm-landing .tmm-foot-cols p{color:var(--tmm-muted);font-size:15px;margin-top:12px}
+@media (max-width:860px){#tmm-landing .tmm-foot-cols{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){#tmm-landing .tmm-foot-cols{grid-template-columns:1fr}}
+#tmm-landing footer{padding:64px 0 40px;border-top:1px solid var(--tmm-line)}
+/* clients */
+#tmm-landing .tmm-clients{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+@media (max-width:960px){#tmm-landing .tmm-clients{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){#tmm-landing .tmm-clients{grid-template-columns:1fr}}
+#tmm-landing .tmm-client{display:flex;flex-direction:column;border:1px solid var(--tmm-line);border-radius:6px;overflow:hidden;background:var(--tmm-charcoal);text-decoration:none;color:var(--tmm-cream);transition:border-color .2s,transform .2s}
+#tmm-landing .tmm-client:hover{border-color:var(--tmm-gold);transform:translateY(-2px)}
+#tmm-landing .tmm-client-cover{position:relative;aspect-ratio:16/9;background:linear-gradient(160deg,var(--tmm-oak),var(--tmm-walnut));overflow:visible;z-index:1}
+#tmm-landing .tmm-client-cover img.tmm-cover{width:100%;height:100%;object-fit:cover;display:block;opacity:.88}
+#tmm-landing .tmm-client-logo{position:absolute;left:16px;bottom:-26px;width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--tmm-charcoal);overflow:hidden;display:grid;place-items:center}
+#tmm-landing .tmm-client-logo img{width:100%;height:100%;object-fit:contain}
+#tmm-landing .tmm-client-body{padding:36px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+#tmm-landing .tmm-client-type{color:var(--tmm-gold);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#tmm-landing .tmm-client h2{font-size:26px;max-width:none}
+#tmm-landing .tmm-client p{color:var(--tmm-muted);font-size:15px}
+#tmm-landing .tmm-client .tmm-client-stats{font-size:14px;color:#D9CDB9}
+#tmm-landing .tmm-client .tmm-client-go{margin-top:auto;padding-top:10px;color:var(--tmm-gold-light);font-weight:700;font-size:15px}
+#tmm-landing .tmm-stats{display:flex;gap:48px;flex-wrap:wrap;margin-top:34px}
+#tmm-landing .tmm-stats strong{display:block;font-family:var(--tmm-serif);font-size:48px;color:var(--tmm-gold);line-height:1}
+#tmm-landing .tmm-stats span{color:var(--tmm-muted);font-size:15px}
+/* blog */
+#tmm-landing .tmm-posts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:760px){#tmm-landing .tmm-posts{grid-template-columns:1fr}}
+#tmm-landing .tmm-post{border:1px solid var(--tmm-line);border-radius:4px;padding:28px;text-decoration:none;color:var(--tmm-cream);display:flex;flex-direction:column;gap:10px;background:rgba(35,27,22,.6);transition:border-color .2s}
+#tmm-landing .tmm-post:hover{border-color:var(--tmm-gold)}
+#tmm-landing .tmm-post h2{font-size:28px;max-width:none}
+#tmm-landing .tmm-post p{color:var(--tmm-muted);font-size:15.5px}
+#tmm-landing .tmm-post small{color:var(--tmm-gold);font-size:13px;font-weight:700}
+`;
+
+function crumbs(items) {
+  return (
+    '<nav class="tmm-crumbs" aria-label="Breadcrumb">' +
+    items
+      .map(([href, label], i) =>
+        i === items.length - 1 ? `<span aria-current="page">${esc(label)}</span>` : `<a href="${href}">${esc(label)}</a><span aria-hidden="true">/</span>`
+      )
+      .join("") +
+    "</nav>"
+  );
+}
+
+function breadcrumbLd(items) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([href, label], i) => ({ "@type": "ListItem", position: i + 1, name: label, item: SITE + href })),
+  };
+}
+
+function faqHtml(lang, faq) {
+  if (!faq || !faq.length) return "";
+  return (
+    '<section class="tmm-faq-block"><div class="tmm-wrap"><h2>' +
+    esc(T[lang].faq) +
+    '</h2><div class="tmm-faq-list">' +
+    faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("") +
+    "</div></div></section>"
+  );
+}
+
+function faqLd(faq, url, lang) {
+  if (!faq || !faq.length) return null;
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    inLanguage: lang,
+    mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
+}
+
+/**
+ * Renders a full HTML page.
+ * opts: lang, path, title, description, alternates [[lang, path]], ogImage, ogType,
+ *       crumbs [[href,label]], hero {h1, lead, meta, ctas}, body (html), faq [[q,a]],
+ *       related [[href,label]], ld (array of extra JSON-LD nodes), noCta
+ */
+function renderPage(shared, o) {
+  const t = T[o.lang];
+  const url = SITE + o.path;
+  const alternates = o.alternates && o.alternates.length ? o.alternates : [];
+  const otherLang = alternates.find(([l]) => l !== o.lang && l !== "x-default");
+  const ogImage = o.ogImage || `${SITE}/${o.lang === "en" ? "og-image-en.png" : "og-image.png"}`;
+
+  const graph = [
+    {
+      "@type": o.pageType || "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: o.title,
+      description: o.description,
+      inLanguage: o.lang,
+      isPartOf: { "@id": `${SITE}/#website` },
+      publisher: { "@id": `${SITE}/#organization` },
+    },
+    { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "TapMyMenu" },
+    {
+      "@type": "Organization",
+      "@id": `${SITE}/#organization`,
+      name: "TapMyMenu",
+      url: `${SITE}/`,
+      logo: `${SITE}/icon-512.png`,
+      telephone: "+359878780915",
+      email: "office@tapmy.menu",
+      areaServed: { "@type": "Country", name: "Bulgaria" },
+    },
+  ];
+  if (o.crumbs) graph.push(breadcrumbLd(o.crumbs));
+  const fq = faqLd(o.faq, url, o.lang);
+  if (fq) graph.push(fq);
+  for (const node of o.ld || []) graph.push(node);
+
+  const head = [
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+    `<title>${esc(o.title)}</title>`,
+    `<meta name="description" content="${esc(o.description)}">`,
+    `<meta name="robots" content="${o.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"}">`,
+    `<link rel="canonical" href="${url}">`,
+    ...alternates.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${SITE + p}">`),
+    '<meta name="theme-color" content="#1A1410"><meta name="color-scheme" content="dark">',
+    `<meta property="og:type" content="${o.ogType || "website"}">`,
+    '<meta property="og:site_name" content="TapMyMenu">',
+    `<meta property="og:title" content="${esc(o.title)}">`,
+    `<meta property="og:description" content="${esc(o.description)}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:image" content="${esc(ogImage)}">`,
+    `<meta property="og:locale" content="${o.lang === "en" ? "en_GB" : "bg_BG"}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${esc(o.title)}">`,
+    `<meta name="twitter:description" content="${esc(o.description)}">`,
+    `<meta name="twitter:image" content="${esc(ogImage)}">`,
+    shared.iconLinks,
+    shared.fontLinks,
+    `<style>${shared.landingCss}${PAGE_CSS}</style>`,
+    ldJson({ "@context": "https://schema.org", "@graph": graph }),
+  ].join("");
+
+  const nav = t.nav
+    .map(([href, label]) => `<a href="${href}"${href === o.path ? ' aria-current="page"' : ""}>${esc(label)}</a>`)
+    .join("");
+  const langSwitch = otherLang
+    ? `<div class="tmm-lang" role="group" aria-label="${t.langLabel}">` +
+      (o.lang === "bg"
+        ? `<a href="${o.path}" aria-current="page" lang="bg">БГ</a><a href="${otherLang[1]}" hreflang="en" lang="en">EN</a>`
+        : `<a href="${otherLang[1]}" hreflang="bg" lang="bg">БГ</a><a href="${o.path}" aria-current="page" lang="en">EN</a>`) +
+      "</div>"
+    : "";
+
+  const header =
+    '<header><div class="tmm-wrap tmm-bar">' +
+    `<a class="tmm-logo" href="${t.home}" aria-label="TapMyMenu">${LOGO_SVG}Tap<b>My</b>Menu</a>` +
+    `<nav class="tmm-nav" aria-label="Main">${nav}</nav>` +
+    `<div class="tmm-bar-right">${langSwitch}<a class="tmm-btn tmm-small" href="${t.bookHref}">${esc(t.book)}</a></div>` +
+    "</div></header>";
+
+  const hero = o.hero
+    ? '<section class="tmm-page-hero"><div class="tmm-wrap">' +
+      (o.crumbs ? crumbs(o.crumbs) : "") +
+      `<h1>${esc(o.hero.h1)}</h1>` +
+      (o.hero.lead ? `<p class="tmm-lead">${esc(o.hero.lead)}</p>` : "") +
+      (o.hero.meta ? `<p class="tmm-meta">${o.hero.meta}</p>` : "") +
+      (o.hero.ctas
+        ? '<div class="tmm-hero-cta">' +
+          o.hero.ctas.map(([href, label, ghost]) => `<a class="tmm-btn${ghost ? " tmm-ghost" : ""}" href="${href}">${esc(label)}</a>`).join("") +
+          "</div>"
+        : "") +
+      "</div></section>"
+    : "";
+
+  const cta = o.noCta
+    ? ""
+    : '<section class="tmm-cta-band"><div class="tmm-wrap"><div class="tmm-cta-box"><div>' +
+      `<h2>${esc(t.ctaTitle)}</h2><p>${esc(t.ctaText)}</p></div>` +
+      `<a class="tmm-btn" href="${t.bookHref}">${esc(t.ctaBtn)}</a></div></div></section>`;
+
+  const related =
+    o.related && o.related.length
+      ? '<section class="tmm-related"><div class="tmm-wrap"><h2>' +
+        (o.lang === "bg" ? "Вижте също" : "See also") +
+        "</h2><ul>" +
+        o.related.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join("") +
+        "</ul></div></section>"
+      : "";
+
+  const companyLine = [COMPANY.legalName, COMPANY.eik ? `${t.eik} ${COMPANY.eik}` : ""].filter(Boolean).join(" · ");
+  const footer =
+    '<footer><div class="tmm-wrap"><div class="tmm-foot-cols">' +
+    `<div><a class="tmm-logo" href="${t.home}" aria-label="TapMyMenu">${LOGO_SVG}Tap<b>My</b>Menu</a><p>${esc(t.area)}</p></div>` +
+    `<div><h3>${esc(t.products)}</h3><ul>${t.productLinks.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></div>` +
+    `<div><h3>${esc(t.company)}</h3><ul>${t.companyLinks.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></div>` +
+    `<div><h3>${esc(t.contact)}</h3><ul>` +
+    `<li><a href="tel:+359878780915">+359 878 780 915</a></li>` +
+    `<li><a href="viber://chat?number=%2B359878780915">Viber · ${esc(t.message)}</a></li>` +
+    `<li><a href="mailto:office@tapmy.menu">office@tapmy.menu</a></li></ul></div>` +
+    "</div>" +
+    `<p class="tmm-copy">© ${new Date().getFullYear()} TapMyMenu${companyLine ? ` · ${esc(companyLine)}` : ""}</p>` +
+    "</div></footer>";
+
+  return (
+    `<!DOCTYPE html><html lang="${o.lang}"><head>${head}</head><body>` +
+    `<div id="tmm-landing">${header}<main id="tmm-top">${hero}${o.body || ""}${faqHtml(o.lang, o.faq)}${related}${cta}</main>${footer}</div>` +
+    "</body></html>"
+  );
+}
+
+module.exports = { renderPage, SITE, T, COMPANY };
