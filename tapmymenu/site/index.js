@@ -31,8 +31,12 @@ const homeCrumb = (lang) => [T[lang].home, T[lang].crumbHome];
 
 const prose = (html) => `<section class="tmm-prose-wrap"><div class="tmm-wrap"><div class="tmm-prose">${html}</div></div></section>`;
 
+// Pages without an English version (Bulgarian-only search terms, site/segments.js).
+const hasLang = (slug, lang) => lang === "bg" || !PAGES[slug] || Boolean(PAGES[slug].en);
+const pageAlternates = (slug) => (hasLang(slug, "en") ? alternatesFor(slug) : []);
+
 function relatedLinks(lang, slugs) {
-  return (slugs || []).map((s) => [s === "blog" ? "/blog" : pathFor(lang, s), LABELS[lang][s] || s]);
+  return (slugs || []).filter((s) => hasLang(s, lang)).map((s) => [s === "blog" ? "/blog" : pathFor(lang, s), LABELS[lang][s] || s]);
 }
 
 const BG_MONTHS = ["януари", "февруари", "март", "април", "май", "юни", "юли", "август", "септември", "октомври", "ноември", "декември"];
@@ -63,7 +67,7 @@ function createSite({ RAW, getOwners, getMenu }) {
       path: pathFor(lang, slug),
       title: c.title,
       description: c.description,
-      alternates: alternatesFor(slug),
+      alternates: pageAlternates(slug),
       crumbs: [homeCrumb(lang), [pathFor(lang, slug), LABELS[lang][slug]]],
       hero: { h1: c.h1, lead: c.lead, ctas: page.plain ? null : [[t.bookHref, t.ctaBtn], second] },
       body: prose(body),
@@ -184,7 +188,7 @@ function createSite({ RAW, getOwners, getMenu }) {
     if (m) {
       const lang = m[1] ? "en" : "bg";
       const slug = m[2];
-      if (PAGES[slug]) return { html: productPage(slug, lang), status: 200, cache: "public, max-age=600" };
+      if (PAGES[slug] && hasLang(slug, lang)) return { html: productPage(slug, lang), status: 200, cache: "public, max-age=600" };
       if (slug === "clients") return { html: await clients(lang), status: 200, cache: "public, max-age=300" };
       if (slug === "blog" && lang === "bg") return { html: blogIndex(), status: 200, cache: "public, max-age=600" };
     }
@@ -199,7 +203,7 @@ function createSite({ RAW, getOwners, getMenu }) {
 
   function isPage(path) {
     const m = path.match(/^\/(?:(en)\/)?([a-z-]+)$/);
-    if (m && (PAGES[m[2]] || m[2] === "clients" || (m[2] === "blog" && !m[1]))) return true;
+    if (m && ((PAGES[m[2]] && hasLang(m[2], m[1] ? "en" : "bg")) || m[2] === "clients" || (m[2] === "blog" && !m[1]))) return true;
     return /^\/blog\/[a-z0-9-]+$/.test(path);
   }
 
@@ -207,6 +211,10 @@ function createSite({ RAW, getOwners, getMenu }) {
   function urls() {
     const out = [];
     for (const slug of [...Object.keys(PAGES), "clients"]) {
+      if (!hasLang(slug, "en")) {
+        out.push({ path: `/${slug}` });
+        continue;
+      }
       out.push({ path: `/${slug}`, alternates: alternatesFor(slug) });
       out.push({ path: `/en/${slug}`, alternates: alternatesFor(slug) });
     }
@@ -217,7 +225,7 @@ function createSite({ RAW, getOwners, getMenu }) {
 
   // For llms.txt
   function llmsSection() {
-    const lines = ["", "## Pages", ...Object.keys(PAGES).map((s) => `- [${PAGES[s].en.h1}](${SITE}/en/${s}) · [BG](${SITE}/${s})`)];
+    const lines = ["", "## Pages", ...Object.keys(PAGES).map((s) => (PAGES[s].en ? `- [${PAGES[s].en.h1}](${SITE}/en/${s}) · [BG](${SITE}/${s})` : `- [${PAGES[s].bg.h1}](${SITE}/${s}) (BG)`))];
     lines.push(`- [Clients](${SITE}/en/clients) · [BG](${SITE}/clients)`);
     lines.push("", "## Blog (Bulgarian)", ...POSTS.map((p) => `- [${p.h1}](${SITE}/blog/${p.slug}): ${p.description}`));
     return lines.join("\n");

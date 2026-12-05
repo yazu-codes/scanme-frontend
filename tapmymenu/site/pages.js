@@ -1190,4 +1190,39 @@ const PAGES = {
   },
 };
 
+// ------------------------------------------------------------------ VENUE-TYPE PAGES + HUB (Bulgarian only)
+const { SEGMENTS, SEGMENT_LABELS } = require("./segments");
+Object.assign(PAGES, SEGMENTS);
+Object.assign(LABELS.bg, SEGMENT_LABELS);
+
+const HUB_GROUPS = [
+  ["Ресторанти, кафенета и барове", ["restaurants", "digitalno-menyu-kafene", "digitalno-menyu-bar", "digitalno-menyu-mehana", "digitalno-menyu-pitsariya", "digitalno-menyu-sladkarnitsa", "digitalno-menyu-sushi-restorant", "digitalno-menyu-steakhouse", "menyu-vino-bar", "menyu-pab-biraria", "digitalno-menyu-diskoteka", "digitalno-menyu-plazh"]],
+  ["Хотели и настаняване", ["digitalno-menyu-hotel", "roomservice", "digitalno-menyu-kashta-za-gosti", "menyu-lobi-bar", "menyu-pool-bar", "menyu-spa-tsentar", "menyu-ski-hizha"]],
+  ["Други обекти и събития", ["digitalno-menyu-fitnes", "menyu-svatbi-sabitiya"]],
+  ["Как работи менюто", ["elektronno-menyu", "bezkontaktno-menyu", "nfc-menu", "qr-menu", "nfc-stiker-menyu", "wooden-menus", "menyu-na-angliyski", "qr-kod-menyu-tsena"]],
+  ["По градове", ["digitalno-menyu-sofia", "digitalno-menyu-blagoevgrad", "digitalno-menyu-bansko", "digitalno-menyu-chernomorie"]],
+];
+const hubTitle = (slug) => (PAGES[slug] && PAGES[slug].bg.h1) || LABELS.bg[slug] || slug;
+PAGES["digitalni-menyuta"] = {
+  service: { bg: "Дигитални NFC и QR менюта за всички видове заведения", en: "Digital NFC and QR menus for every type of venue" },
+  bg: {
+    title: "Дигитално меню за всеки тип заведение и хотел | TapMyMenu",
+    description:
+      "Дигитални NFC и QR менюта за ресторант, кафене, бар, механа, пицария, хотел, къща за гости, СПА, плаж и фитнес. Изберете вашия тип обект и вижте как работи.",
+    h1: "Дигитално меню за всеки тип заведение",
+    lead: "Изберете вашия тип обект – за всеки има отделна страница с това, което е важно за него, и с менюта на наши клиенти, където ги има.",
+    body:
+      HUB_GROUPS.map(
+        ([title, slugs]) =>
+          `<h2>${title}</h2><ul class="tmm-local-clients">` +
+          slugs.filter((x) => PAGES[x]).map((x) => `<li><a href="/${x}"><strong>${hubTitle(x)}</strong></a></li>`).join("") +
+          "</ul>"
+      ).join("") +
+      '<p>Не намирате вашия тип обект? Менюто работи навсякъде, където гостите избират от списък с цени. <a href="/#tmm-book">Запазете безплатно посещение</a> и ще ви покажем как би изглеждало при вас.</p>',
+    faq: [],
+    related: ["clients", "prices", "wooden-menus", "blog"],
+  },
+};
+LABELS.bg["digitalni-menyuta"] = "Всички видове заведения";
+
 module.exports = { PAGES, LABELS };
