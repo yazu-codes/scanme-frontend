@@ -1,4 +1,5 @@
 import React from "react";
+import { LoadingCredit } from "../../shared/PoweredBy";
 
 // Full-screen loader used for the first load and for every page change.
 // The logo "draws" itself in (a clip sweep + un-blur, since owner logos
@@ -24,6 +25,7 @@ export default function Splash({ owner, state, cycle }) {
         )}
         {name ? <p className="nr-splash-name">{name}</p> : null}
       </div>
+      {state === "hidden" ? null : <LoadingCredit />}
     </div>
   );
 }
