@@ -160,7 +160,8 @@ const PAGE_CSS = `
 #tmm-landing .tmm-cta-band .tmm-cta-box{border:1px solid var(--tmm-gold);border-radius:0;box-shadow:inset 0 0 0 8px var(--tmm-espresso),inset 0 0 0 9px rgba(195,162,102,.3);padding:44px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(201,164,92,.10),transparent 60%)}
 #tmm-landing .tmm-cta-band h2{font-size:clamp(30px,3.4vw,42px);max-width:22ch}
 #tmm-landing .tmm-cta-band p{color:var(--tmm-muted);margin-top:10px;max-width:52ch}
-#tmm-landing .tmm-related{padding:64px 0 0}
+#tmm-landing .tmm-related{padding:64px 0 72px}
+@media (max-width:640px){#tmm-landing .tmm-related{padding:56px 0 64px}}
 #tmm-landing .tmm-related h2{font-size:30px;margin-bottom:20px}
 #tmm-landing .tmm-related ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
 #tmm-landing .tmm-related a{display:inline-block;border:1px solid var(--tmm-line);border-radius:0;padding:10px 18px;color:var(--tmm-cream);text-decoration:none;font-size:15px}
