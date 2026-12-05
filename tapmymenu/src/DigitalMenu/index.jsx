@@ -5,19 +5,23 @@ import themes from "./themes";
 // urlname -> which menu to fetch (core concern)
 // code -> menu code to use for QR
 // theme   -> which visual style to render it with (themes concern)
-// Minimum time the loading screen stays up, so guests can see the
-// "Powered by TapMy.menu" credit on it. TEST (Dec 2026): set to 0 to go back
-// to showing the menu as soon as it has loaded.
+// TEST (Dec 2026): on a random ~1 in 6-7 menu opens, keep the loading screen
+// up for at least MIN_LOADING_MS so guests can see the "Powered by TapMy.menu"
+// credit. All other opens show the menu as soon as it has loaded.
+// To turn the test off: set SLOW_LOADING_CHANCE = 0.
 const MIN_LOADING_MS = 2000;
+const SLOW_LOADING_CHANCE = 0.15;
 
 export default function DigitalMenu({ urlname, theme = "luxury" }) {
   const loaded = useDigitalMenu(urlname);
-  const [minDone, setMinDone] = useState(MIN_LOADING_MS <= 0);
+  // Decided once per page open.
+  const [slow] = useState(() => MIN_LOADING_MS > 0 && Math.random() < SLOW_LOADING_CHANCE);
+  const [minDone, setMinDone] = useState(!slow);
   useEffect(() => {
-    if (MIN_LOADING_MS <= 0) return undefined;
+    if (!slow) return undefined;
     const t = setTimeout(() => setMinDone(true), MIN_LOADING_MS);
     return () => clearTimeout(t);
-  }, []);
+  }, [slow]);
   // Keep showing "loading" until the minimum time has passed (errors show at once).
   const menuData = useMemo(
     () => (!minDone && loaded.status === "ready" ? { ...loaded, status: "loading" } : loaded),
