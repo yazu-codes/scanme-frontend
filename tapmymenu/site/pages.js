@@ -647,14 +647,14 @@ const PAGES = {
     bg: {
       title: "Дигитално меню за ресторанти в Благоевград | TapMyMenu",
       description:
-        "NFC и QR менюта за ресторанти, барове и хотели в Благоевград. Вижте живите менюта на 11 наши клиенти в града и запазете безплатно посещение.",
+        "NFC и QR менюта за ресторанти, барове и хотели в Благоевград. Вижте живите менюта на 12 наши клиенти в града и запазете безплатно посещение.",
       h1: "Дигитални менюта за заведения и хотели в Благоевград",
       lead:
-        "В Благоевград работим с барове, ресторанти, хотели, пицария и сладкарница. Разгледайте менютата им на живо и вижте как изглежда TapMyMenu в обект като вашия.",
+        "В Благоевград работим с барове, ресторанти, хотели, кафене, пицария и сладкарница. Разгледайте менютата им на живо и вижте как изглежда TapMyMenu в обект като вашия.",
       body: `
 <h2>Нашите клиенти в Благоевград</h2>
 <p>Всяко име води към истинското дигитално меню на обекта – точно каквото виждат гостите им, когато докоснат или сканират менюто на масата.</p>
-<ul class="tmm-local-clients"><li><a href="/be-free"><strong>Bar Be Free</strong></a> – бар, кв. Струмско</li><li><a href="/havana"><strong>Хотел-Ресторант „Хавана“</strong></a> – хотел и ресторант</li><li><a href="/omon"><strong>Ресторант Омон</strong></a> – ресторант и хотелски комплекс</li><li><a href="/sakura"><strong>Sakura</strong></a> – ресторант</li><li><a href="/frame"><strong>Frame Bar & Food</strong></a> – бар и ресторант</li><li><a href="/desita"><strong>Bar & Dinner Desita</strong></a> – бар и ресторант</li><li><a href="/shery"><strong>Shery Bar & Dinner</strong></a> – бар и ресторант</li><li><a href="/sky"><strong>SKY Bar&Dinner</strong></a> – бар и ресторант</li><li><a href="/prokopovich"><strong>Сръбска скара „Прокопович“</strong></a> – скара</li><li><a href="/modo"><strong>MODO pizza e panini</strong></a> – пицария</li><li><a href="/ganache"><strong>Ganache Cake House</strong></a> – сладкарница</li></ul>
+<ul class="tmm-local-clients"><li><a href="/be-free"><strong>Bar Be Free</strong></a> – бар, кв. Струмско</li><li><a href="/havana"><strong>Хотел-Ресторант „Хавана“</strong></a> – хотел и ресторант</li><li><a href="/omon"><strong>Ресторант Омон</strong></a> – ресторант и хотелски комплекс</li><li><a href="/sakura"><strong>Sakura</strong></a> – ресторант</li><li><a href="/frame"><strong>Frame Bar & Food</strong></a> – бар и ресторант</li><li><a href="/desita"><strong>Bar & Dinner Desita</strong></a> – бар и ресторант</li><li><a href="/shery"><strong>Shery Bar & Dinner</strong></a> – бар и ресторант</li><li><a href="/sky"><strong>SKY Bar&Dinner</strong></a> – бар и ресторант</li><li><a href="/prokopovich"><strong>Сръбска скара „Прокопович“</strong></a> – скара</li><li><a href="/modo"><strong>MODO pizza e panini</strong></a> – пицария</li><li><a href="/ganache"><strong>Ganache Cake House</strong></a> – сладкарница</li><li><a href="/vision-cafe"><strong>Vision Cafe</strong></a> – кафене</li></ul>
 <h2>Какво получава заведението</h2>
 <ul>
 <li><strong>Меню на езика на госта.</strong> Студентите и гостите от чужбина виждат менюто на своя език, със снимки и алергени, без сервитьорът да превежда.</li>
@@ -675,14 +675,14 @@ const PAGES = {
     en: {
       title: "Digital menus for restaurants in Blagoevgrad | TapMyMenu",
       description:
-        "NFC and QR menus for restaurants, bars and hotels in Blagoevgrad. See the live menus of 11 of our clients in the city and book a free visit.",
+        "NFC and QR menus for restaurants, bars and hotels in Blagoevgrad. See the live menus of 12 of our clients in the city and book a free visit.",
       h1: "Digital menus for venues and hotels in Blagoevgrad",
       lead:
-        "In Blagoevgrad we work with bars, restaurants, hotels, a pizzeria and a cake house. Browse their live menus and see what TapMyMenu looks like in a venue like yours.",
+        "In Blagoevgrad we work with bars, restaurants, hotels, a café, a pizzeria and a cake house. Browse their live menus and see what TapMyMenu looks like in a venue like yours.",
       body: `
 <h2>Our clients in Blagoevgrad</h2>
 <p>Each name opens the venue's real digital menu – exactly what their guests see when they tap or scan the menu on the table.</p>
-<ul class="tmm-local-clients"><li><a href="/be-free"><strong>Bar Be Free</strong></a> – bar, Strumsko district</li><li><a href="/havana"><strong>Хотел-Ресторант „Хавана“</strong></a> – hotel and restaurant</li><li><a href="/omon"><strong>Ресторант Омон</strong></a> – restaurant and hotel complex</li><li><a href="/sakura"><strong>Sakura</strong></a> – restaurant</li><li><a href="/frame"><strong>Frame Bar & Food</strong></a> – bar and restaurant</li><li><a href="/desita"><strong>Bar & Dinner Desita</strong></a> – bar and restaurant</li><li><a href="/shery"><strong>Shery Bar & Dinner</strong></a> – bar and restaurant</li><li><a href="/sky"><strong>SKY Bar&Dinner</strong></a> – bar and restaurant</li><li><a href="/prokopovich"><strong>Сръбска скара „Прокопович“</strong></a> – grill</li><li><a href="/modo"><strong>MODO pizza e panini</strong></a> – pizzeria</li><li><a href="/ganache"><strong>Ganache Cake House</strong></a> – cake house</li></ul>
+<ul class="tmm-local-clients"><li><a href="/be-free"><strong>Bar Be Free</strong></a> – bar, Strumsko district</li><li><a href="/havana"><strong>Хотел-Ресторант „Хавана“</strong></a> – hotel and restaurant</li><li><a href="/omon"><strong>Ресторант Омон</strong></a> – restaurant and hotel complex</li><li><a href="/sakura"><strong>Sakura</strong></a> – restaurant</li><li><a href="/frame"><strong>Frame Bar & Food</strong></a> – bar and restaurant</li><li><a href="/desita"><strong>Bar & Dinner Desita</strong></a> – bar and restaurant</li><li><a href="/shery"><strong>Shery Bar & Dinner</strong></a> – bar and restaurant</li><li><a href="/sky"><strong>SKY Bar&Dinner</strong></a> – bar and restaurant</li><li><a href="/prokopovich"><strong>Сръбска скара „Прокопович“</strong></a> – grill</li><li><a href="/modo"><strong>MODO pizza e panini</strong></a> – pizzeria</li><li><a href="/ganache"><strong>Ganache Cake House</strong></a> – cake house</li><li><a href="/vision-cafe"><strong>Vision Cafe</strong></a> – café</li></ul>
 <h2>What the venue gets</h2>
 <ul>
 <li><strong>A menu in the guest's language.</strong> Students and visitors from abroad see the menu in their own language, with photos and allergens, without the waiter translating.</li>
