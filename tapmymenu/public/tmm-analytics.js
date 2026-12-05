@@ -15,6 +15,7 @@
  *     click_call      phone links
  *     click_viber     Viber links
  *     click_email     email links
+ *     click_demo      the "See a live menu" button in the hero
  * - Used by the landing page (public/index.html) and the content pages (site/layout.js).
  *   Client menu pages (React app) don't load it.
  */
@@ -31,6 +32,8 @@
         off: "Аналитичните бисквитки са изключени.",
         on: "Включи отново",
         link: "Бисквитки",
+        more: "Повече",
+        privacy: "/privacy",
       }
     : {
         text: "By continuing, you accept basic analytics cookies that help our startup see which pages are useful.",
@@ -39,6 +42,8 @@
         off: "Analytics cookies are switched off.",
         on: "Switch back on",
         link: "Cookies",
+        more: "More",
+        privacy: "/en/privacy",
       };
 
   function getChoice() {
@@ -104,7 +109,12 @@
       '<p class="tmm-consent-text"></p><div class="tmm-consent-btns">' +
       '<button type="button" class="tmm-consent-no"></button>' +
       '<button type="button" class="tmm-consent-yes"></button></div>';
-    bar.querySelector("p").textContent = off ? T.off : T.text;
+    var p = bar.querySelector("p");
+    p.textContent = (off ? T.off : T.text) + " ";
+    var more = document.createElement("a");
+    more.href = T.privacy;
+    more.textContent = T.more;
+    p.appendChild(more);
     var no = bar.querySelector(".tmm-consent-no");
     var yes = bar.querySelector(".tmm-consent-yes");
     if (off) {
@@ -150,6 +160,7 @@
     else if (/^viber:/i.test(href)) window.tmmTrack("click_viber", where);
     else if (/^mailto:/i.test(href)) window.tmmTrack("click_email", where);
     else if (/#tmm-book$/.test(href)) window.tmmTrack("click_book", where);
+    else if (a.classList.contains("tmm-demo")) window.tmmTrack("click_demo", where);
   });
 
   // Calendly sends a postMessage when a visit is booked in the embedded widget.

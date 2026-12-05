@@ -149,6 +149,11 @@ const LANDING = {
 function landingPage(lang) {
   const L = LANDING[lang];
   let html = onlyLang(stripHead(RAW), lang).replace(/<html lang="[a-z]+"/, `<html lang="${lang}"`);
+  // The landing page is static HTML: it doesn't use the React app, so don't make
+  // visitors download its bundle (~580 KB JS + ~190 KB CSS). Menu pages keep it.
+  html = html
+    .replace(/<script[^>]*\bsrc="\/static\/js\/[^"]+"[^>]*><\/script>/g, "")
+    .replace(/<link[^>]*\bhref="\/static\/css\/[^"]+"[^>]*>/g, "");
   return addHead(
     html,
     headTags({

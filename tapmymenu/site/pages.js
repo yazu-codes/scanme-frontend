@@ -16,6 +16,9 @@ const LABELS = {
     restaurants: "Меню за ресторант",
     clients: "Клиенти",
     blog: "Блог",
+    privacy: "Поверителност",
+    "digitalno-menyu-blagoevgrad": "Благоевград",
+    "digitalno-menyu-bansko": "Банско",
   },
   en: {
     roomservice: "Room service",
@@ -26,6 +29,9 @@ const LABELS = {
     restaurants: "Menu for restaurants",
     clients: "Clients",
     blog: "Blog (Bulgarian)",
+    privacy: "Privacy",
+    "digitalno-menyu-blagoevgrad": "Blagoevgrad",
+    "digitalno-menyu-bansko": "Bansko",
   },
 };
 
@@ -534,6 +540,227 @@ const PAGES = {
       related: ["qr-menu", "nfc-menu", "clients", "prices"],
     },
     service: { bg: "Дигитално меню за ресторанти, кафенета и барове", en: "Digital menu for restaurants, cafés and bars" },
+  },
+
+  // ------------------------------------------------------------------ PRIVACY
+  // {{CONTROLLER}} is replaced with the company name/ЕИК from COMPANY_LEGAL_NAME /
+  // COMPANY_EIK (site/layout.js); without them it shows "TapMyMenu".
+  privacy: {
+    plain: true,
+    bg: {
+      title: "Политика за поверителност | TapMyMenu",
+      description:
+        "Какви лични данни събира сайтът на TapMyMenu, защо, колко дълго ги пазим, с кого ги споделяме и как можете да упражните правата си.",
+      h1: "Политика за поверителност",
+      lead: "Кратко и ясно: какви данни събира сайтът tapmy.menu, за какво ги използваме и какви са вашите права.",
+      body: `
+<h2>Кой обработва данните</h2>
+<p>Администратор на личните данни е {{CONTROLLER}}. Връзка: <a href="mailto:office@tapmy.menu">office@tapmy.menu</a>, телефон <a href="tel:+359878780915">+359 878 780 915</a>.</p>
+<p>Тази политика се отнася за сайта на TapMyMenu: началната страница, продуктовите страници, цените, клиентите и блога.</p>
+<h2>Какви данни събираме и защо</h2>
+<h3>Заявка за посещение</h3>
+<p>Когато попълните формата, получаваме вашето име, телефон, името на обекта и града. Използваме ги само за да се свържем с вас и да уговорим посещението. Основание: предприемане на стъпки по ваше искане преди сключване на договор (чл. 6, пар. 1, б. „б“ от ОРЗД).</p>
+<h3>Запазване на час през Calendly</h3>
+<p>Ако запазите час през календара, Calendly получава данните, които въведете там (например име, имейл и избрания час), и ни ги предава, за да проведем посещението. Основанието е същото като при формата.</p>
+<h3>Когато ни пишете или се обадите</h3>
+<p>Ако ни се обадите, пишете ни във Viber или по имейл, пазим кореспонденцията, за да отговорим и да проследим запитването.</p>
+<h3>Анализ на посещенията (Google Analytics)</h3>
+<p>Използваме Google Analytics 4, за да разберем кои страници се четат и кои бутони се натискат (например „Запазете посещение“ или телефона). Google Analytics записва бисквитки и събира данни като посетени страници, тип устройство и браузър, приблизително местоположение и откъде идвате. Не използваме данните за реклама и рекламните функции са изключени. Основание: законен интерес да подобряваме сайта (чл. 6, пар. 1, б. „е“ от ОРЗД).</p>
+<p><strong>Можете да се откажете по всяко време</strong> чрез бутона „Откажи“ в лентата долу или чрез връзката „Бисквитки“ във футъра. След отказ Google Analytics не се зарежда във вашия браузър, а бисквитките му се изтриват.</p>
+<h3>Технически данни</h3>
+<p>Хостинг доставчикът ни обработва технически данни като IP адрес и време на заявката, за да работи сайтът и да е защитен. Шрифтовете на сайта се зареждат от Google Fonts, при което браузърът ви изпраща IP адреса си до Google.</p>
+<h2>Бисквитки и локално съхранение</h2>
+<table>
+<tr><th>Име</th><th>От кого</th><th>За какво</th></tr>
+<tr><td>_ga, _ga_*</td><td>Google Analytics</td><td>Разграничава посетителите за статистиката</td></tr>
+<tr><td>tmm-consent</td><td>TapMyMenu (локално съхранение в браузъра)</td><td>Запомня дали сте приели или отказали анализа</td></tr>
+</table>
+<h2>С кого споделяме данните</h2>
+<p>Не продаваме данни. Използваме доставчици, които ги обработват от наше име: Web3Forms (доставка на заявките от формата), Calendly (запазване на час), Google (Analytics и шрифтове) и Railway (хостинг на сайта). Някои от тях са извън Европейския съюз. В тези случаи предаването става с гаранциите, които допуска ОРЗД, например стандартни договорни клаузи на ЕС или Рамката за защита на данните ЕС–САЩ.</p>
+<h2>Колко дълго пазим данните</h2>
+<ul>
+<li><strong>Заявки и кореспонденция:</strong> докато са нужни за уговаряне на посещението и до 2 години след последния контакт. Ако станете клиент, пазим ги според договора и счетоводното законодателство.</li>
+<li><strong>Google Analytics:</strong> до 14 месеца, според настройките за съхранение в Google Analytics.</li>
+</ul>
+<h2>Вашите права</h2>
+<p>Имате право на достъп до данните си, на коригиране, изтриване, ограничаване на обработването, преносимост и на възражение срещу обработване на основание законен интерес (включително анализа на посещенията). Пишете ни на <a href="mailto:office@tapmy.menu">office@tapmy.menu</a> и ще отговорим до един месец.</p>
+<p>Имате право да подадете жалба до Комисията за защита на личните данни (<a href="https://www.cpdp.bg/" rel="noopener" target="_blank">cpdp.bg</a>).</p>
+<h2>Промени</h2>
+<p>Ако променим начина, по който обработваме данни, ще обновим тази страница.</p>
+<p class="tmm-note">Последна промяна: 5 декември 2026 г.</p>`,
+      faq: [],
+      related: ["prices", "clients"],
+    },
+    en: {
+      title: "Privacy policy | TapMyMenu",
+      description:
+        "What personal data the TapMyMenu website collects, why, how long we keep it, who we share it with and how you can exercise your rights.",
+      h1: "Privacy policy",
+      lead: "Short and clear: what data the tapmy.menu website collects, what we use it for and what your rights are.",
+      body: `
+<h2>Who processes the data</h2>
+<p>The data controller is {{CONTROLLER}}. Contact: <a href="mailto:office@tapmy.menu">office@tapmy.menu</a>, phone <a href="tel:+359878780915">+359 878 780 915</a>.</p>
+<p>This policy covers the TapMyMenu website: the homepage, product pages, prices, clients and the blog.</p>
+<h2>What we collect and why</h2>
+<h3>Visit requests</h3>
+<p>When you fill in the form we receive your name, phone, venue name and town. We use them only to contact you and arrange the visit. Legal basis: steps taken at your request before entering into a contract (Art. 6(1)(b) GDPR).</p>
+<h3>Booking through Calendly</h3>
+<p>If you book a time in the calendar, Calendly receives the details you enter there (such as name, email and the chosen time) and passes them to us so we can hold the visit. The legal basis is the same as for the form.</p>
+<h3>When you message or call us</h3>
+<p>If you call us, message us on Viber or email us, we keep the correspondence to reply and follow up on your request.</p>
+<h3>Visit analytics (Google Analytics)</h3>
+<p>We use Google Analytics 4 to see which pages are read and which buttons are pressed (for example "Book a visit" or the phone link). Google Analytics sets cookies and collects data such as pages visited, device and browser type, approximate location and where you came from. We don't use the data for advertising, and advertising features are switched off. Legal basis: our legitimate interest in improving the website (Art. 6(1)(f) GDPR).</p>
+<p><strong>You can opt out at any time</strong> with the "Opt out" button in the bar at the bottom or the "Cookies" link in the footer. After opting out, Google Analytics is not loaded in your browser and its cookies are deleted.</p>
+<h3>Technical data</h3>
+<p>Our hosting provider processes technical data such as IP address and request time to run and protect the website. The site's fonts load from Google Fonts, which means your browser sends its IP address to Google.</p>
+<h2>Cookies and local storage</h2>
+<table>
+<tr><th>Name</th><th>Set by</th><th>Purpose</th></tr>
+<tr><td>_ga, _ga_*</td><td>Google Analytics</td><td>Tells visitors apart for the statistics</td></tr>
+<tr><td>tmm-consent</td><td>TapMyMenu (browser local storage)</td><td>Remembers whether you accepted or opted out of analytics</td></tr>
+</table>
+<h2>Who we share data with</h2>
+<p>We don't sell data. We use providers that process it on our behalf: Web3Forms (delivering form requests), Calendly (booking), Google (Analytics and fonts) and Railway (website hosting). Some of them are outside the European Union. In those cases transfers rely on safeguards allowed by the GDPR, such as EU standard contractual clauses or the EU-US Data Privacy Framework.</p>
+<h2>How long we keep data</h2>
+<ul>
+<li><strong>Requests and correspondence:</strong> as long as needed to arrange the visit and up to 2 years after the last contact. If you become a client, we keep them as the contract and accounting law require.</li>
+<li><strong>Google Analytics:</strong> up to 14 months, according to the retention setting in Google Analytics.</li>
+</ul>
+<h2>Your rights</h2>
+<p>You have the right to access your data, to have it corrected or erased, to restrict processing, to data portability and to object to processing based on legitimate interest (including visit analytics). Write to <a href="mailto:office@tapmy.menu">office@tapmy.menu</a> and we will reply within one month.</p>
+<p>You have the right to lodge a complaint with the Bulgarian Commission for Personal Data Protection (<a href="https://www.cpdp.bg/en/" rel="noopener" target="_blank">cpdp.bg</a>).</p>
+<h2>Changes</h2>
+<p>If we change how we process data, we will update this page.</p>
+<p class="tmm-note">Last updated: 5 December 2026.</p>`,
+      faq: [],
+      related: ["prices", "clients"],
+    },
+  },
+
+  // ------------------------------------------------------------------ LOCAL PAGES
+  // Only clients whose town was confirmed (name + phone in public listings, Dec 2026).
+  "digitalno-menyu-blagoevgrad": {
+    service: { bg: "Дигитални NFC и QR менюта за заведения и хотели в Благоевград", en: "Digital NFC and QR menus for venues and hotels in Blagoevgrad" },
+    areaServed: { "@type": "City", name: "Blagoevgrad" },
+    bg: {
+      title: "Дигитално меню за ресторанти в Благоевград | TapMyMenu",
+      description:
+        "NFC и QR менюта за ресторанти, барове и хотели в Благоевград. Вижте живите менюта на 11 наши клиенти в града и запазете безплатно посещение.",
+      h1: "Дигитални менюта за заведения и хотели в Благоевград",
+      lead:
+        "В Благоевград работим с барове, ресторанти, хотели, пицария и сладкарница. Разгледайте менютата им на живо и вижте как изглежда TapMyMenu в обект като вашия.",
+      body: `
+<h2>Нашите клиенти в Благоевград</h2>
+<p>Всяко име води към истинското дигитално меню на обекта – точно каквото виждат гостите им, когато докоснат или сканират менюто на масата.</p>
+<ul class="tmm-local-clients"><li><a href="/be-free"><strong>Bar Be Free</strong></a> – бар, кв. Струмско</li><li><a href="/havana"><strong>Хотел-Ресторант „Хавана“</strong></a> – хотел и ресторант</li><li><a href="/omon"><strong>Ресторант Омон</strong></a> – ресторант и хотелски комплекс</li><li><a href="/sakura"><strong>Sakura</strong></a> – ресторант</li><li><a href="/frame"><strong>Frame Bar & Food</strong></a> – бар и ресторант</li><li><a href="/desita"><strong>Bar & Dinner Desita</strong></a> – бар и ресторант</li><li><a href="/shery"><strong>Shery Bar & Dinner</strong></a> – бар и ресторант</li><li><a href="/sky"><strong>SKY Bar&Dinner</strong></a> – бар и ресторант</li><li><a href="/prokopovich"><strong>Сръбска скара „Прокопович“</strong></a> – скара</li><li><a href="/modo"><strong>MODO pizza e panini</strong></a> – пицария</li><li><a href="/ganache"><strong>Ganache Cake House</strong></a> – сладкарница</li></ul>
+<h2>Какво получава заведението</h2>
+<ul>
+<li><strong>Меню на езика на госта.</strong> Студентите и гостите от чужбина виждат менюто на своя език, със снимки и алергени, без сервитьорът да превежда.</li>
+<li><strong>Цени и ястия, които сменяте сами.</strong> Обедно меню, промоция или ново ястие – променяте ги от телефона, без препечатване.</li>
+<li><strong>Физическо меню в стила на обекта.</strong> Дървен таблет, 3D предмет или дискретен NFC стикер, всеки с QR код.</li>
+<li><strong>Повече отзиви.</strong> Едно докосване води госта до платформите за отзиви, докато е още на масата.</li>
+<li><strong>Рум сървис за хотелите.</strong> Гостите поръчват до стаята от телефона си.</li>
+</ul>
+<h2>Как започваме</h2>
+<p>Идваме в обекта ви с мостри и готов дизайн на вашето меню – посещението е безплатно и отнема около 30 минути. След одобрение на дизайна изработката отнема около 2 работни седмици, а после инсталираме всичко и обучаваме екипа.</p>
+<p>Вижте също <a href="/restaurants">дигиталното меню за ресторанти</a>, <a href="/roomservice">рум сървиса за хотели</a> и <a href="/prices">как се формира цената</a>.</p>`,
+      faq: [
+        ["Идвате ли на място в Благоевград?", "Да. Посещението с мостри и готов дизайн на вашето меню е безплатно и отнема около 30 минути."],
+        ["Мога ли да видя истинско меню, преди да реша?", "Да. По-горе са живите менюта на наши клиенти в Благоевград – отворете което и да е от тях на телефона си."],
+      ],
+      related: ["restaurants", "roomservice", "clients", "prices"],
+    },
+    en: {
+      title: "Digital menus for restaurants in Blagoevgrad | TapMyMenu",
+      description:
+        "NFC and QR menus for restaurants, bars and hotels in Blagoevgrad. See the live menus of 11 of our clients in the city and book a free visit.",
+      h1: "Digital menus for venues and hotels in Blagoevgrad",
+      lead:
+        "In Blagoevgrad we work with bars, restaurants, hotels, a pizzeria and a cake house. Browse their live menus and see what TapMyMenu looks like in a venue like yours.",
+      body: `
+<h2>Our clients in Blagoevgrad</h2>
+<p>Each name opens the venue's real digital menu – exactly what their guests see when they tap or scan the menu on the table.</p>
+<ul class="tmm-local-clients"><li><a href="/be-free"><strong>Bar Be Free</strong></a> – bar, Strumsko district</li><li><a href="/havana"><strong>Хотел-Ресторант „Хавана“</strong></a> – hotel and restaurant</li><li><a href="/omon"><strong>Ресторант Омон</strong></a> – restaurant and hotel complex</li><li><a href="/sakura"><strong>Sakura</strong></a> – restaurant</li><li><a href="/frame"><strong>Frame Bar & Food</strong></a> – bar and restaurant</li><li><a href="/desita"><strong>Bar & Dinner Desita</strong></a> – bar and restaurant</li><li><a href="/shery"><strong>Shery Bar & Dinner</strong></a> – bar and restaurant</li><li><a href="/sky"><strong>SKY Bar&Dinner</strong></a> – bar and restaurant</li><li><a href="/prokopovich"><strong>Сръбска скара „Прокопович“</strong></a> – grill</li><li><a href="/modo"><strong>MODO pizza e panini</strong></a> – pizzeria</li><li><a href="/ganache"><strong>Ganache Cake House</strong></a> – cake house</li></ul>
+<h2>What the venue gets</h2>
+<ul>
+<li><strong>A menu in the guest's language.</strong> Students and visitors from abroad see the menu in their own language, with photos and allergens, without the waiter translating.</li>
+<li><strong>Prices and dishes you change yourself.</strong> Lunch menu, a special or a new dish – change them from your phone, no reprinting.</li>
+<li><strong>A physical menu in your venue's style.</strong> A wooden tablet, a 3D printed piece or a discreet NFC sticker, each with a QR code.</li>
+<li><strong>More reviews.</strong> One tap takes the guest to the review platforms while they're still at the table.</li>
+<li><strong>Room service for hotels.</strong> Guests order to their room from their own phone.</li>
+</ul>
+<h2>How we start</h2>
+<p>We come to your venue with samples and a ready design of your menu – the visit is free and takes about 30 minutes. After you approve the design, production takes about 2 business weeks, then we install everything and train your team.</p>
+<p>See also the <a href="/en/restaurants">digital menu for restaurants</a>, <a href="/en/roomservice">room service for hotels</a> and <a href="/en/prices">how pricing works</a>.</p>`,
+      faq: [
+        ["Do you come to Blagoevgrad in person?", "Yes. The visit with samples and a ready design of your menu is free and takes about 30 minutes."],
+        ["Can I see a real menu before I decide?", "Yes. Above are the live menus of our clients in Blagoevgrad – open any of them on your phone."],
+      ],
+      related: ["restaurants", "roomservice", "clients", "prices"],
+    },
+  },
+
+  "digitalno-menyu-bansko": {
+    service: { bg: "Дигитални NFC и QR менюта за заведения и хотели в Банско", en: "Digital NFC and QR menus for venues and hotels in Bansko" },
+    areaServed: { "@type": "City", name: "Bansko" },
+    bg: {
+      title: "Дигитално меню за ресторанти и хотели в Банско | TapMyMenu",
+      description:
+        "NFC и QR менюта за механи, ресторанти и къщи за гости в Банско: меню на езика на всеки турист, цени за сезона за секунди. Вижте живите менюта на клиентите ни.",
+      h1: "Дигитални менюта за механи, ресторанти и хотели в Банско",
+      lead:
+        "В Банско и Добринище менютата ни са на масите на механи, ресторанти и къщи за гости. Туристите разглеждат менюто на своя език, а вие сменяте цените за сезона за секунди.",
+      body: `
+<h2>Нашите клиенти в Банско и района</h2>
+<p>Всяко име води към истинското дигитално меню на обекта – точно каквото виждат гостите, когато докоснат или сканират менюто.</p>
+<ul class="tmm-local-clients"><li><a href="/kadiyata"><strong>Хан Кадията</strong></a> – хан и къща за гости</li><li><a href="/red-hot"><strong>Red Hot Bansko</strong></a> – стейкхаус и ресторант</li><li><a href="/banski-han"><strong>Механа Бански хан</strong></a> – механа</li><li><a href="/damyanitsa"><strong>Дамяница Bar & Dinner</strong></a> – бар и ресторант</li><li><a href="/babuch"><strong>Механа Бабуч</strong></a> – механа, Добринище</li></ul>
+<blockquote>„Продуктът, който те предлагат, е много по-иновативен и лесен за ползване, но най-вече интересен за клиентите на ресторанта.“ – Ирена, Хан Кадията</blockquote>
+<h2>Защо е полезно в курорт</h2>
+<ul>
+<li><strong>Гости от много държави.</strong> Менюто се показва на езика на телефона на госта, със снимки и алергени – без превод от персонала в най-натоварените вечери.</li>
+<li><strong>Различни менюта за зимния и летния сезон.</strong> Сменяте ястия, цени и наличност от контролния панел, без да препечатвате менюта за всяка маса.</li>
+<li><strong>Механа с характер.</strong> Гравираният дървен таблет пасва на традиционния интериор, а 3D предметът или NFC стикерът – на модерния.</li>
+<li><strong>Рум сървис и информация за къщите за гости.</strong> Гостите поръчват до стаята и намират Wi-Fi, часове и правила на едно място.</li>
+<li><strong>Повече отзиви от туристите.</strong> Едно докосване води госта до платформите за отзиви, докато е доволен.</li>
+</ul>
+<h2>Как започваме</h2>
+<p>Идваме в обекта ви с мостри и готов дизайн на вашето меню – безплатно, около 30 минути. Изработката отнема около 2 работни седмици след одобрение на дизайна, така че планирайте преди началото на сезона.</p>
+<p>Вижте също <a href="/wooden-menus">дървените и 3D менюта</a>, <a href="/roomservice">рум сървиса</a> и <a href="/blog/menyu-na-chuzhdi-ezitsi">менюто на чужди езици за туристи</a>.</p>`,
+      faq: [
+        ["Идвате ли на място в Банско?", "Да. Посещението с мостри и готов дизайн на вашето меню е безплатно и отнема около 30 минути."],
+        ["Колко време преди сезона трябва да поръчам?", "Изработката отнема около 2 работни седмици след одобрение на дизайна, плюс инсталация. Свържете се с нас няколко седмици преди началото на сезона."],
+      ],
+      related: ["wooden-menus", "roomservice", "clients", "prices"],
+    },
+    en: {
+      title: "Digital menus for restaurants and hotels in Bansko | TapMyMenu",
+      description:
+        "NFC and QR menus for taverns, restaurants and guest houses in Bansko: the menu in every tourist's language, seasonal prices changed in seconds. See our clients' live menus.",
+      h1: "Digital menus for taverns, restaurants and hotels in Bansko",
+      lead:
+        "In Bansko and Dobrinishte our menus are on the tables of taverns, restaurants and guest houses. Tourists read the menu in their own language, and you change seasonal prices in seconds.",
+      body: `
+<h2>Our clients in Bansko and the area</h2>
+<p>Each name opens the venue's real digital menu – exactly what guests see when they tap or scan the menu.</p>
+<ul class="tmm-local-clients"><li><a href="/kadiyata"><strong>Хан Кадията</strong></a> – inn and guest house</li><li><a href="/red-hot"><strong>Red Hot Bansko</strong></a> – steakhouse and restaurant</li><li><a href="/banski-han"><strong>Механа Бански хан</strong></a> – traditional tavern</li><li><a href="/damyanitsa"><strong>Дамяница Bar & Dinner</strong></a> – bar and restaurant</li><li><a href="/babuch"><strong>Механа Бабуч</strong></a> – traditional tavern, Dobrinishte</li></ul>
+<blockquote>"The product they offer is far more innovative and easy to use, and above all interesting for the restaurant's guests." – Irena, Han Kadiyata (translated from Bulgarian)</blockquote>
+<h2>Why it helps in a resort</h2>
+<ul>
+<li><strong>Guests from many countries.</strong> The menu shows in the language of the guest's phone, with photos and allergens – no translating by staff on the busiest evenings.</li>
+<li><strong>Different menus for winter and summer.</strong> Change dishes, prices and availability from the control panel, without reprinting menus for every table.</li>
+<li><strong>A tavern with character.</strong> An engraved wooden tablet suits a traditional interior; a 3D piece or an NFC sticker suits a modern one.</li>
+<li><strong>Room service and information for guest houses.</strong> Guests order to the room and find Wi-Fi, hours and house rules in one place.</li>
+<li><strong>More reviews from tourists.</strong> One tap takes the guest to the review platforms while they're happy.</li>
+</ul>
+<h2>How we start</h2>
+<p>We come to your venue with samples and a ready design of your menu – free, about 30 minutes. Production takes about 2 business weeks after you approve the design, so plan ahead of the season.</p>
+<p>See also <a href="/en/wooden-menus">wooden and 3D menus</a>, <a href="/en/roomservice">room service</a> and <a href="/blog/menyu-na-chuzhdi-ezitsi">menus in foreign languages for tourists</a> (Bulgarian).</p>`,
+      faq: [
+        ["Do you come to Bansko in person?", "Yes. The visit with samples and a ready design of your menu is free and takes about 30 minutes."],
+        ["How long before the season should I order?", "Production takes about 2 business weeks after the design is approved, plus installation. Get in touch a few weeks before the season starts."],
+      ],
+      related: ["wooden-menus", "roomservice", "clients", "prices"],
+    },
   },
 };
 

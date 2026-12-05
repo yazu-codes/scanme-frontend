@@ -3,9 +3,9 @@
 // Router for the content pages. server.js calls site.handle(path) before it
 // treats an address as a client menu, so these names can never be used as a
 // menu's url name: roomservice, clients, klienti, prices, ceni, rumsarvis,
-// nfc-menu, qr-menu, wooden-menus, restaurants, blog, en.
+// nfc-menu, qr-menu, wooden-menus, restaurants, privacy, blog, en.
 
-const { renderPage, SITE, T } = require("./layout");
+const { renderPage, SITE, T, COMPANY } = require("./layout");
 const { PAGES, LABELS } = require("./pages");
 const { POSTS } = require("./blog");
 const { loadClients, clientsPage } = require("./clients");
@@ -56,6 +56,8 @@ function createSite({ RAW, getOwners, getMenu }) {
     const c = page[lang];
     const t = T[lang];
     const second = slug === "prices" ? [pathFor(lang, "roomservice"), LABELS[lang].roomservice, true] : [pathFor(lang, "prices"), LABELS[lang].prices, true];
+    const controller = [COMPANY.legalName || "TapMyMenu", COMPANY.eik ? `${t.eik} ${COMPANY.eik}` : ""].filter(Boolean).join(", ");
+    const body = c.body.replace(/\{\{CONTROLLER\}\}/g, esc(controller));
     return renderPage(shared, {
       lang,
       path: pathFor(lang, slug),
@@ -63,21 +65,24 @@ function createSite({ RAW, getOwners, getMenu }) {
       description: c.description,
       alternates: alternatesFor(slug),
       crumbs: [homeCrumb(lang), [pathFor(lang, slug), LABELS[lang][slug]]],
-      hero: { h1: c.h1, lead: c.lead, ctas: [[t.bookHref, t.ctaBtn], second] },
-      body: prose(c.body),
+      hero: { h1: c.h1, lead: c.lead, ctas: page.plain ? null : [[t.bookHref, t.ctaBtn], second] },
+      body: prose(body),
       faq: c.faq,
       related: relatedLinks(lang, c.related),
-      ld: [
-        {
-          "@type": "Service",
-          "@id": `${SITE}${pathFor(lang, slug)}#service`,
-          name: page.service[lang],
-          serviceType: page.service[lang],
-          url: `${SITE}${pathFor(lang, slug)}`,
-          provider: { "@id": `${SITE}/#organization` },
-          areaServed: { "@type": "Country", name: "Bulgaria" },
-        },
-      ],
+      noCta: !!page.plain,
+      ld: page.service
+        ? [
+            {
+              "@type": "Service",
+              "@id": `${SITE}${pathFor(lang, slug)}#service`,
+              name: page.service[lang],
+              serviceType: page.service[lang],
+              url: `${SITE}${pathFor(lang, slug)}`,
+              provider: { "@id": `${SITE}/#organization` },
+              areaServed: page.areaServed ? page.areaServed : { "@type": "Country", name: "Bulgaria" },
+            },
+          ]
+        : [],
     });
   }
 
