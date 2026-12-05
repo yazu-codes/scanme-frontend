@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { LoadingCredit } from "./DigitalMenu/themes/shared/PoweredBy";
 
 function setMeta(name, content, isProperty = false) {
   const attr = isProperty ? 'property' : 'name';
@@ -639,6 +640,7 @@ export default function DigitalMenu({ urlname }) {
       <div className="dm-root dm-state-message" style={cssVars}>
         <div className="dm-spinner" aria-hidden="true" />
         <p>Loading menu…</p>
+        <LoadingCredit />
         <DigitalMenuStyles />
       </div>
     );

@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useRef, useState } from "react";
+import { LoadingCredit } from "../shared/PoweredBy";
 import "./lantern-theme.css";
 
 import useBodyBackgroundSync from "../shared/hooks/useBodyBackgroundSync";
@@ -155,6 +156,7 @@ export default function LanternTheme({ urlname, status, owner, config, categorie
           <LanternOrnament className={status === "error" ? "ln-status-orn" : "ln-status-orn ln-swing"} />
           <p>{status === "error" ? strings.error : strings.loading}</p>
         </div>
+        {status === "error" ? null : <LoadingCredit />}
       </div>
     );
   }
