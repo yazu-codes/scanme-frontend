@@ -23,6 +23,8 @@ const LABELS = {
     "digitalno-menyu-sofia": "София",
     "digitalno-menyu-bar": "Меню за бар",
     "digitalno-menyu-plazh": "Меню за плаж",
+    "digitalno-menyu-diskoteka": "Меню за дискотека и клуб",
+    "digitalno-menyu-fitnes": "Меню за фитнес",
   },
   en: {
     roomservice: "Room service",
@@ -40,6 +42,8 @@ const LABELS = {
     "digitalno-menyu-sofia": "Sofia",
     "digitalno-menyu-bar": "Menu for bars",
     "digitalno-menyu-plazh": "Menu for beach bars",
+    "digitalno-menyu-diskoteka": "Menu for clubs",
+    "digitalno-menyu-fitnes": "Menu for gyms",
   },
 };
 
@@ -1044,6 +1048,144 @@ const PAGES = {
         ["How long before the season should I order?", "Production takes about 2 business weeks after the design is approved, plus installation. Get in touch a few weeks before opening."],
       ],
       related: ["digitalno-menyu-bar", "digitalno-menyu-chernomorie", "nfc-menu", "prices"],
+    },
+  },
+
+  // ------------------------------------------------------------------ CLUB / DISCO
+  "digitalno-menyu-diskoteka": {
+    service: { bg: "Дигитално NFC и QR меню за дискотека и нощен клуб", en: "Digital NFC and QR menu for nightclubs" },
+    bg: {
+      title: "Дигитално меню за дискотека и клуб | TapMyMenu",
+      description:
+        "Дигитално меню за дискотека и нощен клуб: напитки, бутилки и пакети за маси на телефона на госта, с едно докосване в тъмното. Цените за всяко парти сменяте сами.",
+      h1: "Дигитално меню за дискотека и клуб",
+      lead:
+        "В клуба е тъмно и шумно, а сервитьорът няма време да обяснява. С TapMyMenu гостът докосва стикера на масата и вижда напитките, бутилките и пакетите за маса на своя телефон, на своя език.",
+      body: `
+<h2>Защо хартиеното меню не работи в клуба</h2>
+<p>В дискотеката менюто трябва да се прочете на слаба светлина, през музиката и бързо. Хартията се мокри и изчезва от масите, цените се сменят за всяко парти и гост изпълнител, а в курортите голяма част от гостите не четат на български.</p>
+<h2>Какво получава клубът</h2>
+<ul>
+<li><strong>Отваряне с едно докосване.</strong> Гостът доближава телефона до NFC стикера или таблета на масата и менюто се отваря – без да търси QR код на тъмно. QR кодът остава за телефоните без NFC.</li>
+<li><strong>Бутилки и пакети за маси.</strong> Покажете бутилките, пакетите за VIP маси и коктейлите със снимки и цени, подредени така, както продавате.</li>
+<li><strong>Цени за всяко събитие.</strong> Различни цени за специално парти, промоция преди полунощ или нещо, което е свършило – сменяте ги от контролния панел за секунди.</li>
+<li><strong>Меню на езика на госта.</strong> Туристите разглеждат менюто на своя език, без персоналът да превежда през музиката.</li>
+<li><strong>Меню, което пасва на интериора.</strong> Дискретен NFC стикер, 3D предмет с вашето лого или гравиран таблет.</li>
+<li><strong>Повече отзиви.</strong> Едно докосване води госта към платформите за отзиви.</li>
+<li><strong>Анализи.</strong> Виждате кои напитки и пакети се разглеждат най-много.</li>
+</ul>
+<h2>Как започваме</h2>
+<p>Идваме в клуба с мостри и готов дизайн на вашето меню – безплатно, около 30 минути. Изработката отнема около 2 работни седмици след одобрение на дизайна, после инсталираме всичко и показваме на екипа как работи.</p>
+<p>Вижте също <a href="/digitalno-menyu-bar">дигиталното меню за бар</a>, <a href="/nfc-menu">NFC менюто</a> и <a href="/prices">как се формира цената</a>.</p>`,
+      faq: [
+        ["Работи ли на тъмно?", "Да. С NFC гостът просто доближава телефона до стикера или таблета – не е нужно да насочва камерата. Менюто се отваря на екрана на телефона."],
+        ["Мога ли да сменям цените за конкретно парти?", "Да. Цени, промоции и наличност сменяте от контролния панел по всяко време, а гостите виждат промяната веднага."],
+        ["Трябва ли гостите да теглят приложение?", "Не. Менюто се отваря в браузъра на телефона."],
+      ],
+      related: ["digitalno-menyu-bar", "nfc-menu", "wooden-menus", "prices"],
+    },
+    en: {
+      title: "Digital Menu for Nightclubs and Discos | TapMyMenu",
+      description:
+        "A digital menu for nightclubs and discos: drinks, bottles and table packages on the guest's phone, opened with one tap in the dark. Prices change per party.",
+      h1: "Digital menu for nightclubs and discos",
+      lead:
+        "A club is dark and loud, and waiters have no time to explain. With TapMyMenu the guest taps the sticker on the table and sees drinks, bottles and table packages on their own phone, in their own language.",
+      body: `
+<h2>Why a paper menu doesn't work in a club</h2>
+<p>In a club the menu has to be read in low light, over the music, and fast. Paper gets wet and disappears from the tables, prices change for every party and guest DJ, and in resorts many guests don't read Bulgarian.</p>
+<h2>What the club gets</h2>
+<ul>
+<li><strong>Opens with one tap.</strong> The guest holds the phone to the NFC sticker or tablet on the table and the menu opens – no hunting for a QR code in the dark. The QR code stays for phones without NFC.</li>
+<li><strong>Bottles and table packages.</strong> Show bottles, VIP table packages and cocktails with photos and prices, arranged the way you sell.</li>
+<li><strong>Prices for every event.</strong> Different prices for a special party, a before-midnight offer or something sold out – changed from the control panel in seconds.</li>
+<li><strong>A menu in the guest's language.</strong> Tourists read the menu in their own language, without staff translating over the music.</li>
+<li><strong>A menu that suits the interior.</strong> A discreet NFC sticker, a 3D piece with your logo or an engraved tablet.</li>
+<li><strong>More reviews.</strong> One tap takes the guest to the review platforms.</li>
+<li><strong>Analytics.</strong> See which drinks and packages get the most views.</li>
+</ul>
+<h2>How we start</h2>
+<p>We come to your club with samples and a ready design of your menu – free, about 30 minutes. Production takes about 2 business weeks after you approve the design, then we install everything and show your team how it works.</p>
+<p>See also the <a href="/en/digitalno-menyu-bar">digital menu for bars</a>, the <a href="/en/nfc-menu">NFC menu</a> and <a href="/en/prices">how pricing works</a>.</p>`,
+      faq: [
+        ["Does it work in the dark?", "Yes. With NFC the guest just holds the phone to the sticker or tablet – no need to aim the camera. The menu opens on the phone's screen."],
+        ["Can I change prices for a specific party?", "Yes. You change prices, specials and availability from the control panel at any time, and guests see the change straight away."],
+        ["Do guests need to download an app?", "No. The menu opens in the phone's browser."],
+      ],
+      related: ["digitalno-menyu-bar", "nfc-menu", "wooden-menus", "prices"],
+    },
+  },
+
+  // ------------------------------------------------------------------ FITNESS
+  "digitalno-menyu-fitnes": {
+    service: { bg: "Дигитално NFC и QR меню за фитнес и фитнес бар", en: "Digital NFC and QR menu for gyms and gym bars" },
+    bg: {
+      title: "Дигитално меню за фитнес и фитнес бар | TapMyMenu",
+      description:
+        "Дигитално меню за фитнес: протеинови шейкове, смутита, добавки, карти и услуги на телефона на клиента, с цени, които сменяте сами. NFC и QR, без приложение.",
+      h1: "Дигитално меню за фитнес и фитнес бар",
+      lead:
+        "Шейкове и смутита на бара, добавки, карти за посещения, персонални тренировки – всичко на телефона на клиента, с едно докосване на NFC стикера или с QR код.",
+      body: `
+<h2>Какво може да съдържа менюто във фитнеса</h2>
+<ul>
+<li><strong>Фитнес бар.</strong> Протеинови шейкове, смутита, кафе и закуски със снимки, съставки и цени.</li>
+<li><strong>Добавки и продукти.</strong> Какво продавате на рецепцията, с описания и цени.</li>
+<li><strong>Карти и услуги.</strong> Видове карти, персонални тренировки, групови занимания – подредени като в ценоразпис.</li>
+<li><strong>Информация за залата.</strong> Работно време, Wi-Fi и правила на едно място.</li>
+</ul>
+<h2>Какво получава залата</h2>
+<ul>
+<li><strong>Цени, които сменяте сами.</strong> Нов шейк, промоция за карта или продукт, който е свършил – от контролния панел, без препечатване на ценоразписи.</li>
+<li><strong>По-малко въпроси към рецепцията.</strong> Клиентите виждат цените и съставките сами, докато тренират.</li>
+<li><strong>Меню на езика на клиента.</strong> Удобно за чуждестранни клиенти и за зали в хотели.</li>
+<li><strong>NFC стикер на бара, рецепцията или в съблекалнята.</strong> Едно докосване с телефона отваря менюто – без приложение.</li>
+<li><strong>Повече отзиви.</strong> Едно докосване води клиента към платформите за отзиви.</li>
+<li><strong>Анализи.</strong> Виждате кои продукти и услуги се разглеждат най-много.</li>
+</ul>
+<h2>Как започваме</h2>
+<p>Идваме в залата с мостри и готов дизайн на вашето меню – безплатно, около 30 минути. Изработката отнема около 2 работни седмици след одобрение на дизайна, после инсталираме всичко и показваме на екипа как работи.</p>
+<p>Вижте също <a href="/nfc-menu">NFC менюто</a>, <a href="/qr-menu">QR менюто</a> и <a href="/prices">как се формира цената</a>.</p>`,
+      faq: [
+        ["Мога ли да покажа и цените на картите, не само шейковете?", "Да. Менюто се подрежда по категории, така че в него може да има и бар, и добавки, и карти и услуги."],
+        ["Трябва ли клиентите да теглят приложение?", "Не. Докосват стикера с телефона или сканират QR кода и менюто се отваря в браузъра."],
+        ["Мога ли сам да сменям цените?", "Да. От контролния панел, по всяко време. Клиентите виждат промяната веднага."],
+      ],
+      related: ["nfc-menu", "qr-menu", "prices", "digitalno-menyu-bar"],
+    },
+    en: {
+      title: "Digital Menu for Gyms and Gym Bars | TapMyMenu",
+      description:
+        "A digital menu for gyms: protein shakes, smoothies, supplements, memberships and services on the member's phone, with prices you change yourself. NFC and QR.",
+      h1: "Digital menu for gyms and gym bars",
+      lead:
+        "Shakes and smoothies at the bar, supplements, memberships, personal training – all on the member's phone, with one tap on the NFC sticker or a QR code.",
+      body: `
+<h2>What a gym menu can contain</h2>
+<ul>
+<li><strong>Gym bar.</strong> Protein shakes, smoothies, coffee and snacks with photos, ingredients and prices.</li>
+<li><strong>Supplements and products.</strong> What you sell at reception, with descriptions and prices.</li>
+<li><strong>Memberships and services.</strong> Membership types, personal training and group classes, laid out like a price list.</li>
+<li><strong>Gym information.</strong> Opening hours, Wi-Fi and house rules in one place.</li>
+</ul>
+<h2>What the gym gets</h2>
+<ul>
+<li><strong>Prices you change yourself.</strong> A new shake, a membership offer or a product that's sold out – from the control panel, no reprinting price lists.</li>
+<li><strong>Fewer questions at reception.</strong> Members see prices and ingredients themselves, between sets.</li>
+<li><strong>A menu in the member's language.</strong> Handy for foreign members and for hotel gyms.</li>
+<li><strong>An NFC sticker at the bar, reception or changing room.</strong> One tap with the phone opens the menu – no app.</li>
+<li><strong>More reviews.</strong> One tap takes the member to the review platforms.</li>
+<li><strong>Analytics.</strong> See which products and services get the most views.</li>
+</ul>
+<h2>How we start</h2>
+<p>We come to your gym with samples and a ready design of your menu – free, about 30 minutes. Production takes about 2 business weeks after you approve the design, then we install everything and show your team how it works.</p>
+<p>See also the <a href="/en/nfc-menu">NFC menu</a>, the <a href="/en/qr-menu">QR code menu</a> and <a href="/en/prices">how pricing works</a>.</p>`,
+      faq: [
+        ["Can I show membership prices too, not just shakes?", "Yes. The menu is organised by categories, so it can hold the bar, supplements, and memberships and services."],
+        ["Do members need to download an app?", "No. They tap the sticker with their phone or scan the QR code and the menu opens in the browser."],
+        ["Can I change prices myself?", "Yes. From the control panel, at any time. Members see the change straight away."],
+      ],
+      related: ["nfc-menu", "qr-menu", "prices", "digitalno-menyu-bar"],
     },
   },
 };

@@ -41,6 +41,8 @@ const T = {
       ["/restaurants", "Дигитално меню за ресторант"],
       ["/digitalno-menyu-bar", "Дигитално меню за бар"],
       ["/digitalno-menyu-plazh", "Дигитално меню за плаж"],
+      ["/digitalno-menyu-diskoteka", "Дигитално меню за дискотека и клуб"],
+      ["/digitalno-menyu-fitnes", "Дигитално меню за фитнес"],
     ],
     companyLinks: [
       ["/clients", "Клиенти"],
@@ -91,6 +93,8 @@ const T = {
       ["/en/restaurants", "Digital menu for restaurants"],
       ["/en/digitalno-menyu-bar", "Digital menu for bars"],
       ["/en/digitalno-menyu-plazh", "Digital menu for beach bars"],
+      ["/en/digitalno-menyu-diskoteka", "Digital menu for nightclubs"],
+      ["/en/digitalno-menyu-fitnes", "Digital menu for gyms"],
     ],
     companyLinks: [
       ["/en/clients", "Clients"],
