@@ -647,14 +647,14 @@ const PAGES = {
     service: { bg: "Дигитални NFC и QR менюта за заведения и хотели в Благоевград", en: "Digital NFC and QR menus for venues and hotels in Blagoevgrad" },
     areaServed: { "@type": "City", name: "Blagoevgrad" },
     bg: {
-      title: "Дигитално меню за ресторанти в Благоевград | TapMyMenu",
+      title: "Меню Благоевград – менюта на ресторанти и барове | TapMyMenu",
       description:
-        "NFC и QR менюта за ресторанти, барове и хотели в Благоевград. Вижте живите менюта на 13 наши клиенти в града и запазете безплатно посещение.",
-      h1: "Дигитални менюта за заведения и хотели в Благоевград",
+        "Меню Благоевград: разгледайте живите менюта на 13 ресторанта, бара и хотела в града. NFC и QR менюта от TapMyMenu и безплатно посещение за вашия обект.",
+      h1: "Меню Благоевград: дигитални менюта на заведения и хотели",
       lead:
         "В Благоевград работим с барове, ресторанти, хотели, кафене, пицария и сладкарница. Разгледайте менютата им на живо и вижте как изглежда TapMyMenu в обект като вашия.",
       body: `
-<h2>Нашите клиенти в Благоевград</h2>
+<h2>Менюта на заведения в Благоевград</h2>
 <p>Всяко име води към истинското дигитално меню на обекта – точно каквото виждат гостите им, когато докоснат или сканират менюто на масата.</p>
 <ul class="tmm-local-clients"><li><a href="/be-free"><strong>Bar Be Free</strong></a> – бар, кв. Струмско</li><li><a href="/havana"><strong>Хотел-Ресторант „Хавана“</strong></a> – хотел и ресторант</li><li><a href="/omon"><strong>Ресторант Омон</strong></a> – ресторант и хотелски комплекс</li><li><a href="/sakura"><strong>Sakura</strong></a> – ресторант</li><li><a href="/frame"><strong>Frame Bar & Food</strong></a> – бар и ресторант</li><li><a href="/eatalian"><strong>EATalian by Frame</strong></a> – италиански ресторант</li><li><a href="/desita"><strong>Bar & Dinner Desita</strong></a> – бар и ресторант</li><li><a href="/shery"><strong>Shery Bar & Dinner</strong></a> – бар и ресторант</li><li><a href="/sky"><strong>SKY Bar&Dinner</strong></a> – бар и ресторант</li><li><a href="/prokopovich"><strong>Сръбска скара „Прокопович“</strong></a> – скара</li><li><a href="/modo"><strong>MODO pizza e panini</strong></a> – пицария</li><li><a href="/ganache"><strong>Ganache Cake House</strong></a> – сладкарница</li><li><a href="/vision-cafe"><strong>Vision Cafe</strong></a> – кафене</li></ul>
 <h2>Какво получава заведението</h2>
@@ -675,14 +675,14 @@ const PAGES = {
       related: ["restaurants", "roomservice", "clients", "prices"],
     },
     en: {
-      title: "Digital menus for restaurants in Blagoevgrad | TapMyMenu",
+      title: "Blagoevgrad menus – restaurants, bars and hotels | TapMyMenu",
       description:
-        "NFC and QR menus for restaurants, bars and hotels in Blagoevgrad. See the live menus of 13 of our clients in the city and book a free visit.",
-      h1: "Digital menus for venues and hotels in Blagoevgrad",
+        "Menus in Blagoevgrad: browse the live menus of 13 restaurants, bars and hotels in the city. NFC and QR menus by TapMyMenu, and a free visit for your venue.",
+      h1: "Blagoevgrad menus: digital menus of venues and hotels",
       lead:
         "In Blagoevgrad we work with bars, restaurants, hotels, a café, a pizzeria and a cake house. Browse their live menus and see what TapMyMenu looks like in a venue like yours.",
       body: `
-<h2>Our clients in Blagoevgrad</h2>
+<h2>Menus of venues in Blagoevgrad</h2>
 <p>Each name opens the venue's real digital menu – exactly what their guests see when they tap or scan the menu on the table.</p>
 <ul class="tmm-local-clients"><li><a href="/be-free"><strong>Bar Be Free</strong></a> – bar, Strumsko district</li><li><a href="/havana"><strong>Хотел-Ресторант „Хавана“</strong></a> – hotel and restaurant</li><li><a href="/omon"><strong>Ресторант Омон</strong></a> – restaurant and hotel complex</li><li><a href="/sakura"><strong>Sakura</strong></a> – restaurant</li><li><a href="/frame"><strong>Frame Bar & Food</strong></a> – bar and restaurant</li><li><a href="/eatalian"><strong>EATalian by Frame</strong></a> – Italian restaurant</li><li><a href="/desita"><strong>Bar & Dinner Desita</strong></a> – bar and restaurant</li><li><a href="/shery"><strong>Shery Bar & Dinner</strong></a> – bar and restaurant</li><li><a href="/sky"><strong>SKY Bar&Dinner</strong></a> – bar and restaurant</li><li><a href="/prokopovich"><strong>Сръбска скара „Прокопович“</strong></a> – grill</li><li><a href="/modo"><strong>MODO pizza e panini</strong></a> – pizzeria</li><li><a href="/ganache"><strong>Ganache Cake House</strong></a> – cake house</li><li><a href="/vision-cafe"><strong>Vision Cafe</strong></a> – café</li></ul>
 <h2>What the venue gets</h2>
@@ -708,14 +708,14 @@ const PAGES = {
     service: { bg: "Дигитални NFC и QR менюта за заведения и хотели в Банско", en: "Digital NFC and QR menus for venues and hotels in Bansko" },
     areaServed: { "@type": "City", name: "Bansko" },
     bg: {
-      title: "Дигитално меню за ресторанти и хотели в Банско | TapMyMenu",
+      title: "Меню Банско – менюта на механи и ресторанти | TapMyMenu",
       description:
-        "NFC и QR менюта за механи, ресторанти и къщи за гости в Банско: меню на езика на всеки турист, цени за сезона за секунди. Вижте живите менюта на клиентите ни.",
-      h1: "Дигитални менюта за механи, ресторанти и хотели в Банско",
+        "Меню Банско: живите менюта на механи, ресторанти и къщи за гости в Банско и Добринище. NFC и QR менюта на езика на всеки турист, от TapMyMenu.",
+      h1: "Меню Банско: дигитални менюта на механи, ресторанти и хотели",
       lead:
         "В Банско и Добринище менютата ни са на масите на механи, ресторанти и къщи за гости. Туристите разглеждат менюто на своя език, а вие сменяте цените за сезона за секунди.",
       body: `
-<h2>Нашите клиенти в Банско и района</h2>
+<h2>Менюта на заведения в Банско и района</h2>
 <p>Всяко име води към истинското дигитално меню на обекта – точно каквото виждат гостите, когато докоснат или сканират менюто.</p>
 <ul class="tmm-local-clients"><li><a href="/kadiyata"><strong>Хан Кадията</strong></a> – хан и къща за гости</li><li><a href="/red-hot"><strong>Red Hot Bansko</strong></a> – стейкхаус и ресторант</li><li><a href="/banski-han"><strong>Механа Бански хан</strong></a> – механа</li><li><a href="/damyanitsa"><strong>Дамяница Bar & Dinner</strong></a> – бар и ресторант</li><li><a href="/babuch"><strong>Механа Бабуч</strong></a> – механа, Добринище</li></ul>
 <blockquote>„Продуктът, който те предлагат, е много по-иновативен и лесен за ползване, но най-вече интересен за клиентите на ресторанта.“ – Ирена, Хан Кадията</blockquote>
@@ -737,14 +737,14 @@ const PAGES = {
       related: ["wooden-menus", "roomservice", "clients", "prices"],
     },
     en: {
-      title: "Digital menus for restaurants and hotels in Bansko | TapMyMenu",
+      title: "Bansko menus – taverns, restaurants and hotels | TapMyMenu",
       description:
-        "NFC and QR menus for taverns, restaurants and guest houses in Bansko: the menu in every tourist's language, seasonal prices changed in seconds. See our clients' live menus.",
-      h1: "Digital menus for taverns, restaurants and hotels in Bansko",
+        "Menus in Bansko: the live menus of taverns, restaurants and guest houses in Bansko and Dobrinishte. NFC and QR menus in every tourist's language, by TapMyMenu.",
+      h1: "Bansko menus: digital menus of taverns, restaurants and hotels",
       lead:
         "In Bansko and Dobrinishte our menus are on the tables of taverns, restaurants and guest houses. Tourists read the menu in their own language, and you change seasonal prices in seconds.",
       body: `
-<h2>Our clients in Bansko and the area</h2>
+<h2>Menus of venues in Bansko and the area</h2>
 <p>Each name opens the venue's real digital menu – exactly what guests see when they tap or scan the menu.</p>
 <ul class="tmm-local-clients"><li><a href="/kadiyata"><strong>Хан Кадията</strong></a> – inn and guest house</li><li><a href="/red-hot"><strong>Red Hot Bansko</strong></a> – steakhouse and restaurant</li><li><a href="/banski-han"><strong>Механа Бански хан</strong></a> – traditional tavern</li><li><a href="/damyanitsa"><strong>Дамяница Bar & Dinner</strong></a> – bar and restaurant</li><li><a href="/babuch"><strong>Механа Бабуч</strong></a> – traditional tavern, Dobrinishte</li></ul>
 <blockquote>"The product they offer is far more innovative and easy to use, and above all interesting for the restaurant's guests." – Irena, Han Kadiyata (translated from Bulgarian)</blockquote>
@@ -775,14 +775,14 @@ const PAGES = {
       { "@type": "City", name: "Primorsko" },
     ],
     bg: {
-      title: "Дигитално меню за заведения по Черноморието | TapMyMenu",
+      title: "Меню Слънчев бряг, Свети Влас, Приморско | TapMyMenu",
       description:
-        "NFC и QR менюта за ресторанти, барове и хотели в Слънчев бряг, Свети Влас и Приморско: меню на езика на всеки турист и цени за сезона за секунди.",
-      h1: "Дигитални менюта за заведения и хотели по Черноморието",
+        "Меню Слънчев бряг, Свети Влас и Приморско: живите менюта на ресторанти, барове и пицарии по Черноморието. NFC и QR менюта от TapMyMenu.",
+      h1: "Меню Слънчев бряг, Свети Влас и Приморско: дигитални менюта на заведения",
       lead:
         "В Слънчев бряг, Свети Влас и Приморско менютата ни са на масите на ресторанти, барове и пицарии. Туристите разглеждат менюто на своя език, а вие сменяте цените за сезона за секунди.",
       body: `
-<h2>Нашите клиенти по Черноморието</h2>
+<h2>Менюта на заведения по Черноморието</h2>
 <p>Всяко име води към истинското дигитално меню на обекта – точно каквото виждат гостите, когато докоснат или сканират менюто на масата.</p>
 <ul class="tmm-local-clients"><li><a href="/jacks"><strong>Jacks Restaurant & Bar</strong></a> – ресторант и бар, Слънчев бряг</li><li><a href="/saloon"><strong>SALOON</strong></a> – бар, Свети Влас</li><li><a href="/pataya"><strong>Pataya Good Food & Pizza</strong></a> – пицария, Приморско</li><li><a href="/stil"><strong>Бистро „Стил“</strong></a> – ресторант, Приморско</li></ul>
 <h2>Защо е полезно на морето</h2>
@@ -804,14 +804,14 @@ const PAGES = {
       related: ["restaurants", "roomservice", "clients", "prices"],
     },
     en: {
-      title: "Digital menus for venues on the Black Sea coast | TapMyMenu",
+      title: "Sunny Beach, Sveti Vlas, Primorsko menus | TapMyMenu",
       description:
-        "NFC and QR menus for restaurants, bars and hotels in Sunny Beach, Sveti Vlas and Primorsko: the menu in every tourist's language, seasonal prices in seconds.",
-      h1: "Digital menus for venues and hotels on the Black Sea coast",
+        "Menus in Sunny Beach, Sveti Vlas and Primorsko: the live menus of restaurants, bars and pizzerias on the Black Sea coast. NFC and QR menus by TapMyMenu.",
+      h1: "Sunny Beach, Sveti Vlas and Primorsko menus: digital menus of venues",
       lead:
         "In Sunny Beach, Sveti Vlas and Primorsko our menus are on the tables of restaurants, bars and pizzerias. Tourists read the menu in their own language, and you change seasonal prices in seconds.",
       body: `
-<h2>Our clients on the Black Sea coast</h2>
+<h2>Menus of venues on the Black Sea coast</h2>
 <p>Each name opens the venue's real digital menu – exactly what guests see when they tap or scan the menu on the table.</p>
 <ul class="tmm-local-clients"><li><a href="/jacks"><strong>Jacks Restaurant & Bar</strong></a> – restaurant and bar, Sunny Beach</li><li><a href="/saloon"><strong>SALOON</strong></a> – bar, Sveti Vlas</li><li><a href="/pataya"><strong>Pataya Good Food & Pizza</strong></a> – pizzeria, Primorsko</li><li><a href="/stil"><strong>Бистро „Стил“</strong></a> – restaurant, Primorsko</li></ul>
 <h2>Why it helps at the seaside</h2>
@@ -838,14 +838,14 @@ const PAGES = {
     service: { bg: "Дигитални NFC и QR менюта за ресторанти и хотели в София", en: "Digital NFC and QR menus for restaurants and hotels in Sofia" },
     areaServed: { "@type": "City", name: "Sofia" },
     bg: {
-      title: "Дигитално меню за ресторанти и хотели в София | TapMyMenu",
+      title: "Меню София – менюта на ресторанти и барове | TapMyMenu",
       description:
-        "NFC и QR менюта за ресторанти, барове и хотели в София: меню на езика на всеки гост, рум сървис и цени, които сменяте сами. Вижте живите менюта на клиентите ни.",
-      h1: "Дигитални менюта за ресторанти и хотели в София",
+        "Меню София: разгледайте живите менюта на ресторанти, барове и хотел в София. NFC и QR менюта от TapMyMenu и безплатно посещение за вашия обект.",
+      h1: "Меню София: дигитални менюта на ресторанти и хотели",
       lead:
         "В София менютата ни са на масите на хотел с ресторант и на барове и ресторанти. Гостите разглеждат менюто на своя език, а вие сменяте ястия и цени за секунди.",
       body: `
-<h2>Нашите клиенти в София</h2>
+<h2>Менюта на заведения в София</h2>
 <p>Всяко име води към истинското дигитално меню на обекта – точно каквото виждат гостите, когато докоснат или сканират менюто на масата.</p>
 <ul class="tmm-local-clients"><li><a href="/merul"><strong>Hotel & Restaurant Europe Merul</strong></a> – хотел и ресторант, Гео Милев</li><li><a href="/plate"><strong>Plate Bar & Restaurant</strong></a> – бар и ресторант</li><li><a href="/nargileto"><strong>NARGILETO Bar & Dinner</strong></a> – бар и ресторант</li></ul>
 <blockquote>„Георги и екипът дойдоха при нас, направиха дизайна и инсталираха всичко, без да спират работата ни.“ – Роси, Merul</blockquote>
@@ -867,14 +867,14 @@ const PAGES = {
       related: ["roomservice", "restaurants", "clients", "prices"],
     },
     en: {
-      title: "Digital menus for restaurants and hotels in Sofia | TapMyMenu",
+      title: "Sofia menus – restaurants, bars and hotels | TapMyMenu",
       description:
-        "NFC and QR menus for restaurants, bars and hotels in Sofia: the menu in every guest's language, room service and prices you change yourself. See our clients' live menus.",
-      h1: "Digital menus for restaurants and hotels in Sofia",
+        "Menus in Sofia: browse the live menus of restaurants, bars and a hotel in Sofia. NFC and QR menus by TapMyMenu, and a free visit for your own venue.",
+      h1: "Sofia menus: digital menus of restaurants and hotels",
       lead:
         "In Sofia our menus are on the tables of a hotel restaurant and of bars and restaurants. Guests read the menu in their own language, and you change dishes and prices in seconds.",
       body: `
-<h2>Our clients in Sofia</h2>
+<h2>Menus of venues in Sofia</h2>
 <p>Each name opens the venue's real digital menu – exactly what guests see when they tap or scan the menu on the table.</p>
 <ul class="tmm-local-clients"><li><a href="/merul"><strong>Hotel & Restaurant Europe Merul</strong></a> – hotel and restaurant, Geo Milev</li><li><a href="/plate"><strong>Plate Bar & Restaurant</strong></a> – bar and restaurant</li><li><a href="/nargileto"><strong>NARGILETO Bar & Dinner</strong></a> – bar and restaurant</li></ul>
 <blockquote>"Georgi and the team came to us, made the design and installed everything without stopping our work." – Rosi, Merul (translated from Bulgarian)</blockquote>

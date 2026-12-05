@@ -50,6 +50,7 @@ const API_TIMEOUT = 4000;
 
 const { esc, clean, meaningful, truncate, ldJson, isHttpUrl } = require("./site/util");
 const { createSite } = require("./site");
+const { townOf } = require("./site/towns");
 
 async function getJson(url) {
   const ctrl = new AbortController();
@@ -283,12 +284,18 @@ function menuPage(slug, menu) {
   const count = groups.reduce((n, [, list]) => n + list.length, 0);
   const cats = groups.map(([c]) => c);
 
+  // Town (site/towns.js) for "меню {град}" searches: in the title, description, address and footer link.
+  const town = townOf(slug);
+  const t = town ? town.bg : "";
   // Venue first (what people search for), brand last; shortened so Google doesn't cut it (~60 chars).
-  const title = [`${name} – меню и цени | TapMyMenu`, `${name} – меню | TapMyMenu`, `${name} – меню и цени`].find(
-    (t, i, all) => t.length <= 60 || i === all.length - 1
-  );
+  const title = [
+    ...(t ? [`${name} – меню и цени, ${t} | TapMyMenu`, `${name} – меню, ${t} | TapMyMenu`, `${name} – меню ${t}`] : []),
+    `${name} – меню и цени | TapMyMenu`,
+    `${name} – меню | TapMyMenu`,
+    `${name} – меню и цени`,
+  ].find((x, i, all) => x.length <= 60 || i === all.length - 1);
   const generated =
-    `Менюто на ${name}` +
+    `Менюто на ${name}${t ? ` в ${t}` : ""}` +
     (cats.length ? `: ${cats.slice(0, 4).join(", ")}${cats.length > 4 ? " и още" : ""}` : "") +
     `. ${count} предложения с цени – на вашия език, без приложение.`;
   const description = truncate(slogan ? `${slogan.replace(/[\s.!…]+$/u, "")}. ${generated}` : generated, 160);
@@ -306,7 +313,7 @@ function menuPage(slug, menu) {
         ...(phone && { telephone: phone }),
         ...((cover || logo) && { image: cover || logo }),
         ...(logo && { logo }),
-        address: { "@type": "PostalAddress", addressCountry: "BG" },
+        address: { "@type": "PostalAddress", ...(town && { addressLocality: town.bg }), addressCountry: "BG" },
         hasMenu: { "@id": `${url}#menu` },
       },
       {
@@ -374,7 +381,9 @@ function menuPage(slug, menu) {
           "</ul></section>"
       )
       .join("") +
-    `<footer><p>Дигитално меню от <a href="${SITE}/">TapMyMenu</a> – NFC и QR менюта за хотели и ресторанти.</p></footer>` +
+    `<footer><p>Дигитално меню от <a href="${SITE}/">TapMyMenu</a> – NFC и QR менюта за хотели и ресторанти.</p>` +
+    (town && town.page ? `<p><a href="${SITE}${town.page}">Още менюта на заведения ${esc(town.where)}</a></p>` : "") +
+    "</footer>" +
     "</main>";
 
   return shellPage(
