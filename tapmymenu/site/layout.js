@@ -209,6 +209,12 @@ const PAGE_CSS = `
 #tmm-landing .tmm-preview-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--tmm-gold);font-size:28px;letter-spacing:.2em;animation:tmmPulse 1s infinite alternate}
 @keyframes tmmPulse{from{opacity:.3}to{opacity:1}}
 #tmm-landing .tmm-preview-name{margin:10px auto 0;width:max-content;max-width:100%;padding:5px 12px;border-radius:999px;background:var(--tmm-espresso);border:1px solid var(--tmm-line);color:var(--tmm-cream);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* client photos inside content pages */
+#tmm-landing .tmm-prose .tmm-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+#tmm-landing .tmm-prose .tmm-photos figure{margin:0;background:var(--tmm-card);border:1px solid var(--tmm-line)}
+#tmm-landing .tmm-prose .tmm-photos img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+#tmm-landing .tmm-prose .tmm-photos figcaption{padding:8px 10px;font-size:13px;line-height:1.4;color:var(--tmm-muted)}
+@media (max-width:640px){#tmm-landing .tmm-prose .tmm-photos{grid-template-columns:1fr 1fr;gap:10px}}
 /* local pages: client list */
 #tmm-landing .tmm-prose ul.tmm-local-clients{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #tmm-landing .tmm-prose ul.tmm-local-clients li{margin:0;padding:14px 16px;border:1px solid var(--tmm-line);background:var(--tmm-card);font-size:16px}

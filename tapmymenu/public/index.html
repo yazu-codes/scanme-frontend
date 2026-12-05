@@ -995,6 +995,15 @@ html:not(.tmm-app) body{background:var(--tmm-espresso)}
 #tmm-landing .tmm-form-privacy{margin-top:12px;font-size:13px;color:#6d5e50}
 #tmm-landing .tmm-form-privacy a{color:#1F4A3B;text-decoration:underline;text-underline-offset:3px}
 #tmm-landing .tmm-hero-note .tmm-demo-note{display:block}
+/* client photos */
+#tmm-landing .tmm-shots-head{margin-top:72px;display:flex;justify-content:space-between;align-items:end;gap:12px 32px;flex-wrap:wrap}
+#tmm-landing .tmm-shots-head h3{font-size:clamp(26px,3vw,34px)}
+#tmm-landing .tmm-shots-head p{color:var(--tmm-muted);max-width:52ch}
+#tmm-landing .tmm-shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+#tmm-landing .tmm-shot{margin:0;background:var(--tmm-card);border:1px solid var(--tmm-line)}
+#tmm-landing .tmm-shot img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+#tmm-landing .tmm-shot figcaption{padding:10px 12px;font:600 11.5px/1.3 var(--tmm-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--tmm-cream)}
+@media (max-width:860px){#tmm-landing .tmm-shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#tmm-landing .tmm-shot figcaption{font-size:10.5px;letter-spacing:.08em}}
 /* cookie notice (public/tmm-analytics.js): one slim, non-blocking line */
 #tmm-landing .tmm-consent{position:fixed;z-index:40;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:6px 18px;flex-wrap:wrap;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:#F6F1E7;color:#1C2924;border-top:1px solid rgba(28,41,36,.14);box-shadow:0 -8px 24px -12px rgba(0,0,0,.35);font:400 13px/1.45 var(--tmm-sans)}
 #tmm-landing .tmm-consent-text{color:#1C2924;font-size:13px;line-height:1.45}
@@ -1196,6 +1205,21 @@ html:not(.tmm-app) body{background:var(--tmm-espresso)}
         <figcaption><strong><span data-tmm-l="bg">NFC стикер</span><span data-tmm-l="en">NFC sticker</span></strong><p><span data-tmm-l="bg">Дискретен, за всяка повърхност - бар, рецепция, СПА.</span><span data-tmm-l="en">Discreet, for any surface - the bar, reception, the spa.</span></p></figcaption>
       </figure>
     </div>
+
+    <div class="tmm-shots-head">
+      <h3><span data-tmm-l="bg">На масите на наши клиенти</span><span data-tmm-l="en">On our clients' tables</span></h3>
+      <p><span data-tmm-l="bg">Истински снимки от заведенията – всеки стикер и табела са в стила на обекта.</span><span data-tmm-l="en">Real photos from the venues – every sticker and stand is made in the venue's style.</span></p>
+    </div>
+    <div class="tmm-shots">
+        <figure class="tmm-shot"><img src="/img/klienti/nfc-stiker-sakura-blagoevgrad.webp" width="900" height="1200" loading="lazy" decoding="async" alt="NFC стикер за меню на маса в ресторант Sakura, Благоевград" data-tmm-alt-en="NFC menu sticker on a table at Sakura, Blagoevgrad"><figcaption><span data-tmm-l="bg">Sakura · Благоевград</span><span data-tmm-l="en">Sakura · Blagoevgrad</span></figcaption></figure>
+        <figure class="tmm-shot"><img src="/img/klienti/nfc-stiker-menyu-the-bite.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Гост докосва NFC стикер и менюто на The Bite се отваря на телефона" data-tmm-alt-en="A guest taps the NFC sticker and The Bite's menu opens on the phone"><figcaption><span data-tmm-l="bg">The Bite</span><span data-tmm-l="en">The Bite</span></figcaption></figure>
+        <figure class="tmm-shot"><img src="/img/klienti/nfc-stikeri-han-kadiyata-bansko.webp" width="900" height="1200" loading="lazy" decoding="async" alt="NFC стикери за меню на маса в Хан Кадията, Банско" data-tmm-alt-en="NFC menu stickers on a table at Han Kadiyata, Bansko"><figcaption><span data-tmm-l="bg">Хан Кадията · Банско</span><span data-tmm-l="en">Han Kadiyata · Bansko</span></figcaption></figure>
+        <figure class="tmm-shot"><img src="/img/klienti/darvena-tabela-qr-mehana-babuch.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Дървена табела с QR кодове за меню и отзиви в Механа Бабуч, Добринище" data-tmm-alt-en="Wooden stand with QR codes for the menu and reviews at Mehana Babuch, Dobrinishte"><figcaption><span data-tmm-l="bg">Механа Бабуч · Добринище</span><span data-tmm-l="en">Mehana Babuch · Dobrinishte</span></figcaption></figure>
+        <figure class="tmm-shot"><img src="/img/klienti/nfc-stiker-hotel-havana-blagoevgrad.webp" width="900" height="1200" loading="lazy" decoding="async" alt="NFC стикер за меню в Хотел-Ресторант Хавана, Благоевград" data-tmm-alt-en="NFC menu sticker at Hotel-Restaurant Havana, Blagoevgrad"><figcaption><span data-tmm-l="bg">Хотел „Хавана“ · Благоевград</span><span data-tmm-l="en">Hotel Havana · Blagoevgrad</span></figcaption></figure>
+        <figure class="tmm-shot"><img src="/img/klienti/nfc-stiker-shery-blagoevgrad.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Квадратен NFC стикер за меню в Shery Bar & Dinner, Благоевград" data-tmm-alt-en="Square NFC menu sticker at Shery Bar & Dinner, Blagoevgrad"><figcaption><span data-tmm-l="bg">Shery · Благоевград</span><span data-tmm-l="en">Shery · Blagoevgrad</span></figcaption></figure>
+        <figure class="tmm-shot"><img src="/img/klienti/nfc-stiker-damyanitsa-bansko.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Зелен NFC стикер за меню в Дамяница Bar & Dinner, Банско" data-tmm-alt-en="Green NFC menu sticker at Damyanitsa Bar & Dinner, Bansko"><figcaption><span data-tmm-l="bg">Дамяница · Банско</span><span data-tmm-l="en">Damyanitsa · Bansko</span></figcaption></figure>
+        <figure class="tmm-shot"><img src="/img/klienti/nfc-stiker-han-kadiyata-otgore.webp" width="900" height="1200" loading="lazy" decoding="async" alt="NFC стикер с логото на Хан Кадията до чаша кафе" data-tmm-alt-en="NFC sticker with the Han Kadiyata logo next to a cup of coffee"><figcaption><span data-tmm-l="bg">Хан Кадията · Банско</span><span data-tmm-l="en">Han Kadiyata · Bansko</span></figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -1322,6 +1346,7 @@ html:not(.tmm-app) body{background:var(--tmm-espresso)}
       <span data-tmm-l="bg"><a class="tmm-ex" href="/restaurants"><strong>За ресторанти, кафенета и барове</strong><small>Меню на всеки език, цени за секунди и повече отзиви.</small><em>Научете повече →</em></a></span><span data-tmm-l="en"><a class="tmm-ex" href="/en/restaurants"><strong>For restaurants, cafés and bars</strong><small>Every language, prices in seconds and more reviews.</small><em>Learn more →</em></a></span>
       <span data-tmm-l="bg"><a class="tmm-ex" href="/clients"><strong>Клиенти</strong><small>Разгледайте менютата на наши клиенти на живо.</small><em>Научете повече →</em></a></span><span data-tmm-l="en"><a class="tmm-ex" href="/en/clients"><strong>Clients</strong><small>Browse our clients' menus live.</small><em>Learn more →</em></a></span>
       <span data-tmm-l="bg"><a class="tmm-ex" href="/prices"><strong>Цени</strong><small>Как се формира цената и какво е включено.</small><em>Научете повече →</em></a></span><span data-tmm-l="en"><a class="tmm-ex" href="/en/prices"><strong>Prices</strong><small>How pricing works and what's included.</small><em>Learn more →</em></a></span>
+      <span data-tmm-l="bg"><a class="tmm-ex" href="/digitalni-menyuta"><strong>Всички видове заведения</strong><small>Хотел, кафене, механа, пицария, бар, плаж, СПА и още – по тип обект и по град.</small><em>Научете повече →</em></a></span>
       <span data-tmm-l="bg"><a class="tmm-ex" href="/blog"><strong>Блог</strong><small>Алергени, отзиви в Google, рум сървис и още.</small><em>Научете повече →</em></a></span><span data-tmm-l="en"><a class="tmm-ex" href="/blog"><strong>Blog (Bulgarian)</strong><small>Allergens, Google reviews, room service and more.</small><em>Learn more →</em></a></span>
     </div>
   </div>
