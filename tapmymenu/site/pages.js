@@ -1225,4 +1225,54 @@ PAGES["digitalni-menyuta"] = {
 };
 LABELS.bg["digitalni-menyuta"] = "Всички видове заведения";
 
+// ------------------------------------------------------------------ CLIENT PHOTOS on inner pages
+// Real photos from client venues (public/img/klienti). Inserted before "How we start".
+const PHOTO = {
+  sakura: ["nfc-stiker-sakura-blagoevgrad", "NFC стикер за меню на маса в ресторант Sakura, Благоевград", "Sakura, Благоевград", "NFC menu sticker on a table at Sakura, Blagoevgrad", "Sakura, Blagoevgrad"],
+  bite: ["nfc-stiker-menyu-the-bite", "Гост докосва NFC стикер и менюто на The Bite се отваря на телефона", "The Bite – менюто се отваря с едно докосване", "A guest taps the NFC sticker and The Bite's menu opens on the phone", "The Bite – the menu opens with one tap"],
+  kadiyata: ["nfc-stikeri-han-kadiyata-bansko", "NFC стикери за меню на маса в Хан Кадията, Банско", "Хан Кадията, Банско", "NFC menu stickers on a table at Han Kadiyata, Bansko", "Han Kadiyata, Bansko"],
+  kadiyata2: ["nfc-stiker-han-kadiyata-otgore", "NFC стикер с логото на Хан Кадията до чаша кафе", "Хан Кадията, Банско", "NFC sticker with the Han Kadiyata logo next to a cup of coffee", "Han Kadiyata, Bansko"],
+  babuch: ["darvena-tabela-qr-mehana-babuch", "Дървена табела с QR кодове за меню и отзиви в Механа Бабуч, Добринище", "Механа Бабуч – табела за меню и отзиви", "Wooden stand with QR codes for the menu and reviews at Mehana Babuch, Dobrinishte", "Mehana Babuch – stand for the menu and reviews"],
+  havana: ["nfc-stiker-hotel-havana-blagoevgrad", "NFC стикер за меню в Хотел-Ресторант Хавана, Благоевград", "Хотел-Ресторант „Хавана“, Благоевград", "NFC menu sticker at Hotel-Restaurant Havana, Blagoevgrad", "Hotel-Restaurant Havana, Blagoevgrad"],
+  shery: ["nfc-stiker-shery-blagoevgrad", "Квадратен NFC стикер за меню в Shery Bar & Dinner, Благоевград", "Shery Bar & Dinner, Благоевград", "Square NFC menu sticker at Shery Bar & Dinner, Blagoevgrad", "Shery Bar & Dinner, Blagoevgrad"],
+  damyanitsa: ["nfc-stiker-damyanitsa-bansko", "Зелен NFC стикер за меню в Дамяница Bar & Dinner, Банско", "Дамяница Bar & Dinner, Банско", "Green NFC menu sticker at Damyanitsa Bar & Dinner, Bansko", "Damyanitsa Bar & Dinner, Bansko"],
+};
+const PAGE_PHOTOS = {
+  "digitalno-menyu-sushi-restorant": ["sakura", "bite"],
+  "nfc-stiker-menyu": ["sakura", "bite", "shery", "damyanitsa"],
+  "digitalno-menyu-kashta-za-gosti": ["kadiyata", "kadiyata2"],
+  "menyu-ski-hizha": ["kadiyata", "damyanitsa"],
+  "digitalno-menyu-mehana": ["babuch", "kadiyata"],
+  "digitalno-menyu-hotel": ["havana", "kadiyata"],
+  "digitalno-menyu-kafene": ["kadiyata2", "bite"],
+  "digitalno-menyu-bar": ["shery", "damyanitsa"],
+  "digitalno-menyu-blagoevgrad": ["sakura", "havana", "shery"],
+  "digitalno-menyu-bansko": ["kadiyata", "damyanitsa", "babuch"],
+  "wooden-menus": ["babuch", "sakura"],
+  "nfc-menu": ["bite", "sakura"],
+  "restaurants": ["bite", "shery"],
+};
+const photoGrid = (keys, lang) => {
+  const title = lang === "en" ? "In our clients' venues" : "В заведенията на наши клиенти";
+  return (
+    `<h2>${title}</h2><div class="tmm-photos">` +
+    keys
+      .map((k) => {
+        const [f, altBg, capBg, altEn, capEn] = PHOTO[k];
+        return `<figure><img src="/img/klienti/${f}.webp" width="900" height="1200" loading="lazy" decoding="async" alt="${lang === "en" ? altEn : altBg}"><figcaption>${lang === "en" ? capEn : capBg}</figcaption></figure>`;
+      })
+      .join("") +
+    "</div>"
+  );
+};
+for (const [slug, keys] of Object.entries(PAGE_PHOTOS)) {
+  for (const lang of ["bg", "en"]) {
+    const c = PAGES[slug] && PAGES[slug][lang];
+    if (!c) continue;
+    const marker = lang === "en" ? "<h2>How we start</h2>" : "<h2>Как започваме</h2>";
+    const grid = photoGrid(keys, lang);
+    c.body = c.body.includes(marker) ? c.body.replace(marker, grid + marker) : c.body + grid;
+  }
+}
+
 module.exports = { PAGES, LABELS };
