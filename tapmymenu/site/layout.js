@@ -47,6 +47,7 @@ const T = {
       ["/privacy", "Поверителност"],
     ],
     townLinks: [
+      ["/digitalno-menyu-sofia", "София"],
       ["/digitalno-menyu-blagoevgrad", "Благоевград"],
       ["/digitalno-menyu-bansko", "Банско"],
       ["/digitalno-menyu-chernomorie", "Черноморие"],
@@ -94,6 +95,7 @@ const T = {
       ["/en/privacy", "Privacy"],
     ],
     townLinks: [
+      ["/en/digitalno-menyu-sofia", "Sofia"],
       ["/en/digitalno-menyu-blagoevgrad", "Blagoevgrad"],
       ["/en/digitalno-menyu-bansko", "Bansko"],
       ["/en/digitalno-menyu-chernomorie", "Black Sea coast"],

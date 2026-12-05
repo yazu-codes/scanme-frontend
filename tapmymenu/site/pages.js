@@ -20,6 +20,7 @@ const LABELS = {
     "digitalno-menyu-blagoevgrad": "Благоевград",
     "digitalno-menyu-bansko": "Банско",
     "digitalno-menyu-chernomorie": "Черноморие",
+    "digitalno-menyu-sofia": "София",
   },
   en: {
     roomservice: "Room service",
@@ -34,6 +35,7 @@ const LABELS = {
     "digitalno-menyu-blagoevgrad": "Blagoevgrad",
     "digitalno-menyu-bansko": "Bansko",
     "digitalno-menyu-chernomorie": "Black Sea coast",
+    "digitalno-menyu-sofia": "Sofia",
   },
 };
 
@@ -647,14 +649,14 @@ const PAGES = {
     bg: {
       title: "Дигитално меню за ресторанти в Благоевград | TapMyMenu",
       description:
-        "NFC и QR менюта за ресторанти, барове и хотели в Благоевград. Вижте живите менюта на 12 наши клиенти в града и запазете безплатно посещение.",
+        "NFC и QR менюта за ресторанти, барове и хотели в Благоевград. Вижте живите менюта на 13 наши клиенти в града и запазете безплатно посещение.",
       h1: "Дигитални менюта за заведения и хотели в Благоевград",
       lead:
         "В Благоевград работим с барове, ресторанти, хотели, кафене, пицария и сладкарница. Разгледайте менютата им на живо и вижте как изглежда TapMyMenu в обект като вашия.",
       body: `
 <h2>Нашите клиенти в Благоевград</h2>
 <p>Всяко име води към истинското дигитално меню на обекта – точно каквото виждат гостите им, когато докоснат или сканират менюто на масата.</p>
-<ul class="tmm-local-clients"><li><a href="/be-free"><strong>Bar Be Free</strong></a> – бар, кв. Струмско</li><li><a href="/havana"><strong>Хотел-Ресторант „Хавана“</strong></a> – хотел и ресторант</li><li><a href="/omon"><strong>Ресторант Омон</strong></a> – ресторант и хотелски комплекс</li><li><a href="/sakura"><strong>Sakura</strong></a> – ресторант</li><li><a href="/frame"><strong>Frame Bar & Food</strong></a> – бар и ресторант</li><li><a href="/desita"><strong>Bar & Dinner Desita</strong></a> – бар и ресторант</li><li><a href="/shery"><strong>Shery Bar & Dinner</strong></a> – бар и ресторант</li><li><a href="/sky"><strong>SKY Bar&Dinner</strong></a> – бар и ресторант</li><li><a href="/prokopovich"><strong>Сръбска скара „Прокопович“</strong></a> – скара</li><li><a href="/modo"><strong>MODO pizza e panini</strong></a> – пицария</li><li><a href="/ganache"><strong>Ganache Cake House</strong></a> – сладкарница</li><li><a href="/vision-cafe"><strong>Vision Cafe</strong></a> – кафене</li></ul>
+<ul class="tmm-local-clients"><li><a href="/be-free"><strong>Bar Be Free</strong></a> – бар, кв. Струмско</li><li><a href="/havana"><strong>Хотел-Ресторант „Хавана“</strong></a> – хотел и ресторант</li><li><a href="/omon"><strong>Ресторант Омон</strong></a> – ресторант и хотелски комплекс</li><li><a href="/sakura"><strong>Sakura</strong></a> – ресторант</li><li><a href="/frame"><strong>Frame Bar & Food</strong></a> – бар и ресторант</li><li><a href="/eatalian"><strong>EATalian by Frame</strong></a> – италиански ресторант</li><li><a href="/desita"><strong>Bar & Dinner Desita</strong></a> – бар и ресторант</li><li><a href="/shery"><strong>Shery Bar & Dinner</strong></a> – бар и ресторант</li><li><a href="/sky"><strong>SKY Bar&Dinner</strong></a> – бар и ресторант</li><li><a href="/prokopovich"><strong>Сръбска скара „Прокопович“</strong></a> – скара</li><li><a href="/modo"><strong>MODO pizza e panini</strong></a> – пицария</li><li><a href="/ganache"><strong>Ganache Cake House</strong></a> – сладкарница</li><li><a href="/vision-cafe"><strong>Vision Cafe</strong></a> – кафене</li></ul>
 <h2>Какво получава заведението</h2>
 <ul>
 <li><strong>Меню на езика на госта.</strong> Студентите и гостите от чужбина виждат менюто на своя език, със снимки и алергени, без сервитьорът да превежда.</li>
@@ -675,14 +677,14 @@ const PAGES = {
     en: {
       title: "Digital menus for restaurants in Blagoevgrad | TapMyMenu",
       description:
-        "NFC and QR menus for restaurants, bars and hotels in Blagoevgrad. See the live menus of 12 of our clients in the city and book a free visit.",
+        "NFC and QR menus for restaurants, bars and hotels in Blagoevgrad. See the live menus of 13 of our clients in the city and book a free visit.",
       h1: "Digital menus for venues and hotels in Blagoevgrad",
       lead:
         "In Blagoevgrad we work with bars, restaurants, hotels, a café, a pizzeria and a cake house. Browse their live menus and see what TapMyMenu looks like in a venue like yours.",
       body: `
 <h2>Our clients in Blagoevgrad</h2>
 <p>Each name opens the venue's real digital menu – exactly what their guests see when they tap or scan the menu on the table.</p>
-<ul class="tmm-local-clients"><li><a href="/be-free"><strong>Bar Be Free</strong></a> – bar, Strumsko district</li><li><a href="/havana"><strong>Хотел-Ресторант „Хавана“</strong></a> – hotel and restaurant</li><li><a href="/omon"><strong>Ресторант Омон</strong></a> – restaurant and hotel complex</li><li><a href="/sakura"><strong>Sakura</strong></a> – restaurant</li><li><a href="/frame"><strong>Frame Bar & Food</strong></a> – bar and restaurant</li><li><a href="/desita"><strong>Bar & Dinner Desita</strong></a> – bar and restaurant</li><li><a href="/shery"><strong>Shery Bar & Dinner</strong></a> – bar and restaurant</li><li><a href="/sky"><strong>SKY Bar&Dinner</strong></a> – bar and restaurant</li><li><a href="/prokopovich"><strong>Сръбска скара „Прокопович“</strong></a> – grill</li><li><a href="/modo"><strong>MODO pizza e panini</strong></a> – pizzeria</li><li><a href="/ganache"><strong>Ganache Cake House</strong></a> – cake house</li><li><a href="/vision-cafe"><strong>Vision Cafe</strong></a> – café</li></ul>
+<ul class="tmm-local-clients"><li><a href="/be-free"><strong>Bar Be Free</strong></a> – bar, Strumsko district</li><li><a href="/havana"><strong>Хотел-Ресторант „Хавана“</strong></a> – hotel and restaurant</li><li><a href="/omon"><strong>Ресторант Омон</strong></a> – restaurant and hotel complex</li><li><a href="/sakura"><strong>Sakura</strong></a> – restaurant</li><li><a href="/frame"><strong>Frame Bar & Food</strong></a> – bar and restaurant</li><li><a href="/eatalian"><strong>EATalian by Frame</strong></a> – Italian restaurant</li><li><a href="/desita"><strong>Bar & Dinner Desita</strong></a> – bar and restaurant</li><li><a href="/shery"><strong>Shery Bar & Dinner</strong></a> – bar and restaurant</li><li><a href="/sky"><strong>SKY Bar&Dinner</strong></a> – bar and restaurant</li><li><a href="/prokopovich"><strong>Сръбска скара „Прокопович“</strong></a> – grill</li><li><a href="/modo"><strong>MODO pizza e panini</strong></a> – pizzeria</li><li><a href="/ganache"><strong>Ganache Cake House</strong></a> – cake house</li><li><a href="/vision-cafe"><strong>Vision Cafe</strong></a> – café</li></ul>
 <h2>What the venue gets</h2>
 <ul>
 <li><strong>A menu in the guest's language.</strong> Students and visitors from abroad see the menu in their own language, with photos and allergens, without the waiter translating.</li>
@@ -829,6 +831,69 @@ const PAGES = {
         ["How long before the season should I order?", "Production takes about 2 business weeks after the design is approved, plus installation. Get in touch a few weeks before the season starts."],
       ],
       related: ["restaurants", "roomservice", "clients", "prices"],
+    },
+  },
+
+  "digitalno-menyu-sofia": {
+    service: { bg: "Дигитални NFC и QR менюта за ресторанти и хотели в София", en: "Digital NFC and QR menus for restaurants and hotels in Sofia" },
+    areaServed: { "@type": "City", name: "Sofia" },
+    bg: {
+      title: "Дигитално меню за ресторанти и хотели в София | TapMyMenu",
+      description:
+        "NFC и QR менюта за ресторанти, барове и хотели в София: меню на езика на всеки гост, рум сървис и цени, които сменяте сами. Вижте живите менюта на клиентите ни.",
+      h1: "Дигитални менюта за ресторанти и хотели в София",
+      lead:
+        "В София менютата ни са на масите на хотел с ресторант и на барове и ресторанти. Гостите разглеждат менюто на своя език, а вие сменяте ястия и цени за секунди.",
+      body: `
+<h2>Нашите клиенти в София</h2>
+<p>Всяко име води към истинското дигитално меню на обекта – точно каквото виждат гостите, когато докоснат или сканират менюто на масата.</p>
+<ul class="tmm-local-clients"><li><a href="/merul"><strong>Hotel & Restaurant Europe Merul</strong></a> – хотел и ресторант, Гео Милев</li><li><a href="/plate"><strong>Plate Bar & Restaurant</strong></a> – бар и ресторант</li><li><a href="/nargileto"><strong>NARGILETO Bar & Dinner</strong></a> – бар и ресторант</li></ul>
+<blockquote>„Георги и екипът дойдоха при нас, направиха дизайна и инсталираха всичко, без да спират работата ни.“ – Роси, Merul</blockquote>
+<h2>Какво получава обектът</h2>
+<ul>
+<li><strong>Меню на езика на госта.</strong> Чуждестранните гости и бизнес пътуващите виждат менюто на своя език, със снимки и алергени, без сервитьорът да превежда.</li>
+<li><strong>Рум сървис за хотелите.</strong> Гостите поръчват до стаята от телефона си, без обаждане до рецепцията, и намират Wi-Fi и информацията за хотела на едно място.</li>
+<li><strong>Цени и ястия, които сменяте сами.</strong> Обедно меню, сезонни ястия или нова цена – от контролния панел, без препечатване.</li>
+<li><strong>Физическо меню в стила на обекта.</strong> Дървен таблет, 3D предмет или дискретен NFC стикер, всеки с QR код.</li>
+<li><strong>Повече отзиви.</strong> Едно докосване води госта до платформите за отзиви, докато е доволен.</li>
+</ul>
+<h2>Как започваме</h2>
+<p>Идваме в обекта ви с мостри и готов дизайн на вашето меню – посещението е безплатно и отнема около 30 минути. След одобрение на дизайна изработката отнема около 2 работни седмици, а после инсталираме всичко и обучаваме екипа.</p>
+<p>Вижте също <a href="/roomservice">рум сървиса за хотели</a>, <a href="/restaurants">дигиталното меню за ресторанти</a> и <a href="/prices">как се формира цената</a>.</p>`,
+      faq: [
+        ["Идвате ли на място в София?", "Да. Посещението с мостри и готов дизайн на вашето меню е безплатно и отнема около 30 минути."],
+        ["Работите ли и с хотели, или само с ресторанти?", "И с двете. В хотелите менюто е и в стаите – за рум сървис и информация за хотела."],
+      ],
+      related: ["roomservice", "restaurants", "clients", "prices"],
+    },
+    en: {
+      title: "Digital menus for restaurants and hotels in Sofia | TapMyMenu",
+      description:
+        "NFC and QR menus for restaurants, bars and hotels in Sofia: the menu in every guest's language, room service and prices you change yourself. See our clients' live menus.",
+      h1: "Digital menus for restaurants and hotels in Sofia",
+      lead:
+        "In Sofia our menus are on the tables of a hotel restaurant and of bars and restaurants. Guests read the menu in their own language, and you change dishes and prices in seconds.",
+      body: `
+<h2>Our clients in Sofia</h2>
+<p>Each name opens the venue's real digital menu – exactly what guests see when they tap or scan the menu on the table.</p>
+<ul class="tmm-local-clients"><li><a href="/merul"><strong>Hotel & Restaurant Europe Merul</strong></a> – hotel and restaurant, Geo Milev</li><li><a href="/plate"><strong>Plate Bar & Restaurant</strong></a> – bar and restaurant</li><li><a href="/nargileto"><strong>NARGILETO Bar & Dinner</strong></a> – bar and restaurant</li></ul>
+<blockquote>"Georgi and the team came to us, made the design and installed everything without stopping our work." – Rosi, Merul (translated from Bulgarian)</blockquote>
+<h2>What the venue gets</h2>
+<ul>
+<li><strong>A menu in the guest's language.</strong> Foreign visitors and business travellers see the menu in their own language, with photos and allergens, without the waiter translating.</li>
+<li><strong>Room service for hotels.</strong> Guests order to their room from their own phone without calling reception, and find Wi-Fi and hotel information in one place.</li>
+<li><strong>Prices and dishes you change yourself.</strong> Lunch menu, seasonal dishes or a new price – from the control panel, no reprinting.</li>
+<li><strong>A physical menu in your venue's style.</strong> A wooden tablet, a 3D printed piece or a discreet NFC sticker, each with a QR code.</li>
+<li><strong>More reviews.</strong> One tap takes the guest to the review platforms while they're happy.</li>
+</ul>
+<h2>How we start</h2>
+<p>We come to your venue with samples and a ready design of your menu – the visit is free and takes about 30 minutes. After you approve the design, production takes about 2 business weeks, then we install everything and train your team.</p>
+<p>See also <a href="/en/roomservice">room service for hotels</a>, the <a href="/en/restaurants">digital menu for restaurants</a> and <a href="/en/prices">how pricing works</a>.</p>`,
+      faq: [
+        ["Do you come to Sofia in person?", "Yes. The visit with samples and a ready design of your menu is free and takes about 30 minutes."],
+        ["Do you work with hotels or only restaurants?", "Both. In hotels the menu is in the rooms too – for room service and hotel information."],
+      ],
+      related: ["roomservice", "restaurants", "clients", "prices"],
     },
   },
 };
