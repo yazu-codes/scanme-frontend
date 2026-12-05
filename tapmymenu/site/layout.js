@@ -39,6 +39,8 @@ const T = {
       ["/wooden-menus", "Дървени и 3D менюта"],
       ["/roomservice", "Рум сървис"],
       ["/restaurants", "Дигитално меню за ресторант"],
+      ["/digitalno-menyu-bar", "Дигитално меню за бар"],
+      ["/digitalno-menyu-plazh", "Дигитално меню за плаж"],
     ],
     companyLinks: [
       ["/clients", "Клиенти"],
@@ -87,6 +89,8 @@ const T = {
       ["/en/wooden-menus", "Wooden and 3D menus"],
       ["/en/roomservice", "Room service"],
       ["/en/restaurants", "Digital menu for restaurants"],
+      ["/en/digitalno-menyu-bar", "Digital menu for bars"],
+      ["/en/digitalno-menyu-plazh", "Digital menu for beach bars"],
     ],
     companyLinks: [
       ["/en/clients", "Clients"],

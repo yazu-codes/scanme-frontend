@@ -21,6 +21,8 @@ const LABELS = {
     "digitalno-menyu-bansko": "Банско",
     "digitalno-menyu-chernomorie": "Черноморие",
     "digitalno-menyu-sofia": "София",
+    "digitalno-menyu-bar": "Меню за бар",
+    "digitalno-menyu-plazh": "Меню за плаж",
   },
   en: {
     roomservice: "Room service",
@@ -36,6 +38,8 @@ const LABELS = {
     "digitalno-menyu-bansko": "Bansko",
     "digitalno-menyu-chernomorie": "Black Sea coast",
     "digitalno-menyu-sofia": "Sofia",
+    "digitalno-menyu-bar": "Menu for bars",
+    "digitalno-menyu-plazh": "Menu for beach bars",
   },
 };
 
@@ -462,10 +466,10 @@ const PAGES = {
   // ------------------------------------------------------------------ RESTAURANTS
   restaurants: {
     bg: {
-      title: "Дигитално меню за ресторант, кафене и бар | TapMyMenu",
+      title: "Дигитално меню за ресторант – NFC и QR меню | TapMyMenu",
       description:
-        "Дигитално меню за ресторант, кафене и бар: на всеки език, със снимки и алергени, цени, които сменяте за секунди, повече отзиви и анализи. NFC и QR.",
-      h1: "Дигитално меню за ресторант, кафене и бар",
+        "Дигитално меню за ресторант и кафене: на всеки език, със снимки и алергени, цени, които сменяте за секунди, повече отзиви и анализи. NFC и QR.",
+      h1: "Дигитално меню за ресторант",
       lead:
         "Меню, което се показва на езика на всеки гост, сменя цените за секунди и води доволните гости към отзивите – отворено с докосване или QR код, без приложение.",
       body: `
@@ -500,13 +504,13 @@ const PAGES = {
         ["Колко езика поддържате?", "Всички. Менюто се показва на езика на госта."],
         ["Трябва ли гостите да теглят приложение?", "Не. Менюто се отваря в браузъра след докосване или сканиране на QR кода."],
       ],
-      related: ["qr-menu", "nfc-menu", "clients", "prices"],
+      related: ["digitalno-menyu-bar", "digitalno-menyu-plazh", "qr-menu", "nfc-menu", "clients"],
     },
     en: {
-      title: "Digital Menu for Restaurants, Cafés and Bars | TapMyMenu",
+      title: "Digital Menu for Restaurants – NFC and QR | TapMyMenu",
       description:
-        "A digital menu for restaurants, cafés and bars: every language, photos and allergens, prices you change in seconds, more reviews and analytics. NFC and QR.",
-      h1: "Digital menu for restaurants, cafés and bars",
+        "A digital menu for restaurants and cafés: every language, photos and allergens, prices you change in seconds, more reviews and analytics. NFC and QR.",
+      h1: "Digital menu for restaurants",
       lead:
         "A menu that shows in every guest's language, updates prices in seconds and leads happy guests to your reviews - opened with a tap or a QR code, with no app.",
       body: `
@@ -541,7 +545,7 @@ const PAGES = {
         ["How many languages do you support?", "All of them. The menu shows in the guest's language."],
         ["Do guests need to download an app?", "No. The menu opens in the browser after a tap or a QR scan."],
       ],
-      related: ["qr-menu", "nfc-menu", "clients", "prices"],
+      related: ["digitalno-menyu-bar", "digitalno-menyu-plazh", "qr-menu", "nfc-menu", "clients"],
     },
     service: { bg: "Дигитално меню за ресторанти, кафенета и барове", en: "Digital menu for restaurants, cafés and bars" },
   },
@@ -894,6 +898,152 @@ const PAGES = {
         ["Do you work with hotels or only restaurants?", "Both. In hotels the menu is in the rooms too – for room service and hotel information."],
       ],
       related: ["roomservice", "restaurants", "clients", "prices"],
+    },
+  },
+
+  // ------------------------------------------------------------------ BAR
+  "digitalno-menyu-bar": {
+    service: { bg: "Дигитално NFC и QR меню за бар", en: "Digital NFC and QR menu for bars" },
+    bg: {
+      title: "Дигитално меню за бар – коктейли и цени за секунди | TapMyMenu",
+      description:
+        "Дигитално меню за бар: коктейли, напитки и храна на езика на всеки гост, цени за happy hour за секунди, NFC и QR без приложение. Вижте менютата на 9 бара.",
+      h1: "Дигитално меню за бар",
+      lead:
+        "Коктейлите, напитките и храната на телефона на госта – на неговия език, със снимки, отворени с едно докосване или QR код. Цените и промоциите сменяте сами, по всяко време.",
+      body: `
+<h2>Защо барът има нужда от различно меню</h2>
+<p>В бара менюто се сменя по-често от в ресторанта: нови коктейли, сезонни напитки, happy hour, вечери с DJ, промоции за групи. Хартиеното меню остарява за седмица, а дъската зад бара не се вижда от всяка маса.</p>
+<p>Вечер светлината е слаба и гостите не искат да чакат сервитьора, за да попитат какво има в коктейла. Дигиталното меню решава и двете: винаги е актуално и всеки го разглежда от своя телефон.</p>
+<h2>Какво получава барът</h2>
+<ul>
+<li><strong>Коктейли със снимки и съставки.</strong> Гостът вижда как изглежда напитката и какво съдържа, преди да поръча.</li>
+<li><strong>Промоции и happy hour за секунди.</strong> Сменяте цена, добавяте промоция или скривате нещо, което е свършило – от контролния панел, без препечатване.</li>
+<li><strong>Меню на езика на госта.</strong> Чуждестранните гости и туристите четат менюто на своя език, без персоналът да превежда през музиката.</li>
+<li><strong>NFC докосване.</strong> Гостът доближава телефона до таблета или стикера и менюто се отваря – без да насочва камерата към QR код на тъмно. QR кодът остава за телефоните без NFC.</li>
+<li><strong>Меню в стила на бара.</strong> Дървен таблет на масата, 3D предмет с вашето лого или дискретен NFC стикер на бар плота.</li>
+<li><strong>Повече отзиви.</strong> Едно докосване води госта до платформите за отзиви, докато е в добро настроение.</li>
+<li><strong>Анализи.</strong> Виждате кои напитки се разглеждат най-много и как гостите отварят менюто.</li>
+</ul>
+<h2>Барове, които вече работят с TapMyMenu</h2>
+<p>Отворете което и да е меню на телефона си – точно това виждат гостите им.</p>
+<ul class="tmm-local-clients"><li><a href="/be-free"><strong>Bar Be Free</strong></a> – Благоевград</li><li><a href="/saloon"><strong>SALOON</strong></a> – Свети Влас</li><li><a href="/jacks"><strong>Jacks Restaurant & Bar</strong></a> – Слънчев бряг</li><li><a href="/nargileto"><strong>NARGILETO Bar & Dinner</strong></a> – София</li><li><a href="/damyanitsa"><strong>Дамяница Bar & Dinner</strong></a> – Банско</li><li><a href="/frame"><strong>Frame Bar & Food</strong></a> – Благоевград</li><li><a href="/desita"><strong>Bar & Dinner Desita</strong></a> – Благоевград</li><li><a href="/shery"><strong>Shery Bar & Dinner</strong></a> – Благоевград</li><li><a href="/sky"><strong>SKY Bar&Dinner</strong></a> – Благоевград</li></ul>
+<h2>Как започваме</h2>
+<p>Идваме в бара ви с мостри и готов дизайн на вашето меню – безплатно, около 30 минути. Изработката отнема около 2 работни седмици след одобрение на дизайна, после инсталираме всичко и показваме на екипа как работи.</p>
+<p>Вижте също <a href="/nfc-menu">NFC менюто</a>, <a href="/wooden-menus">дървените и 3D менюта</a> и <a href="/prices">как се формира цената</a>.</p>`,
+      faq: [
+        ["Мога ли да сменям цените само за happy hour?", "Да. Цените и промоциите сменяте от контролния панел по всяко време, а промяната се вижда веднага в менюто на гостите."],
+        ["Трябва ли гостите да теглят приложение?", "Не. Докосват таблета или стикера с телефона, или сканират QR кода, и менюто се отваря в браузъра."],
+        ["Подходящо ли е за малък бар?", "Да. Броят менюта и модулите се определят според обекта – може да започнете само с масите или само с бар плота."],
+      ],
+      related: ["nfc-menu", "wooden-menus", "restaurants", "digitalno-menyu-plazh"],
+    },
+    en: {
+      title: "Digital Menu for Bars – Cocktails and Prices | TapMyMenu",
+      description:
+        "A digital menu for bars: cocktails, drinks and food in every guest's language, happy hour prices in seconds, NFC and QR with no app. See the menus of 9 bars.",
+      h1: "Digital menu for bars",
+      lead:
+        "Cocktails, drinks and food on the guest's phone – in their language, with photos, opened with a tap or a QR code. You change prices and specials yourself, any time.",
+      body: `
+<h2>Why a bar needs a different menu</h2>
+<p>A bar's menu changes more often than a restaurant's: new cocktails, seasonal drinks, happy hour, DJ nights, group offers. A printed menu is out of date within a week, and the board behind the bar isn't readable from every table.</p>
+<p>In the evening the light is low and guests don't want to wait for a waiter to ask what's in a cocktail. A digital menu solves both: it's always current and everyone reads it on their own phone.</p>
+<h2>What the bar gets</h2>
+<ul>
+<li><strong>Cocktails with photos and ingredients.</strong> Guests see what the drink looks like and what's in it before they order.</li>
+<li><strong>Specials and happy hour in seconds.</strong> Change a price, add a special or hide something that's sold out – from the control panel, no reprinting.</li>
+<li><strong>A menu in the guest's language.</strong> Foreign guests and tourists read the menu in their own language, without staff translating over the music.</li>
+<li><strong>NFC tap.</strong> The guest holds the phone to the tablet or sticker and the menu opens – no aiming a camera at a QR code in the dark. The QR code stays for phones without NFC.</li>
+<li><strong>A menu in your bar's style.</strong> A wooden tablet on the table, a 3D piece with your logo or a discreet NFC sticker on the counter.</li>
+<li><strong>More reviews.</strong> One tap takes the guest to the review platforms while they're in a good mood.</li>
+<li><strong>Analytics.</strong> See which drinks get the most views and how guests open the menu.</li>
+</ul>
+<h2>Bars already using TapMyMenu</h2>
+<p>Open any of these menus on your phone – it's exactly what their guests see.</p>
+<ul class="tmm-local-clients"><li><a href="/be-free"><strong>Bar Be Free</strong></a> – Blagoevgrad</li><li><a href="/saloon"><strong>SALOON</strong></a> – Sveti Vlas</li><li><a href="/jacks"><strong>Jacks Restaurant & Bar</strong></a> – Sunny Beach</li><li><a href="/nargileto"><strong>NARGILETO Bar & Dinner</strong></a> – Sofia</li><li><a href="/damyanitsa"><strong>Дамяница Bar & Dinner</strong></a> – Bansko</li><li><a href="/frame"><strong>Frame Bar & Food</strong></a> – Blagoevgrad</li><li><a href="/desita"><strong>Bar & Dinner Desita</strong></a> – Blagoevgrad</li><li><a href="/shery"><strong>Shery Bar & Dinner</strong></a> – Blagoevgrad</li><li><a href="/sky"><strong>SKY Bar&Dinner</strong></a> – Blagoevgrad</li></ul>
+<h2>How we start</h2>
+<p>We come to your bar with samples and a ready design of your menu – free, about 30 minutes. Production takes about 2 business weeks after you approve the design, then we install everything and show your team how it works.</p>
+<p>See also the <a href="/en/nfc-menu">NFC menu</a>, <a href="/en/wooden-menus">wooden and 3D menus</a> and <a href="/en/prices">how pricing works</a>.</p>`,
+      faq: [
+        ["Can I change prices just for happy hour?", "Yes. You change prices and specials from the control panel at any time, and guests see the change in the menu straight away."],
+        ["Do guests need to download an app?", "No. They tap the tablet or sticker with their phone, or scan the QR code, and the menu opens in the browser."],
+        ["Does it suit a small bar?", "Yes. The number of menus and modules depends on your venue – you can start with just the tables or just the counter."],
+      ],
+      related: ["nfc-menu", "wooden-menus", "restaurants", "digitalno-menyu-plazh"],
+    },
+  },
+
+  // ------------------------------------------------------------------ BEACH
+  "digitalno-menyu-plazh": {
+    service: { bg: "Дигитално NFC и QR меню за плажен бар", en: "Digital NFC and QR menu for beach bars" },
+    bg: {
+      title: "Дигитално меню за плаж и плажен бар | TapMyMenu",
+      description:
+        "Дигитално меню за плаж и плажен бар: туристите разглеждат менюто на своя език от телефона, вие сменяте цените за сезона за секунди. NFC и QR, без хартия.",
+      h1: "Дигитално меню за плаж и плажен бар",
+      lead:
+        "На плажа хартиеното меню се мокри, цапа и отлита, а туристите говорят десетки езици. С TapMyMenu менюто е на телефона на госта – на неговия език, отворено с докосване или QR код.",
+      body: `
+<h2>Проблемът с менюто на плажа</h2>
+<p>Плажният бар работи в най-трудните условия за менюто: слънце, вода, пясък и вятър. Ламинираните листове се износват за един сезон, а цените по тях често вече не са актуални. Гостите на шезлонгите са от много държави и рядко четат на български.</p>
+<h2>Как работи дигиталното меню на плажа</h2>
+<ol>
+<li><strong>Гостът докосва или сканира.</strong> NFC стикер или QR код на масата, бара или чадъра отваря менюто в браузъра на телефона – без приложение.</li>
+<li><strong>Разглежда на своя език.</strong> Менюто се показва автоматично на езика на телефона, със снимки на коктейлите, храната и цените.</li>
+<li><strong>Вие сменяте менюто по всяко време.</strong> Нов коктейл, цена за сезона или нещо, което е свършило – от контролния панел, без да печатате нищо.</li>
+</ol>
+<h2>Какво получава плажният бар</h2>
+<ul>
+<li><strong>Без хартия, която се мокри и цапа.</strong> Менюто е на телефона на госта, а на място остава само стикерът или таблетът с QR код.</li>
+<li><strong>Меню на всеки език.</strong> По-малко въпроси към персонала и по-малко грешки в поръчките в пиковите часове.</li>
+<li><strong>Цени за сезона за секунди.</strong> Различни цени за юни и август, промоции за залеза – сменяте ги сами.</li>
+<li><strong>Повече отзиви от туристите.</strong> Едно докосване води госта до платформите за отзиви, докато е доволен – а туристите избират плаж и по отзивите.</li>
+<li><strong>Анализи.</strong> Виждате кои напитки и ястия се разглеждат най-много през сезона.</li>
+</ul>
+<h2>Кога да поръчате</h2>
+<p>Изработката отнема около 2 работни седмици след одобрение на дизайна, плюс инсталацията. Затова е добре да се свържете с нас няколко седмици преди откриването на плажа. Посещението с мостри и готов дизайн е безплатно и отнема около 30 минути.</p>
+<p>Вижте менютата на нашите клиенти <a href="/digitalno-menyu-chernomorie">по Черноморието</a>, както и <a href="/digitalno-menyu-bar">дигиталното меню за бар</a> и <a href="/blog/menyu-na-chuzhdi-ezitsi">менюто на чужди езици за туристи</a>.</p>`,
+      faq: [
+        ["Трябва ли гостите да теглят приложение?", "Не. Докосват стикера с телефона или сканират QR кода и менюто се отваря в браузъра."],
+        ["Мога ли да сменям цените през сезона?", "Да. Цени, ястия и наличност сменяте от контролния панел по всяко време, а гостите виждат промяната веднага."],
+        ["Колко време преди сезона трябва да поръчам?", "Изработката отнема около 2 работни седмици след одобрение на дизайна, плюс инсталация. Свържете се с нас няколко седмици преди откриването."],
+      ],
+      related: ["digitalno-menyu-bar", "digitalno-menyu-chernomorie", "nfc-menu", "prices"],
+    },
+    en: {
+      title: "Digital Menu for Beaches and Beach Bars | TapMyMenu",
+      description:
+        "A digital menu for beaches and beach bars: tourists read the menu in their own language on their phone, and you change seasonal prices in seconds. NFC and QR.",
+      h1: "Digital menu for beaches and beach bars",
+      lead:
+        "On the beach a paper menu gets wet, dirty and blown away, and tourists speak dozens of languages. With TapMyMenu the menu is on the guest's phone – in their language, opened with a tap or a QR code.",
+      body: `
+<h2>The problem with menus on the beach</h2>
+<p>A beach bar is the hardest place for a menu: sun, water, sand and wind. Laminated sheets wear out within a season, and the prices on them are often already out of date. Guests on the sunbeds come from many countries and rarely read Bulgarian.</p>
+<h2>How a digital menu works on the beach</h2>
+<ol>
+<li><strong>The guest taps or scans.</strong> An NFC sticker or QR code on the table, the bar or the umbrella opens the menu in the phone's browser – no app.</li>
+<li><strong>They read it in their language.</strong> The menu shows automatically in the phone's language, with photos of cocktails, food and prices.</li>
+<li><strong>You change the menu any time.</strong> A new cocktail, a seasonal price or something sold out – from the control panel, nothing to print.</li>
+</ol>
+<h2>What the beach bar gets</h2>
+<ul>
+<li><strong>No paper to get wet and dirty.</strong> The menu is on the guest's phone; only the sticker or tablet with the QR code stays on site.</li>
+<li><strong>A menu in every language.</strong> Fewer questions to staff and fewer order mistakes at peak times.</li>
+<li><strong>Seasonal prices in seconds.</strong> Different prices for June and August, sunset specials – you change them yourself.</li>
+<li><strong>More reviews from tourists.</strong> One tap takes the guest to the review platforms while they're happy – and tourists choose beaches by their reviews.</li>
+<li><strong>Analytics.</strong> See which drinks and dishes get the most views through the season.</li>
+</ul>
+<h2>When to order</h2>
+<p>Production takes about 2 business weeks after you approve the design, plus installation, so get in touch a few weeks before the beach opens. The visit with samples and a ready design is free and takes about 30 minutes.</p>
+<p>See our clients' menus <a href="/en/digitalno-menyu-chernomorie">on the Black Sea coast</a>, the <a href="/en/digitalno-menyu-bar">digital menu for bars</a> and <a href="/blog/menyu-na-chuzhdi-ezitsi">menus in foreign languages for tourists</a> (Bulgarian).</p>`,
+      faq: [
+        ["Do guests need to download an app?", "No. They tap the sticker with their phone or scan the QR code and the menu opens in the browser."],
+        ["Can I change prices during the season?", "Yes. You change prices, dishes and availability from the control panel at any time, and guests see the change straight away."],
+        ["How long before the season should I order?", "Production takes about 2 business weeks after the design is approved, plus installation. Get in touch a few weeks before opening."],
+      ],
+      related: ["digitalno-menyu-bar", "digitalno-menyu-chernomorie", "nfc-menu", "prices"],
     },
   },
 };
