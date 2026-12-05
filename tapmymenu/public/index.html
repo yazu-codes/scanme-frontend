@@ -808,6 +808,36 @@ html[lang="bg"] #tmm-landing [data-tmm-l="en"],html[lang="en"] #tmm-landing [dat
 #tmm-landing .tmm-ex em{margin-top:auto;padding-top:8px;color:var(--tmm-gold-light);font-style:normal;font-weight:700;font-size:14px}
 @media (max-width:960px){#tmm-landing .tmm-explore-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){#tmm-landing .tmm-explore-grid{grid-template-columns:1fr}}
+
+/* ---------- mobile menu (hamburger) ---------- */
+#tmm-landing details.tmm-menu{display:none;border:0;padding:0}
+#tmm-landing .tmm-menu > summary{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--tmm-line);border-radius:3px;font-size:0;list-style:none;cursor:pointer;color:var(--tmm-cream)}
+#tmm-landing .tmm-menu > summary::after{content:none}
+#tmm-landing .tmm-menu > summary:hover,#tmm-landing .tmm-menu[open] > summary{border-color:var(--tmm-gold)}
+#tmm-landing .tmm-burger{position:relative;display:block;width:20px;height:2px;background:currentColor;border-radius:2px;transition:background .2s}
+#tmm-landing .tmm-burger::before,#tmm-landing .tmm-burger::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s,top .2s}
+#tmm-landing .tmm-burger::before{top:-6px}
+#tmm-landing .tmm-burger::after{top:6px}
+#tmm-landing .tmm-menu[open] .tmm-burger{background:transparent}
+#tmm-landing .tmm-menu[open] .tmm-burger::before{top:0;transform:rotate(45deg)}
+#tmm-landing .tmm-menu[open] .tmm-burger::after{top:0;transform:rotate(-45deg)}
+#tmm-landing .tmm-menu-panel{position:absolute;left:0;right:0;top:100%;background:var(--tmm-espresso);border-bottom:1px solid var(--tmm-line);box-shadow:0 24px 40px -20px rgba(0,0,0,.8);max-height:calc(100vh - 72px);overflow-y:auto}
+#tmm-landing .tmm-menu-panel nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 24px 20px}
+#tmm-landing .tmm-menu-panel nav > span{display:block}
+#tmm-landing .tmm-menu-panel nav a:not(.tmm-btn){display:flex;align-items:center;justify-content:center;min-height:48px;height:100%;padding:10px 14px;border:1px solid var(--tmm-line);border-radius:3px;background:rgba(35,27,22,.6);color:var(--tmm-cream);text-decoration:none;text-align:center;font-size:15px;font-weight:600;line-height:1.3}
+#tmm-landing .tmm-menu-panel nav a:not(.tmm-btn):hover,#tmm-landing .tmm-menu-panel nav a[aria-current="page"]{border-color:var(--tmm-gold);color:var(--tmm-gold-light)}
+#tmm-landing .tmm-menu-panel .tmm-menu-cta{grid-column:1/-1}
+#tmm-landing .tmm-menu-panel .tmm-menu-cta .tmm-btn{display:flex;width:100%}
+@media (max-width:900px){#tmm-landing details.tmm-menu{display:block}}
+@media (max-width:400px){
+  #tmm-landing .tmm-bar{gap:10px}
+  #tmm-landing .tmm-bar .tmm-logo{font-size:23px}
+  #tmm-landing .tmm-bar .tmm-logo svg{width:18px;height:18px;margin-right:4px}
+  #tmm-landing .tmm-bar-right{gap:8px}
+  #tmm-landing .tmm-bar .tmm-lang a{padding:5px 9px}
+  #tmm-landing .tmm-menu > summary{width:40px;height:40px}
+}
+@media (max-width:360px){#tmm-landing .tmm-menu-panel nav{grid-template-columns:1fr}}
 </style>
 <script>if (!window.__TMM_LANDING__) document.getElementById("tmm-landing-css").remove();</script>
 </head>
@@ -827,9 +857,24 @@ html[lang="bg"] #tmm-landing [data-tmm-l="en"],html[lang="en"] #tmm-landing [dat
         <a href="/en/" hreflang="en" lang="en" data-tmm-set-lang="en">EN</a>
       </div>
       <a class="tmm-btn tmm-small" href="#tmm-book"><span data-tmm-l="bg">Запазете посещение</span><span data-tmm-l="en">Book a visit</span></a>
+      <details class="tmm-menu">
+        <summary aria-label="Меню / Menu"><span class="tmm-burger" aria-hidden="true"></span></summary>
+        <div class="tmm-menu-panel">
+          <nav aria-label="Mobile"><span data-tmm-l="bg"><a href="/roomservice">Рум сървис</a></span><span data-tmm-l="en"><a href="/en/roomservice">Room service</a></span><span data-tmm-l="bg"><a href="/clients">Клиенти</a></span><span data-tmm-l="en"><a href="/en/clients">Clients</a></span><span data-tmm-l="bg"><a href="/prices">Цени</a></span><span data-tmm-l="en"><a href="/en/prices">Prices</a></span><span data-tmm-l="bg"><a href="/blog">Блог</a></span><span data-tmm-l="en"><a href="/blog">Blog</a></span><span class="tmm-menu-cta"><a class="tmm-btn" href="#tmm-book"><span data-tmm-l="bg">Запазете посещение</span><span data-tmm-l="en">Book a visit</span></a></span></nav>
+        </div>
+      </details>
     </div>
   </div>
 </header>
+<script>
+(function () {
+  var m = document.querySelector("#tmm-landing .tmm-menu");
+  if (!m) return;
+  m.addEventListener("click", function (e) { if (e.target.closest("a")) m.open = false; });
+  document.addEventListener("click", function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } });
+})();
+</script>
 
 <main id="tmm-top">
 
