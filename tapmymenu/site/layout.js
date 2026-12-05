@@ -401,7 +401,9 @@ function renderPage(shared, o) {
     "</div></footer>" +
     `<div class="tmm-sticky-cta" id="tmm-stickyCta"><a class="tmm-btn" href="${t.bookHref}">${esc(t.ctaBtn)}</a>` +
     `<a class="tmm-call" href="tel:+359878780915" aria-label="${esc(t.call)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg></a></div>` +
-    STICKY_JS;
+    STICKY_JS +
+    // Google Analytics 4 + cookie banner (public/tmm-analytics.js); loads Google only after consent.
+    '<script src="/tmm-analytics.js" defer></script>';
 
   return (
     `<!DOCTYPE html><html lang="${o.lang}"><head>${head}</head><body>` +

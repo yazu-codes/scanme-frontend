@@ -992,6 +992,15 @@ html:not(.tmm-app) body{background:var(--tmm-espresso)}
   #tmm-landing .tmm-quote,#tmm-landing .tmm-quote-main{padding:44px 24px 26px}
 }
 
+/* cookie consent banner (public/tmm-analytics.js) */
+#tmm-landing .tmm-consent{position:fixed;z-index:40;left:16px;right:16px;bottom:16px;max-width:560px;margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:18px 20px;background:var(--tmm-ivory);color:#1C2924;border:1px solid rgba(28,41,36,.18);box-shadow:0 24px 48px -16px rgba(0,0,0,.55);
+  --tmm-cream:#1C2924;--tmm-gold:#7E5F2C;--tmm-btn-bg:#1F4A3B;--tmm-btn-ink:#F6F1E7;--tmm-btn-hover:#163A2E}
+#tmm-landing .tmm-consent-text{flex:1 1 260px;font-size:14.5px;line-height:1.5;color:#1C2924}
+#tmm-landing .tmm-consent-btns{display:flex;gap:8px;flex:none}
+#tmm-landing .tmm-consent .tmm-btn{padding:12px 18px;font-size:12px}
+#tmm-landing .tmm-consent-link{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:480px){#tmm-landing .tmm-consent{left:8px;right:8px;bottom:8px}#tmm-landing .tmm-consent-btns{width:100%}#tmm-landing .tmm-consent-btns .tmm-btn{flex:1}}
+
 /* mobile booking bar */
 #tmm-landing .tmm-sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(19,38,32,.97);border-top:1px solid var(--tmm-line);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
 #tmm-landing .tmm-sticky-cta.tmm-on{transform:none;visibility:visible}
@@ -1390,6 +1399,8 @@ html:not(.tmm-app) body{background:var(--tmm-espresso)}
   upd();
 })();
 </script>
+<!-- Google Analytics 4 + cookie banner (loads Google only after consent) -->
+<script src="/tmm-analytics.js" defer></script>
 </div>
 <script>if (!window.__TMM_LANDING__) document.getElementById("tmm-landing").remove();</script>
 
@@ -1546,6 +1557,7 @@ document.getElementById("tmm-fallbackForm").addEventListener("submit", async (e)
       const out = await res.json();
       if (!out.success) throw new Error(out.message || "failed");
       f.reset();
+      if (window.tmmTrack) window.tmmTrack("generate_lead", { method: "form", page_path: location.pathname });
       msg.textContent = bg ? "Получихме заявката ви. Ще ви се обадим до един работен ден." : "We got your request. We'll call you within one business day.";
     } catch(err) {
       msg.textContent = bg ? "Заявката не се изпрати. Обадете ни се на " + CONFIG.phoneDisplay : "The request didn't send. Call us on " + CONFIG.phoneDisplay;
