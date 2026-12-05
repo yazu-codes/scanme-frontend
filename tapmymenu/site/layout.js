@@ -44,6 +44,11 @@ const T = {
       ["/clients", "Клиенти"],
       ["/prices", "Цени"],
       ["/blog", "Блог"],
+      ["/privacy", "Поверителност"],
+    ],
+    townLinks: [
+      ["/digitalno-menyu-blagoevgrad", "Благоевград"],
+      ["/digitalno-menyu-bansko", "Банско"],
     ],
     phone: "Телефон",
     message: "Пишете ни",
@@ -85,6 +90,11 @@ const T = {
       ["/en/clients", "Clients"],
       ["/en/prices", "Prices"],
       ["/blog", "Blog (Bulgarian)"],
+      ["/en/privacy", "Privacy"],
+    ],
+    townLinks: [
+      ["/en/digitalno-menyu-blagoevgrad", "Blagoevgrad"],
+      ["/en/digitalno-menyu-bansko", "Bansko"],
     ],
     phone: "Phone",
     message: "Message us",
@@ -185,6 +195,11 @@ const PAGE_CSS = `
 #tmm-landing .tmm-preview-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--tmm-gold);font-size:28px;letter-spacing:.2em;animation:tmmPulse 1s infinite alternate}
 @keyframes tmmPulse{from{opacity:.3}to{opacity:1}}
 #tmm-landing .tmm-preview-name{margin:10px auto 0;width:max-content;max-width:100%;padding:5px 12px;border-radius:999px;background:var(--tmm-espresso);border:1px solid var(--tmm-line);color:var(--tmm-cream);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* local pages: client list */
+#tmm-landing .tmm-prose ul.tmm-local-clients{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#tmm-landing .tmm-prose ul.tmm-local-clients li{margin:0;padding:14px 16px;border:1px solid var(--tmm-line);background:var(--tmm-card);font-size:16px}
+#tmm-landing .tmm-prose ul.tmm-local-clients a{text-decoration:none}
+@media (max-width:640px){#tmm-landing .tmm-prose ul.tmm-local-clients{grid-template-columns:1fr}}
 /* blog */
 #tmm-landing .tmm-posts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 @media (max-width:760px){#tmm-landing .tmm-posts{grid-template-columns:1fr}}
@@ -395,7 +410,7 @@ function renderPage(shared, o) {
     '<div class="tmm-foot-links">' +
     `<div><h3>${esc(t.products)}</h3><ul>${t.productLinks.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></div>` +
     `<div><h3>${esc(t.company)}</h3><ul>${t.companyLinks.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></div>` +
-    `<div><h3>${esc(t.where)}</h3><p class="tmm-foot-area">${esc(t.area)}</p></div>` +
+    `<div><h3>${esc(t.where)}</h3><p class="tmm-foot-area">${esc(t.area)}</p><ul>${t.townLinks.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></div>` +
     "</div>" +
     `<p class="tmm-copy">© ${new Date().getFullYear()} TapMyMenu${companyLine ? ` · ${esc(companyLine)}` : ""}</p>` +
     "</div></footer>" +

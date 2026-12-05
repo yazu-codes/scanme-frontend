@@ -992,6 +992,9 @@ html:not(.tmm-app) body{background:var(--tmm-espresso)}
   #tmm-landing .tmm-quote,#tmm-landing .tmm-quote-main{padding:44px 24px 26px}
 }
 
+#tmm-landing .tmm-form-privacy{margin-top:12px;font-size:13px;color:#6d5e50}
+#tmm-landing .tmm-form-privacy a{color:#1F4A3B;text-decoration:underline;text-underline-offset:3px}
+#tmm-landing .tmm-hero-note .tmm-demo-note{display:block}
 /* cookie notice (public/tmm-analytics.js): one slim, non-blocking line */
 #tmm-landing .tmm-consent{position:fixed;z-index:40;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:6px 18px;flex-wrap:wrap;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:#F6F1E7;color:#1C2924;border-top:1px solid rgba(28,41,36,.14);box-shadow:0 -8px 24px -12px rgba(0,0,0,.35);font:400 13px/1.45 var(--tmm-sans)}
 #tmm-landing .tmm-consent-text{color:#1C2924;font-size:13px;line-height:1.45}
@@ -1068,7 +1071,7 @@ html:not(.tmm-app) body{background:var(--tmm-espresso)}
       </p>
       <div class="tmm-hero-cta">
         <a class="tmm-btn" href="#tmm-book"><span data-tmm-l="bg">Запазете безплатно посещение</span><span data-tmm-l="en">Book a free visit</span></a>
-        <a class="tmm-btn tmm-ghost" href="#tmm-how"><span data-tmm-l="bg">Как работи</span><span data-tmm-l="en">How it works</span></a>
+        <a class="tmm-btn tmm-ghost tmm-demo" href="/kadiyata"><span data-tmm-l="bg">Вижте живо меню</span><span data-tmm-l="en">See a live menu</span></a>
       </div>
       <p class="tmm-hero-note">
         <span data-tmm-l="bg">Идваме при вас с мостри и готов дизайн на вашето собствено меню. Безплатно и без ангажимент.</span>
@@ -1292,6 +1295,7 @@ html:not(.tmm-app) body{background:var(--tmm-espresso)}
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
         <button class="tmm-btn" type="submit"><span data-tmm-l="bg">Изпратете</span><span data-tmm-l="en">Send</span></button>
         <p class="tmm-msg" id="tmm-formMsg" role="status"></p>
+        <p class="tmm-form-privacy"><span data-tmm-l="bg">Как използваме данните ви: <a href="/privacy">Политика за поверителност</a></span><span data-tmm-l="en">How we use your data: <a href="/en/privacy">Privacy policy</a></span></p>
       </form>
     </div>
   </div>
@@ -1370,9 +1374,14 @@ html:not(.tmm-app) body{background:var(--tmm-espresso)}
         <li><span data-tmm-l="bg"><a href="/clients">Клиенти</a></span><span data-tmm-l="en"><a href="/en/clients">Clients</a></span></li>
         <li><span data-tmm-l="bg"><a href="/prices">Цени</a></span><span data-tmm-l="en"><a href="/en/prices">Prices</a></span></li>
         <li><span data-tmm-l="bg"><a href="/blog">Блог</a></span><span data-tmm-l="en"><a href="/blog">Blog (Bulgarian)</a></span></li>
+        <li><span data-tmm-l="bg"><a href="/privacy">Поверителност</a></span><span data-tmm-l="en"><a href="/en/privacy">Privacy</a></span></li>
       </ul></div>
       <div><h3><span data-tmm-l="bg">Къде работим</span><span data-tmm-l="en">Where we work</span></h3>
         <p class="tmm-foot-area"><span data-tmm-l="bg">Работим с хотели и ресторанти в цяла България.</span><span data-tmm-l="en">We work with hotels and restaurants across Bulgaria.</span></p>
+        <ul>
+          <li><span data-tmm-l="bg"><a href="/digitalno-menyu-blagoevgrad">Благоевград</a></span><span data-tmm-l="en"><a href="/en/digitalno-menyu-blagoevgrad">Blagoevgrad</a></span></li>
+          <li><span data-tmm-l="bg"><a href="/digitalno-menyu-bansko">Банско</a></span><span data-tmm-l="en"><a href="/en/digitalno-menyu-bansko">Bansko</a></span></li>
+        </ul>
       </div>
     </div>
     <p class="tmm-copy">© 2026 TapMyMenu</p>
