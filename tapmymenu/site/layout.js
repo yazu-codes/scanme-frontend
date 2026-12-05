@@ -49,6 +49,7 @@ const T = {
     townLinks: [
       ["/digitalno-menyu-blagoevgrad", "Благоевград"],
       ["/digitalno-menyu-bansko", "Банско"],
+      ["/digitalno-menyu-chernomorie", "Черноморие"],
     ],
     phone: "Телефон",
     message: "Пишете ни",
@@ -95,6 +96,7 @@ const T = {
     townLinks: [
       ["/en/digitalno-menyu-blagoevgrad", "Blagoevgrad"],
       ["/en/digitalno-menyu-bansko", "Bansko"],
+      ["/en/digitalno-menyu-chernomorie", "Black Sea coast"],
     ],
     phone: "Phone",
     message: "Message us",

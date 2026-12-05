@@ -19,6 +19,7 @@ const LABELS = {
     privacy: "Поверителност",
     "digitalno-menyu-blagoevgrad": "Благоевград",
     "digitalno-menyu-bansko": "Банско",
+    "digitalno-menyu-chernomorie": "Черноморие",
   },
   en: {
     roomservice: "Room service",
@@ -32,6 +33,7 @@ const LABELS = {
     privacy: "Privacy",
     "digitalno-menyu-blagoevgrad": "Blagoevgrad",
     "digitalno-menyu-bansko": "Bansko",
+    "digitalno-menyu-chernomorie": "Black Sea coast",
   },
 };
 
@@ -760,6 +762,73 @@ const PAGES = {
         ["How long before the season should I order?", "Production takes about 2 business weeks after the design is approved, plus installation. Get in touch a few weeks before the season starts."],
       ],
       related: ["wooden-menus", "roomservice", "clients", "prices"],
+    },
+  },
+
+  "digitalno-menyu-chernomorie": {
+    service: { bg: "Дигитални NFC и QR менюта за заведения и хотели по Черноморието", en: "Digital NFC and QR menus for venues and hotels on the Black Sea coast" },
+    areaServed: [
+      { "@type": "City", name: "Sunny Beach" },
+      { "@type": "City", name: "Sveti Vlas" },
+      { "@type": "City", name: "Primorsko" },
+    ],
+    bg: {
+      title: "Дигитално меню за заведения по Черноморието | TapMyMenu",
+      description:
+        "NFC и QR менюта за ресторанти, барове и хотели в Слънчев бряг, Свети Влас и Приморско: меню на езика на всеки турист и цени за сезона за секунди.",
+      h1: "Дигитални менюта за заведения и хотели по Черноморието",
+      lead:
+        "В Слънчев бряг, Свети Влас и Приморско менютата ни са на масите на ресторанти, барове и пицарии. Туристите разглеждат менюто на своя език, а вие сменяте цените за сезона за секунди.",
+      body: `
+<h2>Нашите клиенти по Черноморието</h2>
+<p>Всяко име води към истинското дигитално меню на обекта – точно каквото виждат гостите, когато докоснат или сканират менюто на масата.</p>
+<ul class="tmm-local-clients"><li><a href="/jacks"><strong>Jacks Restaurant & Bar</strong></a> – ресторант и бар, Слънчев бряг</li><li><a href="/saloon"><strong>SALOON</strong></a> – бар, Свети Влас</li><li><a href="/pataya"><strong>Pataya Good Food & Pizza</strong></a> – пицария, Приморско</li><li><a href="/stil"><strong>Бистро „Стил“</strong></a> – ресторант, Приморско</li></ul>
+<h2>Защо е полезно на морето</h2>
+<ul>
+<li><strong>Туристи от много държави.</strong> Менюто се показва на езика на телефона на госта, със снимки и алергени – без превод от персонала в най-натоварените вечери.</li>
+<li><strong>Цени и меню за сезона.</strong> Сменяте ястия, цени и наличност от контролния панел, без да препечатвате менюта за всяка маса.</li>
+<li><strong>Менюта, които издържат на терасата.</strong> Гравиран дървен таблет, 3D предмет или NFC стикер вместо хартия, която се мокри и цапа.</li>
+<li><strong>По-бързи маси в пиковите часове.</strong> Гостите избират, преди сервитьорът да дойде.</li>
+<li><strong>Повече отзиви от туристите.</strong> Едно докосване води госта до платформите за отзиви, докато е доволен.</li>
+<li><strong>Рум сървис за хотелите.</strong> Гостите поръчват до стаята от телефона си.</li>
+</ul>
+<h2>Как започваме</h2>
+<p>Идваме в обекта ви с мостри и готов дизайн на вашето меню – безплатно, около 30 минути. Изработката отнема около 2 работни седмици след одобрение на дизайна, затова планирайте преди началото на сезона.</p>
+<p>Вижте също <a href="/restaurants">дигиталното меню за ресторанти</a>, <a href="/roomservice">рум сървиса за хотели</a> и <a href="/blog/menyu-na-chuzhdi-ezitsi">менюто на чужди езици за туристи</a>.</p>`,
+      faq: [
+        ["Идвате ли на място по Черноморието?", "Да. Посещението с мостри и готов дизайн на вашето меню е безплатно и отнема около 30 минути."],
+        ["Колко време преди сезона трябва да поръчам?", "Изработката отнема около 2 работни седмици след одобрение на дизайна, плюс инсталация. Свържете се с нас няколко седмици преди началото на сезона."],
+      ],
+      related: ["restaurants", "roomservice", "clients", "prices"],
+    },
+    en: {
+      title: "Digital menus for venues on the Black Sea coast | TapMyMenu",
+      description:
+        "NFC and QR menus for restaurants, bars and hotels in Sunny Beach, Sveti Vlas and Primorsko: the menu in every tourist's language, seasonal prices in seconds.",
+      h1: "Digital menus for venues and hotels on the Black Sea coast",
+      lead:
+        "In Sunny Beach, Sveti Vlas and Primorsko our menus are on the tables of restaurants, bars and pizzerias. Tourists read the menu in their own language, and you change seasonal prices in seconds.",
+      body: `
+<h2>Our clients on the Black Sea coast</h2>
+<p>Each name opens the venue's real digital menu – exactly what guests see when they tap or scan the menu on the table.</p>
+<ul class="tmm-local-clients"><li><a href="/jacks"><strong>Jacks Restaurant & Bar</strong></a> – restaurant and bar, Sunny Beach</li><li><a href="/saloon"><strong>SALOON</strong></a> – bar, Sveti Vlas</li><li><a href="/pataya"><strong>Pataya Good Food & Pizza</strong></a> – pizzeria, Primorsko</li><li><a href="/stil"><strong>Бистро „Стил“</strong></a> – restaurant, Primorsko</li></ul>
+<h2>Why it helps at the seaside</h2>
+<ul>
+<li><strong>Tourists from many countries.</strong> The menu shows in the language of the guest's phone, with photos and allergens – no translating by staff on the busiest evenings.</li>
+<li><strong>Prices and menus for the season.</strong> Change dishes, prices and availability from the control panel, without reprinting menus for every table.</li>
+<li><strong>Menus that survive the terrace.</strong> An engraved wooden tablet, a 3D piece or an NFC sticker instead of paper that gets wet and dirty.</li>
+<li><strong>Faster tables at peak times.</strong> Guests decide before the waiter arrives.</li>
+<li><strong>More reviews from tourists.</strong> One tap takes the guest to the review platforms while they're happy.</li>
+<li><strong>Room service for hotels.</strong> Guests order to their room from their own phone.</li>
+</ul>
+<h2>How we start</h2>
+<p>We come to your venue with samples and a ready design of your menu – free, about 30 minutes. Production takes about 2 business weeks after you approve the design, so plan ahead of the season.</p>
+<p>See also the <a href="/en/restaurants">digital menu for restaurants</a>, <a href="/en/roomservice">room service for hotels</a> and <a href="/blog/menyu-na-chuzhdi-ezitsi">menus in foreign languages for tourists</a> (Bulgarian).</p>`,
+      faq: [
+        ["Do you come to the coast in person?", "Yes. The visit with samples and a ready design of your menu is free and takes about 30 minutes."],
+        ["How long before the season should I order?", "Production takes about 2 business weeks after the design is approved, plus installation. Get in touch a few weeks before the season starts."],
+      ],
+      related: ["restaurants", "roomservice", "clients", "prices"],
     },
   },
 };
