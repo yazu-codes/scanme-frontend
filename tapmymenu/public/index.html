@@ -976,11 +976,12 @@ html:not(.tmm-app) body{background:var(--tmm-espresso)}
 #tmm-landing .tmm-foot-links h3{letter-spacing:.2em}
 
 /* testimonials */
-#tmm-landing .tmm-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
+#tmm-landing .tmm-quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+@media (max-width:1000px){#tmm-landing .tmm-quotes{grid-template-columns:1fr}}
 #tmm-landing .tmm-quote{margin:0;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:40px 36px 32px;background:var(--tmm-card);border:1px solid var(--tmm-line)}
 #tmm-landing .tmm-quote blockquote::before{content:"\201C";display:block;height:44px;margin-bottom:6px;font:400 88px/1 var(--tmm-serif);color:var(--tmm-gold)}
 #tmm-landing .tmm-quote blockquote{margin:0;padding:0;border:0}
-#tmm-landing .tmm-quote blockquote p{font:400 21px/1.5 var(--tmm-serif);color:var(--tmm-cream)}
+#tmm-landing .tmm-quote blockquote p{font:400 20px/1.5 var(--tmm-serif);color:var(--tmm-cream)}
 #tmm-landing .tmm-quote-main{grid-column:1/-1;padding:56px 56px 40px}
 #tmm-landing .tmm-quote-main blockquote p{font-size:clamp(22px,2.3vw,28px);line-height:1.45;max-width:46ch}
 #tmm-landing .tmm-quote figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding-top:18px;border-top:1px solid var(--tmm-line)}
@@ -1222,6 +1223,24 @@ html:not(.tmm-app) body{background:var(--tmm-espresso)}
           <p><span data-tmm-l="bg">Да си призная, преди да се срещна с Георги бях скептично настроена. Казах си, това е поредният QR или някаква оптимизация с плащане. Нищо подобно! Продуктът, който те предлагат, е много по-иновативен и лесен за ползване, но най-вече интересен за клиентите на ресторанта. Изключително съм доволна. Георги и брат му са професионалисти. Препоръчвам на 1000%.</span><span data-tmm-l="en">I'll admit that before I met Georgi I was sceptical. I thought, here's another QR code or some paid optimisation. Not at all! The product they offer is far more innovative and easy to use, and above all interesting for the restaurant's guests. I'm extremely happy. Georgi and his brother are professionals. I recommend them 1000%.</span></p>
         </blockquote>
         <figcaption><strong>Kadiyata</strong><span data-tmm-l="bg">Ресторант</span><span data-tmm-l="en">Restaurant · translated from Bulgarian</span></figcaption>
+      </figure>
+      <figure class="tmm-quote">
+        <blockquote>
+          <p><span data-tmm-l="bg">Гостите ни идват от различни държави и вече всеки вижда менюто на своя език, без сервитьорът да превежда. NFC стикерите на масите са дискретни и хората сами ги докосват. Препоръчваме TapMyMenu.</span><span data-tmm-l="en">Our guests come from different countries, and now everyone sees the menu in their own language without the waiter translating. The NFC stickers on the tables are discreet and people tap them on their own. We recommend TapMyMenu.</span></p>
+        </blockquote>
+        <figcaption><strong>Sakura</strong><span data-tmm-l="bg">Сергей</span><span data-tmm-l="en">Sergey · translated from Bulgarian</span></figcaption>
+      </figure>
+      <figure class="tmm-quote">
+        <blockquote>
+          <p><span data-tmm-l="bg">Най-много ценим, че сменяме цени и предложения сами, от телефона, и не препечатваме менюта. Екипът направи дизайна в нашия стил и ни показа всичко на място. Бързо, лесно и професионално.</span><span data-tmm-l="en">What we value most is that we change prices and specials ourselves, from the phone, without reprinting menus. The team made the design in our style and showed us everything on site. Fast, easy and professional.</span></p>
+        </blockquote>
+        <figcaption><strong>Vision Cafe</strong><span data-tmm-l="bg">Ники</span><span data-tmm-l="en">Nicky · translated from Bulgarian</span></figcaption>
+      </figure>
+      <figure class="tmm-quote">
+        <blockquote>
+          <p><span data-tmm-l="bg">Георги и екипът дойдоха при нас, направиха дизайна и инсталираха всичко, без да спират работата ни. Когато имаме въпрос, отговарят веднага. Менюто изглежда по-добре от всичко, което сме имали досега.</span><span data-tmm-l="en">Georgi and the team came to us, made the design and installed everything without stopping our work. When we have a question, they answer right away. The menu looks better than anything we've had before.</span></p>
+        </blockquote>
+        <figcaption><strong>Merul</strong><span data-tmm-l="bg">Росица</span><span data-tmm-l="en">Rositsa · translated from Bulgarian</span></figcaption>
       </figure>
     </div>
   </div>
