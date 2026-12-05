@@ -56,6 +56,7 @@ const T = {
     faq: "Често задавани въпроси",
     crumbHome: "Начало",
     langLabel: "Език / Language",
+    menu: "Меню",
   },
   en: {
     home: "/en/",
@@ -93,6 +94,7 @@ const T = {
     faq: "Frequently asked questions",
     crumbHome: "Home",
     langLabel: "Език / Language",
+    menu: "Menu",
   },
 };
 
@@ -192,6 +194,14 @@ const PAGE_CSS = `
   for (const ch of PAGE_CSS) { if (ch === "{") depth++; if (ch === "}") depth--; min = Math.min(min, depth); }
   if (depth !== 0 || min < 0) console.error(`site/layout.js: PAGE_CSS has unbalanced braces (${depth}); page styles will break`);
 }
+
+// Closes the mobile menu after a link tap, an outside tap or Escape. The menu
+// itself works without it (<details>).
+const MENU_JS =
+  '<script>(function(){var m=document.querySelector("#tmm-landing .tmm-menu");if(!m)return;' +
+  'm.addEventListener("click",function(e){if(e.target.closest("a"))m.open=false});' +
+  'document.addEventListener("click",function(e){if(m.open&&!m.contains(e.target))m.open=false});' +
+  'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.open){m.open=false;m.querySelector("summary").focus()}})})();</script>';
 
 function crumbs(items) {
   return (
@@ -317,8 +327,13 @@ function renderPage(shared, o) {
     '<header><div class="tmm-wrap tmm-bar">' +
     `<a class="tmm-logo" href="${t.home}" aria-label="TapMyMenu">${LOGO_SVG}Tap<b>My</b>Menu</a>` +
     `<nav class="tmm-nav" aria-label="Main">${nav}</nav>` +
-    `<div class="tmm-bar-right">${langSwitch}<a class="tmm-btn tmm-small" href="${t.bookHref}">${esc(t.book)}</a></div>` +
-    "</div></header>";
+    `<div class="tmm-bar-right">${langSwitch}<a class="tmm-btn tmm-small" href="${t.bookHref}">${esc(t.book)}</a>` +
+    // Mobile hamburger menu (styles in the landing CSS, public/index.html).
+    `<details class="tmm-menu"><summary aria-label="${esc(t.menu)}"><span class="tmm-burger" aria-hidden="true"></span></summary>` +
+    `<div class="tmm-menu-panel"><nav aria-label="Mobile">${nav}` +
+    `<span class="tmm-menu-cta"><a class="tmm-btn" href="${t.bookHref}">${esc(t.book)}</a></span></nav></div></details>` +
+    "</div></div></header>" +
+    MENU_JS;
 
   const hero = o.hero
     ? '<section class="tmm-page-hero"><div class="tmm-wrap">' +
