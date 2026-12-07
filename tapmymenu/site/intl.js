@@ -8,6 +8,8 @@
 
 const { SITE } = require("./layout");
 const { esc } = require("./util");
+const { TOWN_PAGES, TOWN_LINKS } = require("./intl-towns");
+const { POSTS } = require("./intl-blog");
 
 const PHONE = "+359878780915";
 
@@ -28,9 +30,10 @@ const STR = {
   sq: {
     home: "/sq/",
     nav: [
+      ["/sq/menu-dixhitale-restorant", "Restorante"],
       ["/sq/menu-dixhitale-hotel", "Hotele dhe resorte"],
-      ["/sq/menu-dixhitale-hotel#room-service", "Room service"],
-      ["/en/albania", "English"],
+      ["/sq/cmimet", "Çmimet"],
+      ["/sq/blog", "Blog"],
     ],
     book: "Na kontaktoni",
     bookHref: "#kontakt",
@@ -39,10 +42,18 @@ const STR = {
     contact: "Kontakt",
     productLinks: [
       ["/sq/", "Menu dixhitale NFC dhe QR"],
-      ["/sq/menu-dixhitale-hotel", "Menu dixhitale për hotele dhe resorte"],
+      ["/sq/menu-dixhitale-restorant", "Restorante dhe kafene"],
+      ["/sq/menu-beach-bar", "Beach bar"],
+      ["/sq/menu-dixhitale-hotel", "Hotele dhe resorte"],
       ["/sq/menu-dixhitale-hotel#room-service", "Room service nga telefoni"],
+      ["/sq/menu-ne-shume-gjuhe", "Menu në shumë gjuhë"],
+      ["/sq/menu-nfc", "Menu NFC"],
+      ["/sq/menu-qr", "Menu QR"],
+      ["/sq/menu-druri", "Menu prej druri dhe 3D"],
     ],
     companyLinks: [
+      ["/sq/cmimet", "Çmimet"],
+      ["/sq/blog", "Blog"],
       ["#kontakt", "Kontakt"],
       ["/en/albania", "In English"],
     ],
@@ -64,13 +75,22 @@ const STR = {
     contactText: "Na tregoni për lokalin tuaj dhe ju dërgojmë një dizajn të menusë dhe një ofertë, pa asnjë detyrim. Flasim anglisht. Prodhimi zgjat rreth 2 javë dhe para sezonit kërkesat shtohen, ndaj na shkruani sa më shpejt dhe mos e lini për minutën e fundit.",
     contactSubject: "Menu dixhitale - Shqipëri",
     contactLabels: { email: "Na shkruani me email", call: "Telefononi" },
+    townsTitle: "Ku punojmë në Shqipëri",
+    blogTitle: "Blog për restorante dhe hotele | TapMyMenu",
+    blogDescription: "Artikuj praktikë për pronarët e restoranteve, beach bar-eve dhe hoteleve në Shqipëri: menutë dixhitale, mysafirët e huaj, room service dhe sezoni.",
+    blogH1: "Blog",
+    blogLead: "Artikuj praktikë për pronarët dhe menaxherët e restoranteve, beach bar-eve dhe hoteleve në Shqipëri.",
+    sources: "Burime",
+    readMin: (n) => `${n} min lexim`,
+    months: ["janar", "shkurt", "mars", "prill", "maj", "qershor", "korrik", "gusht", "shtator", "tetor", "nëntor", "dhjetor"],
   },
   el: {
     home: "/el/",
     nav: [
-      ["/el/psifiako-menou-xenodocheio", "Ξενοδοχεία και resort"],
-      ["/el/psifiako-menou-xenodocheio#room-service", "Room service"],
-      ["/en/greece", "English"],
+      ["/el/psifiako-menou-estiatoriou", "Εστιατόρια"],
+      ["/el/psifiako-menou-xenodocheio", "Ξενοδοχεία"],
+      ["/el/times", "Τιμές"],
+      ["/el/blog", "Blog"],
     ],
     book: "Επικοινωνία",
     bookHref: "#epikoinonia",
@@ -79,10 +99,18 @@ const STR = {
     contact: "Επικοινωνία",
     productLinks: [
       ["/el/", "Ψηφιακό μενού NFC και QR"],
-      ["/el/psifiako-menou-xenodocheio", "Ψηφιακό μενού για ξενοδοχεία και resort"],
+      ["/el/psifiako-menou-estiatoriou", "Εστιατόρια, ταβέρνες και καφέ"],
+      ["/el/menou-beach-bar", "Beach bar"],
+      ["/el/psifiako-menou-xenodocheio", "Ξενοδοχεία και resort"],
       ["/el/psifiako-menou-xenodocheio#room-service", "Room service από το κινητό"],
+      ["/el/menou-se-polles-glosses", "Μενού σε πολλές γλώσσες"],
+      ["/el/nfc-menou", "NFC μενού"],
+      ["/el/qr-menou", "QR μενού"],
+      ["/el/xylina-menou", "Ξύλινα μενού και μενού 3D"],
     ],
     companyLinks: [
+      ["/el/times", "Τιμές"],
+      ["/el/blog", "Blog"],
       ["#epikoinonia", "Επικοινωνία"],
       ["/en/greece", "In English"],
     ],
@@ -104,6 +132,14 @@ const STR = {
     contactText: "Πείτε μας για το κατάστημά σας και θα σας στείλουμε ένα σχέδιο του μενού και μια προσφορά, χωρίς καμία δέσμευση. Μιλάμε αγγλικά. Η κατασκευή διαρκεί περίπου 2 εβδομάδες και πριν από τη σεζόν οι παραγγελίες αυξάνονται, γι' αυτό επικοινωνήστε μαζί μας το συντομότερο και μην το αφήνετε για την τελευταία στιγμή.",
     contactSubject: "Ψηφιακό μενού - Ελλάδα",
     contactLabels: { email: "Στείλτε email", call: "Καλέστε μας" },
+    townsTitle: "Πού δουλεύουμε στη Βόρεια Ελλάδα",
+    blogTitle: "Blog για εστιατόρια και ξενοδοχεία | TapMyMenu",
+    blogDescription: "Πρακτικά άρθρα για ιδιοκτήτες εστιατορίων, beach bar και ξενοδοχείων στην Ελλάδα: ψηφιακά μενού, αλλεργιογόνα, ξένοι επισκέπτες και room service.",
+    blogH1: "Blog",
+    blogLead: "Πρακτικά άρθρα για ιδιοκτήτες και διευθυντές εστιατορίων, beach bar και ξενοδοχείων στην Ελλάδα.",
+    sources: "Πηγές",
+    readMin: (n) => `${n} λεπτά ανάγνωσης`,
+    months: ["Ιανουαρίου", "Φεβρουαρίου", "Μαρτίου", "Απριλίου", "Μαΐου", "Ιουνίου", "Ιουλίου", "Αυγούστου", "Σεπτεμβρίου", "Οκτωβρίου", "Νοεμβρίου", "Δεκεμβρίου"],
   },
 };
 
@@ -178,9 +214,11 @@ const PAGES = {
       ["A punoni në Shqipëri?", "Po. Dizajnin dhe ofertën i përgatisim në distancë, dhe menutë ju vijnë gati për t'u vendosur."],
     ],
     related: [
-      ["/sq/menu-dixhitale-hotel", "Menu dixhitale për hotele dhe resorte"],
-      ["/sq/menu-dixhitale-hotel#room-service", "Room service nga telefoni"],
-      ["/en/albania", "Digital menus in Albania (English)"],
+      ["/sq/menu-dixhitale-restorant", "Restorante dhe kafene"],
+      ["/sq/menu-beach-bar", "Beach bar"],
+      ["/sq/menu-dixhitale-hotel", "Hotele dhe resorte"],
+      ["/sq/cmimet", "Çmimet"],
+      ["/sq/blog", "Blog"],
     ],
   },
 
@@ -227,7 +265,8 @@ const PAGES = {
     ],
     related: [
       ["/sq/", "Menu dixhitale NFC dhe QR"],
-      ["/en/albania", "Digital menus in Albania (English)"],
+      ["/sq/menu-beach-bar", "Beach bar"],
+      ["/sq/cmimet", "Çmimet"],
     ],
   },
 
@@ -280,9 +319,11 @@ const PAGES = {
       ["Δουλεύετε στην Ελλάδα;", "Ναι. Είμαστε στη Βουλγαρία, κοντά στη Βόρεια Ελλάδα. Το σχέδιο και την προσφορά τα ετοιμάζουμε από απόσταση, και τα μενού έρχονται έτοιμα για τοποθέτηση."],
     ],
     related: [
-      ["/el/psifiako-menou-xenodocheio", "Ψηφιακό μενού για ξενοδοχεία και resort"],
-      ["/el/psifiako-menou-xenodocheio#room-service", "Room service από το κινητό"],
-      ["/en/greece", "Digital menus in Greece (English)"],
+      ["/el/psifiako-menou-estiatoriou", "Εστιατόρια, ταβέρνες και καφέ"],
+      ["/el/menou-beach-bar", "Beach bar"],
+      ["/el/psifiako-menou-xenodocheio", "Ξενοδοχεία και resort"],
+      ["/el/times", "Τιμές"],
+      ["/el/blog", "Blog"],
     ],
   },
 
@@ -329,7 +370,8 @@ const PAGES = {
     ],
     related: [
       ["/el/", "Ψηφιακό μενού NFC και QR"],
-      ["/en/greece", "Digital menus in Greece (English)"],
+      ["/el/menou-beach-bar", "Beach bar"],
+      ["/el/times", "Τιμές"],
     ],
   },
 
@@ -436,6 +478,8 @@ const PAGES = {
   },
 };
 
+Object.assign(PAGES, require("./intl-sq"), require("./intl-el"), TOWN_PAGES);
+
 const REDIRECTS = {
   "/sq": "/sq/",
   "/el": "/el/",
@@ -445,6 +489,8 @@ const REDIRECTS = {
   "/el/psifiako-menou-xenodocheio/": "/el/psifiako-menou-xenodocheio",
   "/en/albania/": "/en/albania",
   "/en/greece/": "/en/greece",
+  "/sq/blog/": "/sq/blog",
+  "/el/blog/": "/el/blog",
 };
 
 const COUNTRY = { albania: { "@type": "Country", name: "Albania" }, greece: { "@type": "Country", name: "Greece" } };
@@ -463,6 +509,95 @@ function createIntl(shared, renderPage) {
     const here = `<a href="${path}" aria-current="page" lang="${p.lang}">${LANG_CODE[p.lang]}</a>`;
     const there = `<a href="${other[0]}" hreflang="${other[1]}" lang="${other[1]}">${other[2]}</a>`;
     return `<div class="tmm-lang" role="group" aria-label="${esc(t.langLabel)}">${p.lang === "en" ? there + here : here + there}</div>`;
+  }
+
+  // Home pages list every town page; the English country pages list the local ones.
+  function townsBlock(path, p) {
+    const local = p.lang === "en" ? (p.country === "albania" ? "sq" : "el") : p.lang;
+    const isHome = path === `/${p.lang}/` || p.lang === "en";
+    if (!isHome) return "";
+    const title = p.lang === "en" ? (p.country === "albania" ? "Where we work in Albania" : "Where we work in Northern Greece") : STR[local].townsTitle;
+    return `<h2>${esc(title)}</h2><ul>${TOWN_LINKS[local].map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul>`;
+  }
+
+  // ---------------------------------------------------------------- blog
+  const postDate = (lang, iso) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    return `${d} ${STR[lang].months[m - 1]} ${y}`;
+  };
+  const minutes = (html) => Math.max(2, Math.round(html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 200));
+
+  function blogIndex(lang) {
+    const t = STR[lang];
+    const path = `/${lang}/blog`;
+    const cards = POSTS[lang]
+      .map((x) => `<a class="tmm-post" href="${path}/${x.slug}"><small>${esc(postDate(lang, x.date))} · ${esc(t.readMin(minutes(x.body)))}</small><h2>${esc(x.h1)}</h2><p>${esc(x.description)}</p></a>`)
+      .join("");
+    return renderPage(shared, {
+      lang,
+      t,
+      langSwitch: langSwitch({ lang, country: lang === "sq" ? "albania" : "greece" }, path),
+      path,
+      title: t.blogTitle,
+      description: t.blogDescription,
+      pageType: "CollectionPage",
+      crumbs: [[t.home, t.crumbHome], [path, t.blogH1]],
+      hero: { h1: t.blogH1, lead: t.blogLead },
+      body: `<section class="tmm-prose-wrap"><div class="tmm-wrap"><div class="tmm-posts">${cards}</div></div></section>`,
+      noCta: true,
+      afterFaq: contactSection(lang, t),
+      ld: [
+        {
+          "@type": "Blog",
+          "@id": `${SITE}${path}#blog`,
+          name: `TapMyMenu Blog (${lang})`,
+          url: `${SITE}${path}`,
+          inLanguage: lang,
+          publisher: { "@id": `${SITE}/#organization` },
+          blogPost: POSTS[lang].map((x) => ({ "@type": "BlogPosting", headline: x.h1, url: `${SITE}${path}/${x.slug}`, datePublished: x.date })),
+        },
+      ],
+    });
+  }
+
+  function blogPost(lang, x) {
+    const t = STR[lang];
+    const path = `/${lang}/blog/${x.slug}`;
+    const url = SITE + path;
+    const sources = x.sources && x.sources.length
+      ? `<h2>${esc(t.sources)}</h2><ul>` + x.sources.map(([l, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(l)}</a></li>`).join("") + "</ul>"
+      : "";
+    const others = POSTS[lang].filter((o) => o.slug !== x.slug).map((o) => [`/${lang}/blog/${o.slug}`, o.h1]);
+    return renderPage(shared, {
+      lang,
+      t,
+      langSwitch: langSwitch({ lang, country: lang === "sq" ? "albania" : "greece" }, path),
+      path,
+      title: x.title,
+      description: x.description,
+      ogType: "article",
+      crumbs: [[t.home, t.crumbHome], [`/${lang}/blog`, t.blogH1], [path, x.h1]],
+      hero: { h1: x.h1, lead: x.lead, meta: `${esc(postDate(lang, x.date))} · ${esc(t.readMin(minutes(x.body)))} · TapMyMenu` },
+      body: `<section class="tmm-prose-wrap"><div class="tmm-wrap"><div class="tmm-prose">${x.body}${sources}</div></div></section>`,
+      related: [...others, [t.home, t.productLinks[0][1]]],
+      noCta: true,
+      afterFaq: contactSection(lang, t),
+      ld: [
+        {
+          "@type": "BlogPosting",
+          "@id": `${url}#article`,
+          headline: x.h1,
+          description: x.description,
+          datePublished: x.date,
+          dateModified: x.updated || x.date,
+          inLanguage: lang,
+          mainEntityOfPage: url,
+          image: `${SITE}/og-image-en.png`,
+          author: { "@id": `${SITE}/#organization` },
+          publisher: { "@id": `${SITE}/#organization` },
+        },
+      ],
+    });
   }
 
   function contactSection(lang, t) {
@@ -488,7 +623,7 @@ function createIntl(shared, renderPage) {
       alternates: alternates(p),
       crumbs,
       hero: { h1: p.h1, lead: p.lead, ctas: [[`#${CONTACT_ID[p.lang]}`, t.book]] },
-      body: `<section class="tmm-prose-wrap"><div class="tmm-wrap"><div class="tmm-prose">${p.body}</div></div></section>`,
+      body: `<section class="tmm-prose-wrap"><div class="tmm-wrap"><div class="tmm-prose">${p.body}${townsBlock(path, p)}</div></div></section>`,
       faq: p.faq,
       related: p.related,
       noCta: true,
@@ -501,7 +636,7 @@ function createIntl(shared, renderPage) {
           serviceType: p.service,
           url: `${SITE}${path}`,
           provider: { "@id": `${SITE}/#organization` },
-          areaServed: COUNTRY[p.country],
+          areaServed: p.town ? { "@type": "City", name: p.town, containedInPlace: COUNTRY[p.country] } : COUNTRY[p.country],
         },
       ],
     });
@@ -511,15 +646,29 @@ function createIntl(shared, renderPage) {
   function handle(path) {
     if (REDIRECTS[path]) return { redirect: REDIRECTS[path] };
     if (PAGES[path]) return { html: render(path), status: 200, cache: "public, max-age=600" };
+    const b = path.match(/^\/(sq|el)\/blog(?:\/([a-z0-9-]+))?$/);
+    if (b) {
+      if (!b[2]) return { html: blogIndex(b[1]), status: 200, cache: "public, max-age=600" };
+      const x = POSTS[b[1]].find((o) => o.slug === b[2]);
+      return x ? { html: blogPost(b[1], x), status: 200, cache: "public, max-age=600" } : { redirect: `/${b[1]}/blog` };
+    }
     return null;
   }
 
-  const urls = () => Object.keys(PAGES).map((path) => ({ path, alternates: alternates(PAGES[path]) }));
+  const blogPaths = () => ["sq", "el"].flatMap((l) => [{ path: `/${l}/blog` }, ...POSTS[l].map((x) => ({ path: `/${l}/blog/${x.slug}`, lastmod: x.updated || x.date }))]);
+
+  const urls = () => [...Object.keys(PAGES).map((path) => ({ path, alternates: alternates(PAGES[path]) })), ...blogPaths()];
 
   const llmsSection = () =>
-    ["", "", "## Albania and Greece", ...Object.keys(PAGES).map((path) => `- [${PAGES[path].h1}](${SITE}${path}) (${PAGES[path].lang.toUpperCase()})`)].join("\n");
+    [
+      "",
+      "",
+      "## Albania and Greece",
+      ...Object.keys(PAGES).map((path) => `- [${PAGES[path].h1}](${SITE}${path}) (${PAGES[path].lang.toUpperCase()})`),
+      ...["sq", "el"].flatMap((l) => POSTS[l].map((x) => `- [${x.h1}](${SITE}/${l}/blog/${x.slug}) (${l.toUpperCase()}, blog)`)),
+    ].join("\n");
 
-  return { handle, urls, llmsSection, isPage: (path) => Boolean(PAGES[path]) };
+  return { handle, urls, llmsSection, isPage: (path) => Boolean(PAGES[path]) || /^\/(sq|el)\/blog(\/[a-z0-9-]+)?$/.test(path) };
 }
 
 module.exports = { createIntl, INTL_PAGES: PAGES };
