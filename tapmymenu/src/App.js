@@ -35,7 +35,11 @@ const IS_DIRECT_ENTRY = !REDIRECT_ONLY.some((re) => re.test(ENTRY_PATH));
 const ENTRY_ORIGIN = (() => {
   try {
     const ref = typeof document !== "undefined" ? document.referrer : "";
-    return ref ? new URL(ref).origin : "direct";
+    if (!ref) return "direct";
+    const u = new URL(ref);
+    // Android apps send referrers like "android-app://com.instagram.android",
+    // which have no web origin (URL.origin is "null"); keep scheme + app id.
+    return u.origin !== "null" ? u.origin : `${u.protocol}//${u.host}`;
   } catch {
     return "direct";
   }
