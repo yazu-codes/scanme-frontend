@@ -222,6 +222,14 @@ async function getMenu(slug) {
 }
 
 let ownersCache = { at: 0, owners: [] };
+// These clients come first (landing logo strip in every language, /clients), in this order;
+// everyone else keeps the API's order after them (the sort is stable).
+const FEATURED_CLIENTS = ["babuch", "frame", "be-free", "jacks", "merul", "factory"];
+const featuredRank = (slug) => {
+  const i = FEATURED_CLIENTS.indexOf(String(slug).toLowerCase());
+  return i < 0 ? FEATURED_CLIENTS.length : i;
+};
+
 async function getOwners() {
   if (Date.now() - ownersCache.at < LIST_TTL && ownersCache.owners.length) return ownersCache.owners;
   try {
@@ -236,7 +244,8 @@ async function getOwners() {
         logo: isHttpUrl(o.menu_owner_logo_url) ? o.menu_owner_logo_url.trim() : "",
         cover: isHttpUrl(o.menu_owner_place_background_url) ? o.menu_owner_place_background_url.trim() : "",
       }))
-      .filter((o) => /^[a-z0-9][a-z0-9_-]*$/i.test(o.slug));
+      .filter((o) => /^[a-z0-9][a-z0-9_-]*$/i.test(o.slug))
+      .sort((a, b) => featuredRank(a.slug) - featuredRank(b.slug));
     ownersCache = { at: Date.now(), owners };
   } catch (err) {
     console.error("client list:", err.message);
