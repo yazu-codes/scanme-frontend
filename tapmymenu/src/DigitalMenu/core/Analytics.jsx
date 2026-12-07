@@ -28,6 +28,7 @@ export function AnalyticsProvider({
   endpoint = DEFAULT_ENDPOINT,
   path,
   disabled = false,
+  viewItem,
   children,
 }) {
   // React 18 StrictMode mounts effects twice in development, which would
@@ -83,8 +84,10 @@ export function AnalyticsProvider({
     if (lastViewRef.current === current) return;
     lastViewRef.current = current;
 
-    track("view", current);
-  }, [track, path]);
+    // viewItem lets the app add context to a view (e.g. where a direct
+    // visit came from); by default the item is just the path.
+    track("view", viewItem ? viewItem(current) : current);
+  }, [track, path, viewItem]);
 
   // One delegated listener for the whole document, so components added later
   // are tracked automatically without re-binding anything.
