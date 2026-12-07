@@ -31,7 +31,7 @@ const REDIRECT_ONLY = [/^\/qr\//, /^\/c\//];
  * the full address; "direct" when the browser sends no referrer.
  */
 const ENTRY_PATH = typeof window !== "undefined" ? window.location.pathname : "";
-const IS_DIRECT_ENTRY = !REDIRECT_ONLY.some((re) => re.test(ENTRY_PATH));
+const ENTRY_KIND = /^\/qr\//.test(ENTRY_PATH) ? "qr" : /^\/c\//.test(ENTRY_PATH) ? "code" : "direct";
 const ENTRY_ORIGIN = (() => {
   try {
     const ref = typeof document !== "undefined" ? document.referrer : "";
@@ -47,17 +47,18 @@ const ENTRY_ORIGIN = (() => {
 let entryViewSent = false;
 
 /**
- * The item sent with each "view" event. For the first view of a direct visit
- * it is "<path>|<origin>", e.g. "/vision-cafe|https://www.instagram.com" or
- * "/vision-cafe|direct". Every other view (QR and code scans, later views in
- * the same visit) keeps the plain path, exactly as before.
+ * The item sent with each "view" event. The first view of every visit says
+ * how the visit started:
+ *   "/babuch|qr"                        QR scan (/qr/...)
+ *   "/babuch|code"                      code scan (/c/...)
+ *   "/babuch|https://www.instagram.com" direct, from another site
+ *   "/babuch|direct"                    direct, no referrer
+ * Later views in the same visit keep the plain path.
  */
 function viewItem(path) {
-  if (IS_DIRECT_ENTRY && !entryViewSent && path === ENTRY_PATH) {
-    entryViewSent = true;
-    return `${path}|${ENTRY_ORIGIN}`;
-  }
-  return path;
+  if (entryViewSent) return path;
+  entryViewSent = true;
+  return `${path}|${ENTRY_KIND === "direct" ? ENTRY_ORIGIN : ENTRY_KIND}`;
 }
 
 function MenuRoute() {
