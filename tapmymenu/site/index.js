@@ -3,13 +3,14 @@
 // Router for the content pages. server.js calls site.handle(path) before it
 // treats an address as a client menu, so these names can never be used as a
 // menu's url name: roomservice, clients, klienti, prices, ceni, rumsarvis,
-// nfc-menu, qr-menu, wooden-menus, restaurants, privacy, blog, en.
+// nfc-menu, qr-menu, wooden-menus, restaurants, privacy, blog, en, sq, el.
 
 const { renderPage, SITE, T, COMPANY } = require("./layout");
 const { PAGES, LABELS } = require("./pages");
 const { POSTS } = require("./blog");
 const { loadClients, clientsPage } = require("./clients");
 const { esc } = require("./util");
+const { createIntl } = require("./intl");
 
 const REDIRECTS = {
   "/klienti": "/clients",
@@ -54,6 +55,8 @@ function createSite({ RAW, getOwners, getMenu }) {
     iconLinks: grab(/<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>/g),
   };
   if (!shared.landingCss) throw new Error("site: landing CSS not found in index.html");
+  // Albania and Greece (/sq/, /el/, /en/albania, /en/greece): see site/intl.js.
+  const intl = createIntl(shared, renderPage);
 
   function productPage(slug, lang) {
     const page = PAGES[slug];
@@ -179,6 +182,8 @@ function createSite({ RAW, getOwners, getMenu }) {
 
   // Returns {redirect} | {html, status, cache} | null (not a site page).
   async function handle(path) {
+    const local = intl.handle(path);
+    if (local) return local;
     if (REDIRECTS[path]) return { redirect: REDIRECTS[path] };
     if (path.length > 1 && path.endsWith("/") && path !== "/en/") {
       const bare = path.replace(/\/+$/, "");
@@ -202,6 +207,7 @@ function createSite({ RAW, getOwners, getMenu }) {
   }
 
   function isPage(path) {
+    if (intl.isPage(path)) return true;
     const m = path.match(/^\/(?:(en)\/)?([a-z-]+)$/);
     if (m && ((PAGES[m[2]] && hasLang(m[2], m[1] ? "en" : "bg")) || m[2] === "clients" || (m[2] === "blog" && !m[1]))) return true;
     return /^\/blog\/[a-z0-9-]+$/.test(path);
@@ -220,6 +226,7 @@ function createSite({ RAW, getOwners, getMenu }) {
     }
     out.push({ path: "/blog" });
     for (const p of POSTS) out.push({ path: `/blog/${p.slug}`, lastmod: p.updated || p.date });
+    out.push(...intl.urls());
     return out;
   }
 
@@ -228,7 +235,7 @@ function createSite({ RAW, getOwners, getMenu }) {
     const lines = ["", "## Pages", ...Object.keys(PAGES).map((s) => (PAGES[s].en ? `- [${PAGES[s].en.h1}](${SITE}/en/${s}) · [BG](${SITE}/${s})` : `- [${PAGES[s].bg.h1}](${SITE}/${s}) (BG)`))];
     lines.push(`- [Clients](${SITE}/en/clients) · [BG](${SITE}/clients)`);
     lines.push("", "## Blog (Bulgarian)", ...POSTS.map((p) => `- [${p.h1}](${SITE}/blog/${p.slug}): ${p.description}`));
-    return lines.join("\n");
+    return lines.join("\n") + intl.llmsSection();
   }
 
   return { handle, urls, llmsSection, isPage };

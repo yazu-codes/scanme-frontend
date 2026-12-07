@@ -19,6 +19,8 @@ const COMPANY = {
   eik: process.env.COMPANY_EIK || "",
 };
 
+const LOCALES = { bg: "bg_BG", en: "en_GB", sq: "sq_AL", el: "el_GR" };
+
 const T = {
   bg: {
     home: "/",
@@ -273,11 +275,11 @@ function breadcrumbLd(items) {
   };
 }
 
-function faqHtml(lang, faq) {
+function faqHtml(t, faq) {
   if (!faq || !faq.length) return "";
   return (
     '<section class="tmm-faq"><div class="tmm-wrap tmm-faq-grid"><h2>' +
-    esc(T[lang].faq) +
+    esc(t.faq) +
     "</h2><div>" +
     faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("") +
     "</div></div></section>"
@@ -301,11 +303,12 @@ function faqLd(faq, url, lang) {
  *       related [[href,label]], ld (array of extra JSON-LD nodes), noCta
  */
 function renderPage(shared, o) {
-  const t = T[o.lang];
+  // o.t: strings for languages outside T (site/intl.js); o.langSwitch: their switch markup.
+  const t = o.t || T[o.lang];
   const url = SITE + o.path;
   const alternates = o.alternates && o.alternates.length ? o.alternates : [];
   const otherLang = alternates.find(([l]) => l !== o.lang && l !== "x-default");
-  const ogImage = o.ogImage || `${SITE}/${o.lang === "en" ? "og-image-en.png" : "og-image.png"}`;
+  const ogImage = o.ogImage || `${SITE}/${o.lang === "bg" ? "og-image.png" : "og-image-en.png"}`;
 
   const graph = [
     {
@@ -350,7 +353,7 @@ function renderPage(shared, o) {
     `<meta property="og:description" content="${esc(o.description)}">`,
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:image" content="${esc(ogImage)}">`,
-    `<meta property="og:locale" content="${o.lang === "en" ? "en_GB" : "bg_BG"}">`,
+    `<meta property="og:locale" content="${LOCALES[o.lang] || "bg_BG"}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${esc(o.title)}">`,
     `<meta name="twitter:description" content="${esc(o.description)}">`,
@@ -366,7 +369,9 @@ function renderPage(shared, o) {
     .join("");
   const enHome = !otherLang && o.lang === "bg" ? ["en", "/en/"] : null;
   const switchTo = otherLang || enHome;
-  const langSwitch = switchTo
+  const langSwitch = o.langSwitch != null
+    ? o.langSwitch
+    : switchTo
     ? `<div class="tmm-lang" role="group" aria-label="${t.langLabel}">` +
       (o.lang === "bg"
         ? `<a href="${o.path}" aria-current="page" lang="bg">БГ</a><a href="${switchTo[1]}" hreflang="en" lang="en">EN</a>`
@@ -410,7 +415,7 @@ function renderPage(shared, o) {
   const related =
     o.related && o.related.length
       ? '<section class="tmm-related"><div class="tmm-wrap"><h2>' +
-        (o.lang === "bg" ? "Вижте също" : "See also") +
+        esc(t.seeAlso || (o.lang === "bg" ? "Вижте също" : "See also")) +
         "</h2><ul>" +
         o.related.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join("") +
         "</ul></div></section>"
@@ -442,7 +447,7 @@ function renderPage(shared, o) {
 
   return (
     `<!DOCTYPE html><html lang="${o.lang}"><head>${head}</head><body>` +
-    `<div id="tmm-landing">${header}<main id="tmm-top" class="tmm-page-main">${hero}${o.body || ""}${faqHtml(o.lang, o.faq)}${related}${cta}</main>${footer}</div>` +
+    `<div id="tmm-landing">${header}<main id="tmm-top" class="tmm-page-main">${hero}${o.body || ""}${faqHtml(t, o.faq)}${related}${cta}${o.afterFaq || ""}</main>${footer}</div>` +
     "</body></html>"
   );
 }
