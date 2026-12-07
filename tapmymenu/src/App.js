@@ -21,6 +21,41 @@ const ANALYTICS_CLIENT_ID = "00000000-0000-4000-8000-000000000001";
  */
 const REDIRECT_ONLY = [/^\/qr\//, /^\/c\//];
 
+/**
+ * Where a direct visit came from. Captured once, when the page first loads:
+ * "direct" means the visitor did not arrive via a QR scan (/qr/...) or a
+ * code (/c/...), so the menu was opened from a link, a bookmark, a typed
+ * address, a search result or an NFC chip that holds the plain menu address.
+ *
+ * Only the referrer's origin is kept (e.g. "https://www.instagram.com"), never
+ * the full address; "direct" when the browser sends no referrer.
+ */
+const ENTRY_PATH = typeof window !== "undefined" ? window.location.pathname : "";
+const IS_DIRECT_ENTRY = !REDIRECT_ONLY.some((re) => re.test(ENTRY_PATH));
+const ENTRY_ORIGIN = (() => {
+  try {
+    const ref = typeof document !== "undefined" ? document.referrer : "";
+    return ref ? new URL(ref).origin : "direct";
+  } catch {
+    return "direct";
+  }
+})();
+let entryViewSent = false;
+
+/**
+ * The item sent with each "view" event. For the first view of a direct visit
+ * it is "<path>|<origin>", e.g. "/vision-cafe|https://www.instagram.com" or
+ * "/vision-cafe|direct". Every other view (QR and code scans, later views in
+ * the same visit) keeps the plain path, exactly as before.
+ */
+function viewItem(path) {
+  if (IS_DIRECT_ENTRY && !entryViewSent && path === ENTRY_PATH) {
+    entryViewSent = true;
+    return `${path}|${ENTRY_ORIGIN}`;
+  }
+  return path;
+}
+
 function MenuRoute() {
   const { urlname } = useParams();
 
@@ -110,6 +145,7 @@ function TrackedRoutes() {
       clientId={ANALYTICS_CLIENT_ID}
       path={skipView ? null : pathname}
       disabled={isPreview}
+      viewItem={viewItem}
     >
       <Routes>
         {/* <Route path="/" element={<LandingPage locale="en" />} /> */}
