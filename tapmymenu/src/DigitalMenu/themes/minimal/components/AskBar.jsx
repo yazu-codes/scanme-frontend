@@ -108,7 +108,7 @@ export default function AskBar({ strings, reply, sending, error, filterCount, on
         ) : (
           <div className="dmm-ask-dishes" aria-label={strings.ideas}>
             {strings.starters.map((s) => (
-              <button key={s} type="button" className="dmm-ask-chip" onClick={() => onAsk(s)}>
+              <button key={s} type="button" className="dmm-ask-chip" onClick={() => onAsk(s, "new")}>
                 {s}
               </button>
             ))}

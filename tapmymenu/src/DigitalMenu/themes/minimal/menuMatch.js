@@ -77,3 +77,73 @@ export function matchRefs(index, refs) {
   }
   return keys;
 }
+
+// ------------------------------------------------------------- when to refresh
+// After each answer the filter can:
+//   "new"  replace it: the guest asked for something different
+//          ("Имате ли риба?"). If the answer names no dishes, show the whole
+//          menu again instead of leaving the old, now wrong, list on screen.
+//   "same" refine it: a follow-up about the dishes on screen ("кое от тях е
+//          най-леко?", "какво върви с него?") or a question that is not about
+//          choosing food (Wi-Fi, hours). Dishes already shown narrow the list,
+//          new ones are added to it, no dishes leave it as it is.
+//   "all"  clear it: the guest wants the whole menu again.
+//
+// The agent is asked to start its answer with [[menu:new|same|all]] (see the
+// hint in Theme.jsx). When it doesn't, the guest's own words decide.
+
+const TAG = /\[\[\s*menu\s*:\s*(new|same|all)\s*\]\]\s*/gi;
+
+// Returns { intent: "new" | "same" | "all" | null, content without the tag }.
+export function readIntentTag(content) {
+  let intent = null;
+  const clean = String(content ?? "").replace(TAG, (_, x) => {
+    if (!intent) intent = x.toLowerCase();
+    return "";
+  });
+  return { intent, content: clean.trim() };
+}
+
+const words = (list) => list.map((w) => ` ${normalize(w)} `);
+
+const SHOW_ALL = words([
+  "цялото меню", "цялото", "всичко", "всички ястия", "покажи всичко", "цялото меню отново", "от начало", "отначало",
+  "whole menu", "full menu", "entire menu", "everything", "show all", "show me everything", "start over",
+]);
+
+const FOLLOW_UP = words([
+  "от тях", "от тези", "от това", "тези", "него", "нея", "го", "кое от", "коя от", "кой от", "кои от",
+  "най евтин", "най евтино", "най евтината", "най лек", "най леко", "най леката", "по евтин", "по евтино",
+  "по лек", "по леко", "към него", "към нея", "към това", "върви с", "с какво да", "съдържа ли", "има ли в него",
+  "with it", "for it", "of these", "of them", "these", "those", "which one", "which of", "cheapest", "lightest",
+  "goes with", "go with", "pair with", "does it", "is it",
+]);
+
+const INFO = words([
+  "wifi", "wi fi", "парола", "работно време", "до колко", "кога затваряте", "отворено", "плащане", "карта", "карти",
+  "резервация", "резервирам", "телефон", "адрес", "паркинг", "тоалетна", "сметка", "бакшиш", "password", "opening hours",
+  "hours", "open", "close", "pay", "card", "cards", "reservation", "book a table", "parking", "toilet", "bathroom",
+  "address", "phone", "bill", "tip",
+]);
+
+const has = (text, list) => list.some((w) => text.includes(w));
+
+// The guest's question -> "new" | "same" | "all".
+export function guessIntent(question) {
+  const t = ` ${normalize(question)} `;
+  if (has(t, SHOW_ALL)) return "all";
+  if (has(t, FOLLOW_UP) || has(t, INFO)) return "same";
+  return "new";
+}
+
+// current: Set of keys or null (whole menu); matched: Set of keys from the answer.
+export function nextFilter(current, matched, intent) {
+  if (intent === "all") return null;
+  if (intent === "same") {
+    if (matched.size === 0) return current;
+    if (!current) return matched;
+    const inside = [...matched].every((k) => current.has(k));
+    return inside ? matched : new Set([...current, ...matched]);
+  }
+  return matched.size > 0 ? matched : null;
+}
