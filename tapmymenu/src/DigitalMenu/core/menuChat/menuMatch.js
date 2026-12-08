@@ -147,3 +147,48 @@ export function nextFilter(current, matched, intent) {
   }
   return matched.size > 0 ? matched : null;
 }
+
+// ------------------------------------------------------------- tidy answer
+// The agent answers in chat-style markdown (**bold**, *italic*, "- " lists,
+// blank lines). The bar shows a short, calm paragraph instead: markers are
+// dropped and list lines are joined into one sentence ("A – …, B – …").
+// Dish tokens (#!#{json}#!#) are kept exactly as they are.
+// No regex lookbehind, for older iOS Safari.
+export function tidyReply(content) {
+  const tokens = [];
+  let s = String(content ?? "").replace(/#!#([\s\S]*?)#!#/g, (m) => {
+    tokens.push(m);
+    return `\uE000${tokens.length - 1}\uE001`; // private-use marks, never in a real answer
+  });
+  s = s
+    .replace(/\r/g, "")
+    .replace(/\[([^\]]+)\]\((?:[^)]+)\)/g, "$1") // [text](url) -> text
+    .replace(/\*\*|__|`/g, "") // bold, code
+    .replace(/(^|[\s(])[*_]([^*_\n]+?)[*_](?=[\s).,!?;:]|$)/g, "$1$2"); // *italic*
+
+  const lines = s
+    .split("\n")
+    .map((raw) => {
+      const t = raw.trim().replace(/^#{1,6}\s+/, "");
+      const m = t.match(/^(?:[-*•·]|\d+[.)])\s+(.*)$/);
+      return m ? { text: m[1].trim(), item: true } : { text: t, item: false };
+    })
+    .filter((l) => l.text);
+
+  let out = "";
+  lines.forEach((l, i) => {
+    if (i === 0) {
+      out = l.text;
+      return;
+    }
+    const prev = lines[i - 1];
+    let sep = " ";
+    if (!/[.!?:;…,]$/.test(prev.text)) {
+      if (l.item && prev.item) sep = ", ";
+      else if (prev.item) sep = ". ";
+    }
+    out += sep + l.text;
+  });
+
+  return out.replace(/[ \t]{2,}/g, " ").replace(/\uE000(\d+)\uE001/g, (_, i) => tokens[Number(i)]);
+}

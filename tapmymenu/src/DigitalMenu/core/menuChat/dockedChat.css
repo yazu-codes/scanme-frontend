@@ -62,6 +62,7 @@
 }
 
 .tmm-dock-answer {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
@@ -70,8 +71,16 @@
 .tmm-dock-reply {
   margin: 0;
   font-size: 0.92em;
-  line-height: 1.5;
-  white-space: pre-wrap;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* "More": the whole answer, but never more than about a third of the screen;
+   longer answers scroll inside the bar. */
+.tmm-dock-reply:not(.is-clamped) {
+  max-height: 32vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .tmm-dock-reply.is-clamped {
@@ -81,18 +90,16 @@
   overflow: hidden;
 }
 
+/* Dish names in the answer: bold, quiet; the chips below are the main way in. */
 .tmm-dock-dish-inline {
-  display: inline;
-  padding: 0;
-  border: none;
-  background: none;
-  font: inherit;
   font-weight: 600;
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
   cursor: pointer;
+}
+
+.tmm-dock-dish-inline:focus-visible {
+  outline: 2px solid var(--tmm-dock-line, rgba(0, 0, 0, 0.3));
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 .tmm-dock-more {
@@ -189,6 +196,9 @@
    the page's bottom padding keeps the unfolded height, so nothing moves. */
 .tmm-dock-top {
   display: grid;
+  /* minmax(0, 1fr): the column is the bar's width, never the width of its
+     widest content (the scrolling chips row), so nothing spills off screen. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr;
   transition: grid-template-rows 0.28s ease;
 }
@@ -199,6 +209,7 @@
 
 .tmm-dock-top-clip {
   min-height: 0;
+  min-width: 0;
   overflow: hidden;
   /* clip, where supported: unlike hidden it can't be scrolled by focus or
      scrollIntoView, which would slide the chips out of their place. */
@@ -206,6 +217,7 @@
 }
 
 .tmm-dock-top-content {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
