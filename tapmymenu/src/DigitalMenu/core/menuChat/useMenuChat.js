@@ -48,7 +48,7 @@ function revealDish(names) {
   }
 }
 
-export default function useMenuChat({ urlname, itemsByCategory, enabled }) {
+export default function useMenuChat({ urlname, itemsByCategory, enabled, dishOpener }) {
   const track = useOptionalAnalytics();
   const [available, setAvailable] = useState(false);
   const [messages, setMessages] = useState([]);
@@ -109,10 +109,17 @@ export default function useMenuChat({ urlname, itemsByCategory, enabled }) {
       if (!entry) return;
       if (track) track("item_click", `${urlname}/${entry.item.slug ?? entry.item.name}`);
       if (filter && !filter.has(entry.key)) setFilter(new Set([...filter, entry.key]));
+      // The theme's own dish card works on any screen; themes without one
+      // (classic, minimal) show every dish on one page, so scroll to it there.
+      const open = dishOpener && dishOpener.current;
+      if (open) {
+        open(entry.item);
+        return;
+      }
       // After the menu has re-rendered with the dish in it.
       setTimeout(() => revealDish([entry.item.name, entry.item.original_name]), 60);
     },
-    [index, filter, urlname, track]
+    [index, filter, urlname, track, dishOpener]
   );
 
   const clear = useCallback(() => {

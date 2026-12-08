@@ -4,7 +4,7 @@ import { MessageCircle, X, Send, Sparkles } from "lucide-react";
 import HighlightedMessage from "./HighlightedMessage"
 import { sendToAgent, healthCheckAgent, buildAgentPayload, pushFIFO, localeNote } from "./agentClient";
 import { getLocaleCookie } from "./cookieUtils";
-import { useChatMode } from "./menuChat/ChatMode";
+import { useChatMode, useDishOpener } from "./menuChat/ChatMode";
 
 // ---------------------------------------------------------------------------
 // Config
@@ -661,6 +661,18 @@ function BubbleChat({
 // The floating chat. Renders nothing when the menu uses the docked chat
 // ("chat": "docked", see core/menuChat/ChatMode.js): DigitalMenu/index.jsx
 // shows that one instead, so themes keep rendering <MenuChatWidget /> as is.
+// In that mode it passes the theme's itemSelect to the docked chat, which uses
+// it to open suggested dishes in the theme's own dish card.
 export default function MenuChatWidget(props) {
-  return useChatMode() === "docked" ? null : <BubbleChat {...props} />;
+  const mode = useChatMode();
+  const opener = useDishOpener();
+  const { itemSelect } = props;
+  useEffect(() => {
+    if (mode !== "docked" || !opener || !itemSelect) return undefined;
+    opener.current = itemSelect;
+    return () => {
+      if (opener.current === itemSelect) opener.current = null;
+    };
+  }, [mode, opener, itemSelect]);
+  return mode === "docked" ? null : <BubbleChat {...props} />;
 }

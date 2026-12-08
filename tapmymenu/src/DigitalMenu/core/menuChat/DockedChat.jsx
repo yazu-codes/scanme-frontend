@@ -73,12 +73,23 @@ export default function DockedChat({ chat }) {
   const [expanded, setExpanded] = useState(false);
   const [clamped, setClamped] = useState(false);
   const [look, setLook] = useState(null);
+  // A theme's dish card or drawer, or the language / QR sheet, is open:
+  // the bar steps out of the way. Themes lock page scrolling while a card is
+  // open (usePanelScrollLock); the sheets set html.tmm-sheet-open.
+  const [covered, setCovered] = useState(false);
   const barRef = useRef(null);
   const replyRef = useRef(null);
 
   // Follow the theme's look, including when it sets the page colour after us.
   useEffect(() => {
-    const update = () => setLook(readThemeLook());
+    const update = () => {
+      setLook(readThemeLook());
+      setCovered(
+        document.body.style.overflowY === "hidden" ||
+          document.body.style.overflow === "hidden" ||
+          document.documentElement.classList.contains("tmm-sheet-open")
+      );
+    };
     update();
     const mo = new MutationObserver(update);
     mo.observe(document.body, { attributes: true, attributeFilter: ["style", "class"] });
@@ -153,7 +164,14 @@ export default function DockedChat({ chat }) {
   const dishes = reply ? reply.parts.filter((p) => p.type === "item") : [];
 
   return (
-    <div className="tmm-dock" ref={barRef} role="region" aria-label={strings.region} style={look || undefined}>
+    <div
+      className={`tmm-dock${covered ? " is-covered" : ""}`}
+      ref={barRef}
+      role="region"
+      aria-label={strings.region}
+      aria-hidden={covered || undefined}
+      style={look || undefined}
+    >
       <div className="tmm-dock-inner">
         {sending ? (
           <p className="tmm-dock-status" aria-live="polite">{strings.thinking}</p>
