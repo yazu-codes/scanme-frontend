@@ -42,7 +42,7 @@ export default function DigitalMenu({ urlname, theme = "luxury" }) {
   const Theme = themes[menuData.config?.theme] || themes.luxury;
 
   // AI chat: the floating bubble (inside each theme) or the docked bar that
-  // filters the menu to the conversation (here, next to any theme).
+  // suggests dishes from the conversation (here, next to any theme).
   const chatMode = chatModeFor(menuData.config);
   const dishOpener = useRef(null);
   const chat = useMenuChat({
@@ -51,16 +51,11 @@ export default function DigitalMenu({ urlname, theme = "luxury" }) {
     itemsByCategory: menuData.itemsByCategory,
     enabled: chatMode === "docked",
   });
-  const { filterMenu, filterKey } = chat;
-  const themeProps = useMemo(() => {
-    if (!filterKey) return menuData;
-    return { ...menuData, ...filterMenu(menuData.categories, menuData.itemsByCategory), filtered: true };
-  }, [menuData, filterMenu, filterKey]);
 
   return (
     <ChatModeProvider value={chatMode}>
       <DishOpenerProvider value={dishOpener}>
-        <Theme {...themeProps} />
+        <Theme {...menuData} />
         {chat.available && menuData.status === "ready" ? <DockedChat chat={chat} /> : null}
       </DishOpenerProvider>
     </ChatModeProvider>
