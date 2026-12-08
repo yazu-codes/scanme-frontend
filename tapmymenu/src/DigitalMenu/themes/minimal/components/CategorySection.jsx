@@ -1,7 +1,6 @@
 import React from "react";
 import { slugifyCategory } from "../../../core";
 import MenuItemRow from "./MenuItemRow";
-import { itemKey } from "../menuMatch";
 
 export default function CategorySection({ category, items }) {
   return (
@@ -9,7 +8,7 @@ export default function CategorySection({ category, items }) {
       <h2 className="dmm-category-heading">{category}</h2>
       <div className="dmm-item-list">
         {items.map((item, idx) => (
-          <MenuItemRow key={`${item.name}-${idx}`} item={item} itemKey={itemKey(item)} />
+          <MenuItemRow key={`${item.name}-${idx}`} item={item} />
         ))}
       </div>
     </section>

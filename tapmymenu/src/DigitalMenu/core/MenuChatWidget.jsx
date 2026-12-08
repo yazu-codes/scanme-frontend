@@ -3,6 +3,7 @@ import useTimedHint from "./hooks/useTimedHint";
 import { MessageCircle, X, Send, Sparkles } from "lucide-react";
 import HighlightedMessage from "./HighlightedMessage"
 import { sendToAgent, healthCheckAgent, buildAgentPayload, pushFIFO } from "./agentClient";
+import { useChatMode } from "./menuChat/ChatMode";
 
 // ---------------------------------------------------------------------------
 // Config
@@ -313,7 +314,7 @@ const scopedCss = `
 // ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
-export default function MenuChatWidget({
+function BubbleChat({
   restaurantName,
   accentColor = "#B23A48",
   itemSelect
@@ -651,4 +652,11 @@ export default function MenuChatWidget({
       )}
     </>
   );
+}
+
+// The floating chat. Renders nothing when the menu uses the docked chat
+// ("chat": "docked", see core/menuChat/ChatMode.js): DigitalMenu/index.jsx
+// shows that one instead, so themes keep rendering <MenuChatWidget /> as is.
+export default function MenuChatWidget(props) {
+  return useChatMode() === "docked" ? null : <BubbleChat {...props} />;
 }
