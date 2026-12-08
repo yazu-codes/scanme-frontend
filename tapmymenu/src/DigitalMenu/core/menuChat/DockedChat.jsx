@@ -2,14 +2,17 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./dockedChat.css";
 import { getLocaleCookie } from "../cookieUtils";
 import { formatPrice } from "../utils";
+import { isGuestScroll } from "./dockScroll";
 
 // The docked AI chat: always at the bottom of the screen, under any theme.
 // It shows the starter questions, the latest answer (clamped to 3 lines, with
 // "more"), the dishes the agent named as tappable chips with their price, a
 // stepper through the suggested dishes ("‹ 1 / 3 ›") and the input. The menu
 // is never filtered: suggested dishes get a ✦ mark where they sit on the page.
-// While the guest scrolls down the bar shrinks to the input line, and comes
-// back on scroll up, on a new answer or when tapped. State: useMenuChat.
+// While the guest scrolls down the menu the answer and chips fold away, leaving
+// the stepper and the input; they come back on scroll up, on a new answer or
+// when the input is tapped. The page itself never moves for it (see the
+// height effect below). State: useMenuChat.
 //
 // It takes its look from the theme underneath: every theme sets the page
 // background on <body> and its typeface on its <main>, so the bar reads those
@@ -89,6 +92,11 @@ export default function DockedChat({ chat }) {
   const [covered, setCovered] = useState(false);
   const barRef = useRef(null);
   const replyRef = useRef(null);
+  const topRef = useRef(null);
+  // Folded, or folding / unfolding right now: the bar's height is not measured
+  // then (see the height effect), so the page and the buttons never move.
+  const holdRef = useRef(false);
+  const applyRef = useRef(() => {});
 
   // Follow the theme's look, including when it sets the page colour after us.
   useEffect(() => {
@@ -117,13 +125,17 @@ export default function DockedChat({ chat }) {
     setCompact(false);
   }, [reply]);
 
-  // Shrink to the input line while the guest scrolls down the menu; grow back
-  // on scroll up. Never while typing or waiting for an answer. Listens in the
+  // Fold the answer away while the guest scrolls down the menu; bring it back
+  // on scroll up. Only a clear, deliberate scroll counts (50px down, 25px up,
+  // in one direction), and scrolling the chat does itself (stepper, dish taps)
+  // is ignored. Never while typing or waiting for an answer. Listens in the
   // capture phase so it also sees themes that scroll inside their own
   // container (ember) instead of the page.
   useEffect(() => {
     const last = new WeakMap();
     last.set(document, window.scrollY);
+    let dir = 0;
+    let dist = 0;
     const onScroll = (e) => {
       const t = e.target;
       const isPage = t === document || t === document.documentElement || t === document.body;
@@ -131,18 +143,52 @@ export default function DockedChat({ chat }) {
       const key = isPage ? document : t;
       const y = isPage ? window.scrollY : t.scrollTop;
       const prev = last.has(key) ? last.get(key) : y;
-      if (Math.abs(y - prev) < 12) {
-        if (!last.has(key)) last.set(key, y);
+      last.set(key, y);
+      const delta = y - prev;
+      if (delta === 0) return;
+      if (!isGuestScroll()) {
+        dist = 0;
         return;
       }
-      if (y > prev && y > 80) setCompact(true);
-      else if (y < prev) setCompact(false);
-      last.set(key, y);
+      const d = Math.sign(delta);
+      if (d !== dir) {
+        dir = d;
+        dist = 0;
+      }
+      dist += Math.abs(delta);
+      if (y <= 0) setCompact(false);
+      else if (dir > 0 && dist >= 50 && y > 80) setCompact(true);
+      else if (dir < 0 && dist >= 25) setCompact(false);
     };
     document.addEventListener("scroll", onScroll, { passive: true, capture: true });
     return () => document.removeEventListener("scroll", onScroll, { capture: true });
   }, []);
   const isCompact = compact && !focused && !sending;
+  // Hold the measured height from the moment the bar starts folding until it
+  // has fully unfolded again (the fold animation ends), then measure once.
+  useEffect(() => {
+    if (isCompact) {
+      holdRef.current = true;
+      return undefined;
+    }
+    const top = topRef.current;
+    let done = false;
+    const release = () => {
+      if (done) return;
+      done = true;
+      holdRef.current = false;
+      applyRef.current();
+    };
+    const onEnd = (e) => {
+      if (e.target === top) release();
+    };
+    if (top) top.addEventListener("transitionend", onEnd);
+    const t = setTimeout(release, 400); // no transition (reduced motion) or missed event
+    return () => {
+      clearTimeout(t);
+      if (top) top.removeEventListener("transitionend", onEnd);
+    };
+  }, [isCompact]);
 
   // ✦ on every suggested dish where the theme prints its name, kept up to date
   // as the theme re-renders or changes screen.
@@ -196,17 +242,24 @@ export default function DockedChat({ chat }) {
   }, [reply, expanded]);
 
   // Leave room under the page for the bar, and tell other fixed widgets how
-  // tall it is (--tmm-dock-h) so they can sit above it.
+  // tall it is (--tmm-dock-h) so they can sit above it. Always the height of
+  // the UNFOLDED bar: folding it while scrolling must not change the page's
+  // height or move the buttons, or the page jumps and the fold flips back.
   useEffect(() => {
     const el = barRef.current;
     if (!el) return undefined;
     const root = document.documentElement;
     const prevPadding = document.body.style.paddingBottom;
+    let lastH = -1;
     const apply = () => {
+      if (holdRef.current) return;
       const h = el.offsetHeight;
+      if (h === lastH) return;
+      lastH = h;
       document.body.style.paddingBottom = `${h}px`;
       root.style.setProperty("--tmm-dock-h", `${h}px`);
     };
+    applyRef.current = apply;
     apply();
     root.classList.add("tmm-docked");
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(apply) : null;
@@ -251,7 +304,6 @@ export default function DockedChat({ chat }) {
   return (
     <div
       className={`tmm-dock${covered ? " is-covered" : ""}${isCompact ? " is-compact" : ""}`}
-      onClick={() => isCompact && setCompact(false)}
       ref={barRef}
       role="region"
       aria-label={strings.region}
@@ -259,6 +311,10 @@ export default function DockedChat({ chat }) {
       style={look || undefined}
     >
       <div className="tmm-dock-inner">
+        {/* Folds away while scrolling down (grid 1fr -> 0fr), see dockedChat.css. */}
+        <div className="tmm-dock-top" ref={topRef}>
+        <div className="tmm-dock-top-clip">
+        <div className="tmm-dock-top-content">
         {sending ? (
           <p className="tmm-dock-status" aria-live="polite">{strings.thinking}</p>
         ) : error ? (
@@ -305,6 +361,9 @@ export default function DockedChat({ chat }) {
             ))}
           </div>
         )}
+        </div>
+        </div>
+        </div>
 
         {suggested.length > 0 ? (
           <div className="tmm-dock-step">

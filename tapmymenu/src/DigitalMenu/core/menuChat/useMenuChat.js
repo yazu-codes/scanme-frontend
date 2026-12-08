@@ -3,6 +3,7 @@ import { useOptionalAnalytics } from "../Analytics";
 import { getLocaleCookie } from "../cookieUtils";
 import { sendToAgent, healthCheckAgent, buildAgentPayload, pushFIFO, localeNote } from "../agentClient";
 import { buildIndex, findEntry, matchRefs, parseReply, readIntentTag, guessIntent, nextFilter } from "./menuMatch";
+import { quietScroll } from "./dockScroll";
 
 // State of the docked AI chat: the conversation, the latest answer and the
 // dishes it suggests. The menu itself is never filtered: the theme renders the
@@ -33,6 +34,7 @@ function revealDish(names) {
     if (!el || (dock && dock.contains(el))) continue;
     if (!wanted.includes(node.nodeValue.trim().toLowerCase())) continue;
     if (el.getClientRects().length === 0) continue; // hidden
+    quietScroll();
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     el.classList.remove("tmm-dock-picked");
     void el.offsetWidth; // restart the flash
