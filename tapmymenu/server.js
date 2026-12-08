@@ -548,7 +548,26 @@ function redirect(res, location) {
 // Single path segment that looks like a menu name (same rule as the React route /:urlname).
 const MENU_SLUG = /^[\p{L}\p{N}][\p{L}\p{N}._-]*$/u;
 
+// Railway terminates TLS and passes the original scheme in X-Forwarded-Proto.
+// http:// requests on the public domain get a permanent redirect to https://, so Google
+// keeps one address per page (it was showing http://tapmy.menu/factory and /sky).
+// HSTS tells browsers to use https from then on. Local and health-check requests carry
+// no X-Forwarded-Proto and are left alone.
+const HSTS = "max-age=31536000";
+function forceHttps(req, res) {
+  const proto = String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim().toLowerCase();
+  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim().toLowerCase();
+  if (proto === "http" && /^(www\.)?tapmy\.menu$/.test(host)) {
+    res.writeHead(301, { Location: `https://${host}${req.url}`, "Cache-Control": "public, max-age=86400" });
+    res.end();
+    return true;
+  }
+  if (proto === "https") res.setHeader("Strict-Transport-Security", HSTS);
+  return false;
+}
+
 async function handle(req, res) {
+  if (forceHttps(req, res)) return;
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.writeHead(405, { Allow: "GET, HEAD" });
     return res.end();

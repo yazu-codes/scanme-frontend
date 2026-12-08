@@ -20,6 +20,14 @@ const REDIRECTS = {
   "/en/room-service": "/en/roomservice",
   "/darveni-menyuta": "/wooden-menus",
   "/en/blog": "/blog",
+  // Thin pages folded into stronger ones (their content is now a section there).
+  "/menyu-pool-bar": "/digitalno-menyu-hotel",
+  "/menyu-spa-tsentar": "/digitalno-menyu-hotel",
+  "/menyu-lobi-bar": "/digitalno-menyu-hotel",
+  "/menyu-vino-bar": "/digitalno-menyu-bar",
+  "/menyu-pab-biraria": "/digitalno-menyu-bar",
+  "/menyu-svatbi-sabitiya": "/restaurants",
+  "/bezkontaktno-menyu": "/nfc-menu",
 };
 
 const pathFor = (lang, slug) => (lang === "en" ? `/en/${slug}` : `/${slug}`);
@@ -34,7 +42,7 @@ const prose = (html) => `<section class="tmm-prose-wrap"><div class="tmm-wrap"><
 
 // Pages without an English version (Bulgarian-only search terms, site/segments.js).
 const hasLang = (slug, lang) => lang === "bg" || !PAGES[slug] || Boolean(PAGES[slug].en);
-const pageAlternates = (slug) => (hasLang(slug, "en") ? alternatesFor(slug) : []);
+const pageAlternates = (slug) => (hasLang(slug, "en") && !PAGES[slug].enNoindex ? alternatesFor(slug) : []);
 
 function relatedLinks(lang, slugs) {
   return (slugs || []).filter((s) => hasLang(s, lang)).map((s) => [s === "blog" ? "/blog" : pathFor(lang, s), LABELS[lang][s] || s]);
@@ -71,6 +79,7 @@ function createSite({ RAW, getOwners, getMenu }) {
       title: c.title,
       description: c.description,
       alternates: pageAlternates(slug),
+      noindex: lang === "en" && Boolean(page.enNoindex),
       crumbs: [homeCrumb(lang), [pathFor(lang, slug), LABELS[lang][slug]]],
       hero: { h1: c.h1, lead: c.lead, ctas: page.plain ? null : [[t.bookHref, t.ctaBtn], second] },
       body: prose(body),
@@ -217,7 +226,7 @@ function createSite({ RAW, getOwners, getMenu }) {
   function urls() {
     const out = [];
     for (const slug of [...Object.keys(PAGES), "clients"]) {
-      if (!hasLang(slug, "en")) {
+      if (!hasLang(slug, "en") || (PAGES[slug] && PAGES[slug].enNoindex)) {
         out.push({ path: `/${slug}` });
         continue;
       }

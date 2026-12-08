@@ -1196,10 +1196,10 @@ Object.assign(PAGES, SEGMENTS);
 Object.assign(LABELS.bg, SEGMENT_LABELS);
 
 const HUB_GROUPS = [
-  ["Ресторанти, кафенета и барове", ["restaurants", "digitalno-menyu-kafene", "digitalno-menyu-bar", "digitalno-menyu-mehana", "digitalno-menyu-pitsariya", "digitalno-menyu-sladkarnitsa", "digitalno-menyu-sushi-restorant", "digitalno-menyu-steakhouse", "menyu-vino-bar", "menyu-pab-biraria", "digitalno-menyu-diskoteka", "digitalno-menyu-plazh"]],
-  ["Хотели и настаняване", ["digitalno-menyu-hotel", "roomservice", "digitalno-menyu-kashta-za-gosti", "menyu-lobi-bar", "menyu-pool-bar", "menyu-spa-tsentar", "menyu-ski-hizha"]],
-  ["Други обекти и събития", ["digitalno-menyu-fitnes", "menyu-svatbi-sabitiya"]],
-  ["Как работи менюто", ["elektronno-menyu", "bezkontaktno-menyu", "nfc-menu", "qr-menu", "nfc-stiker-menyu", "wooden-menus", "menyu-na-angliyski", "qr-kod-menyu-tsena"]],
+  ["Ресторанти, кафенета и барове", ["restaurants", "digitalno-menyu-kafene", "digitalno-menyu-bar", "digitalno-menyu-mehana", "digitalno-menyu-pitsariya", "digitalno-menyu-sladkarnitsa", "digitalno-menyu-sushi-restorant", "digitalno-menyu-steakhouse", "digitalno-menyu-diskoteka", "digitalno-menyu-plazh"]],
+  ["Хотели и настаняване", ["digitalno-menyu-hotel", "roomservice", "digitalno-menyu-kashta-za-gosti", "menyu-ski-hizha"]],
+  ["Други обекти", ["digitalno-menyu-fitnes"]],
+  ["Как работи менюто", ["elektronno-menyu", "nfc-menu", "qr-menu", "nfc-stiker-menyu", "wooden-menus", "menyu-na-angliyski", "qr-kod-menyu-tsena"]],
   ["По градове", ["digitalno-menyu-sofia", "digitalno-menyu-blagoevgrad", "digitalno-menyu-bansko", "digitalno-menyu-chernomorie"]],
 ];
 const hubTitle = (slug) => (PAGES[slug] && PAGES[slug].bg.h1) || LABELS.bg[slug] || slug;
@@ -1224,6 +1224,16 @@ PAGES["digitalni-menyuta"] = {
   },
 };
 LABELS.bg["digitalni-menyuta"] = "Всички видове заведения";
+
+// Longer Bulgarian content for product, venue-type and town pages (site/expand.js).
+require("./expand").expand(PAGES);
+
+// English copies of venue-type and town pages: noindex, out of the sitemap, no hreflang.
+// There is almost no English search for them; the Bulgarian pages carry them.
+for (const slug of ["digitalno-menyu-bar", "digitalno-menyu-plazh", "digitalno-menyu-diskoteka", "digitalno-menyu-fitnes", "digitalno-menyu-sofia", "digitalno-menyu-blagoevgrad", "digitalno-menyu-bansko", "digitalno-menyu-chernomorie"]) {
+  if (!PAGES[slug] || !PAGES[slug].en) throw new Error(`pages: no English page ${slug}`);
+  PAGES[slug].enNoindex = true;
+}
 
 // ------------------------------------------------------------------ CLIENT PHOTOS on inner pages
 // Real photos from client venues (public/img/klienti). Inserted before "How we start".
