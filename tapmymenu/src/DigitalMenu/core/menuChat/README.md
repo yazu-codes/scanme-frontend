@@ -2,17 +2,16 @@
 
 An alternative to the floating chat bubble (`core/MenuChatWidget`): a bar docked at the bottom of the screen. The menu filters itself to the conversation, so the guest sees only the dishes the assistant is talking about.
 
-## Turning it on
+## Turning it off
 
-Set it per menu in `menu_configuration`:
+It is on by default. To use the floating bubble for one menu, set it in `menu_configuration`:
 
 ```json
-{ "theme": "diner", "chat": "docked" }
+{ "theme": "diner", "chat": "bubble" }
 ```
 
-- `"chat": "docked"` uses the docked bar with any theme.
-- `"chat": "bubble"` uses the floating bubble, as before.
-- With no `chat` set, `minimal` uses `docked` and every other theme uses `bubble`.
+- The docked bar is the default for every menu and every theme.
+- `"chat": "bubble"` keeps the floating bubble for that menu.
 
 No theme needs changes to support it. In docked mode `MenuChatWidget` renders nothing, and `DigitalMenu/index.jsx` renders `DockedChat` next to the theme.
 
