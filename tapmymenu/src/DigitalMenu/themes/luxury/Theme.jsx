@@ -17,7 +17,6 @@ import MenuChatWidget from "../../core/MenuChatWidget";
 import QRCodeWidget from "../../core/QRWidget";
 import LocaleWidget from "../../core/LocaleWidget";
 import { useAnalytics } from "../../core/Analytics";
-import pruneTree from "../../core/menuChat/pruneTree";
 
 const parseMenuTree = (value) => {
   if (!value) return null;
@@ -42,11 +41,10 @@ const parseMenuTree = (value) => {
 //
 // Every prop here comes straight from core/useDigitalMenu — this
 // component is purely presentational.
-export default function LuxuryTheme({ urlname, status, owner, config, categories, itemsByCategory, code, filtered }) {
+export default function LuxuryTheme({ urlname, status, owner, config, categories, itemsByCategory, code }) {
   // console.log("RESTAURANT NAME:", urlname)
   // console.log("CODE:", code)
-  const fullTree = parseMenuTree(config.category_order);
-  const tree = filtered && fullTree ? pruneTree(fullTree, itemsByCategory) : fullTree;
+  const tree = parseMenuTree(config.category_order);
   const track = useAnalytics();
 
   const [selectedItem, setSelectedItem] = useState(null);

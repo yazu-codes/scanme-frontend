@@ -16,13 +16,11 @@ import { LoadingScreen, ErrorScreen } from "./components/StatusScreen";
 // palette (see theme.css) — proving a theme can override config, not
 // just apply it.
 //
-// The docked AI chat (core/menuChat) is on by default for this theme: it is
-// rendered by DigitalMenu/index.jsx next to the theme, and while the menu is
-// filtered to the conversation this theme simply receives fewer dishes.
-// The jump list of categories is hidden then (filtered = true).
+// The docked AI chat (core/menuChat) is rendered by DigitalMenu/index.jsx
+// next to the theme; this theme needs nothing for it.
 //
 // Same props as every other theme, straight from core/useDigitalMenu.
-export default function MinimalTheme({ status, owner, categories, itemsByCategory, filtered }) {
+export default function MinimalTheme({ status, owner, categories, itemsByCategory }) {
   useBodyBackgroundSync("#fdfcf9");
   useGoogleFont("Fraunces");
 
@@ -32,7 +30,7 @@ export default function MinimalTheme({ status, owner, categories, itemsByCategor
   return (
     <div className="dmm-root">
       <Header owner={owner} />
-      {filtered ? null : <CategoryList categories={categories} />}
+      <CategoryList categories={categories} />
 
       <main className="dmm-main">
         {categories.map((category) => (

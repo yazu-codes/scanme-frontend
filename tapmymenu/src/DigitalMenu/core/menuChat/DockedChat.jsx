@@ -1,11 +1,15 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./dockedChat.css";
 import { getLocaleCookie } from "../cookieUtils";
+import { formatPrice } from "../utils";
 
 // The docked AI chat: always at the bottom of the screen, under any theme.
 // It shows the starter questions, the latest answer (clamped to 3 lines, with
-// "more"), the dishes the agent named as tappable chips, how many dishes the
-// filtered menu shows, and the input. State lives in useMenuChat.
+// "more"), the dishes the agent named as tappable chips with their price, a
+// stepper through the suggested dishes ("‹ 1 / 3 ›") and the input. The menu
+// is never filtered: suggested dishes get a ✦ mark where they sit on the page.
+// While the guest scrolls down the bar shrinks to the input line, and comes
+// back on scroll up, on a new answer or when tapped. State: useMenuChat.
 //
 // It takes its look from the theme underneath: every theme sets the page
 // background on <body> and its typeface on its <main>, so the bar reads those
@@ -21,8 +25,10 @@ const STRINGS = {
     more: "Още",
     ideas: "Идеи за въпроси",
     starters: ["Какво препоръчвате?", "Нещо леко", "Вегетарианско", "Без глутен"],
-    showing: (n) => (n === 1 ? "Показано е 1 ястие" : `Показани са ${n} ястия`),
-    showAll: "Цялото меню",
+    suggestions: (n) => (n === 1 ? "1 предложение" : `${n} предложения`),
+    prev: "Предишно предложение",
+    next: "Следващо предложение",
+    clear: "Изчисти",
   },
   en: {
     region: "Menu assistant",
@@ -33,8 +39,10 @@ const STRINGS = {
     more: "More",
     ideas: "Question ideas",
     starters: ["What do you recommend?", "Something light", "Vegetarian", "Gluten-free"],
-    showing: (n) => (n === 1 ? "Showing 1 dish" : `Showing ${n} dishes`),
-    showAll: "Whole menu",
+    suggestions: (n) => (n === 1 ? "1 suggestion" : `${n} suggestions`),
+    prev: "Previous suggestion",
+    next: "Next suggestion",
+    clear: "Clear",
   },
 };
 
@@ -68,7 +76,9 @@ function readThemeLook() {
 
 export default function DockedChat({ chat }) {
   const strings = STRINGS[getLocaleCookie() === "bg" ? "bg" : "en"];
-  const { reply, sending, error, filterCount, ask, pick, clear } = chat;
+  const { reply, sending, error, suggested, step, ask, pick, goTo, clear } = chat;
+  const [compact, setCompact] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [text, setText] = useState("");
   const [expanded, setExpanded] = useState(false);
   const [clamped, setClamped] = useState(false);
@@ -101,8 +111,83 @@ export default function DockedChat({ chat }) {
     };
   }, []);
 
-  // A new answer starts collapsed.
-  useEffect(() => setExpanded(false), [reply]);
+  // A new answer starts collapsed, and brings the full bar back.
+  useEffect(() => {
+    setExpanded(false);
+    setCompact(false);
+  }, [reply]);
+
+  // Shrink to the input line while the guest scrolls down the menu; grow back
+  // on scroll up. Never while typing or waiting for an answer. Listens in the
+  // capture phase so it also sees themes that scroll inside their own
+  // container (ember) instead of the page.
+  useEffect(() => {
+    const last = new WeakMap();
+    last.set(document, window.scrollY);
+    const onScroll = (e) => {
+      const t = e.target;
+      const isPage = t === document || t === document.documentElement || t === document.body;
+      if (!isPage && barRef.current && barRef.current.contains(t)) return; // the chips row
+      const key = isPage ? document : t;
+      const y = isPage ? window.scrollY : t.scrollTop;
+      const prev = last.has(key) ? last.get(key) : y;
+      if (Math.abs(y - prev) < 12) {
+        if (!last.has(key)) last.set(key, y);
+        return;
+      }
+      if (y > prev && y > 80) setCompact(true);
+      else if (y < prev) setCompact(false);
+      last.set(key, y);
+    };
+    document.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    return () => document.removeEventListener("scroll", onScroll, { capture: true });
+  }, []);
+  const isCompact = compact && !focused && !sending;
+
+  // ✦ on every suggested dish where the theme prints its name, kept up to date
+  // as the theme re-renders or changes screen.
+  const suggestedNames = suggested
+    .flatMap((s) => [s.item.name, s.item.original_name])
+    .filter(Boolean)
+    .map((n) => n.trim().toLowerCase());
+  const namesKey = suggestedNames.join("|");
+  useEffect(() => {
+    const names = namesKey ? namesKey.split("|") : [];
+    let marked = [];
+    const unmark = () => {
+      marked.forEach((el) => el.classList.remove("tmm-suggested"));
+      marked = [];
+    };
+    const mark = () => {
+      unmark();
+      if (names.length === 0) return;
+      const dock = barRef.current;
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const el = node.parentElement;
+        if (!el || (dock && dock.contains(el))) continue;
+        if (!names.includes(node.nodeValue.trim().toLowerCase())) continue;
+        el.classList.add("tmm-suggested");
+        marked.push(el);
+      }
+    };
+    let frame = null;
+    const schedule = () => {
+      if (frame == null) frame = requestAnimationFrame(() => {
+        frame = null;
+        mark();
+      });
+    };
+    mark();
+    const mo = new MutationObserver(schedule);
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    return () => {
+      mo.disconnect();
+      if (frame != null) cancelAnimationFrame(frame);
+      unmark();
+    };
+  }, [namesKey]);
 
   // Show "more" only when the answer is actually cut off.
   useLayoutEffect(() => {
@@ -165,7 +250,8 @@ export default function DockedChat({ chat }) {
 
   return (
     <div
-      className={`tmm-dock${covered ? " is-covered" : ""}`}
+      className={`tmm-dock${covered ? " is-covered" : ""}${isCompact ? " is-compact" : ""}`}
+      onClick={() => isCompact && setCompact(false)}
       ref={barRef}
       role="region"
       aria-label={strings.region}
@@ -197,11 +283,16 @@ export default function DockedChat({ chat }) {
             ) : null}
             {dishes.length > 0 ? (
               <div className="tmm-dock-chips">
-                {dishes.map((p, i) => (
-                  <button key={i} type="button" className="tmm-dock-chip" onClick={() => pick(p.item)}>
-                    {p.item.name}
-                  </button>
-                ))}
+                {dishes.map((p, i) => {
+                  const item = p.entry ? p.entry.item : p.item;
+                  const price = item.price != null && item.price !== "" ? `${formatPrice(item.price)} €` : "";
+                  return (
+                    <button key={i} type="button" className="tmm-dock-chip" onClick={() => pick(p.item)}>
+                      {item.name}
+                      {price ? <span className="tmm-dock-chip-price"> · {price}</span> : null}
+                    </button>
+                  );
+                })}
               </div>
             ) : null}
           </div>
@@ -215,10 +306,20 @@ export default function DockedChat({ chat }) {
           </div>
         )}
 
-        {filterCount > 0 ? (
-          <div className="tmm-dock-filter">
-            <span>{strings.showing(filterCount)}</span>
-            <button type="button" onClick={clear}>{strings.showAll}</button>
+        {suggested.length > 0 ? (
+          <div className="tmm-dock-step">
+            <button type="button" className="tmm-dock-step-arrow" onClick={() => goTo(-1)} aria-label={strings.prev}>
+              ‹
+            </button>
+            <span className="tmm-dock-step-label" aria-live="polite">
+              ✦ {step < 0 ? strings.suggestions(suggested.length) : `${step + 1} / ${suggested.length}`}
+            </span>
+            <button type="button" className="tmm-dock-step-arrow" onClick={() => goTo(1)} aria-label={strings.next}>
+              ›
+            </button>
+            <button type="button" className="tmm-dock-step-clear" onClick={clear}>
+              {strings.clear}
+            </button>
           </div>
         ) : null}
 
@@ -228,6 +329,8 @@ export default function DockedChat({ chat }) {
             type="text"
             value={text}
             onChange={(e) => setText(e.target.value)}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
             placeholder={strings.placeholder}
             aria-label={strings.placeholder}
             enterKeyHint="send"
