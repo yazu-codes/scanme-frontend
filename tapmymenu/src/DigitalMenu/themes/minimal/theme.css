@@ -173,3 +173,195 @@
 .dmm-footer a {
   color: inherit;
 }
+
+/* ---------------------------------------------------------------- AI chat
+   Docked at the bottom (components/AskBar). The page gets padding-bottom
+   equal to the bar's height from Theme.jsx, so nothing hides behind it. */
+.dmm-ask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: var(--dmm-bg, #fdfcf9);
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 -8px 24px -18px rgba(0, 0, 0, 0.35);
+  font-family: "Fraunces", Georgia, serif;
+  color: #1a1a1a;
+}
+
+.dmm-ask-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0.7rem 1.5rem calc(0.7rem + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.dmm-ask-status {
+  margin: 0;
+  font-size: 0.9em;
+  font-style: italic;
+  color: #6b6b6b;
+}
+
+.dmm-ask-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dmm-ask-reply {
+  margin: 0;
+  font-size: 0.92em;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.dmm-ask-reply.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dmm-ask-dish-inline {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.dmm-ask-more {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.82em;
+  color: #6b6b6b;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.dmm-ask-dishes {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dmm-ask-dishes::-webkit-scrollbar {
+  display: none;
+}
+
+.dmm-ask-chip {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.82em;
+  color: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dmm-ask-chip:active {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.dmm-ask-filter {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b6b6b;
+}
+
+.dmm-ask-filter button {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: #1a1a1a;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.dmm-ask-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 999px;
+  padding: 0.2rem 0.25rem 0.2rem 1rem;
+  background: #fff;
+}
+
+.dmm-ask-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  /* 16px stops iOS from zooming into the field on focus. */
+  font-size: 16px;
+  color: inherit;
+  padding: 0.45rem 0;
+}
+
+.dmm-ask-send {
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 999px;
+  background: #1a1a1a;
+  color: #fdfcf9;
+  cursor: pointer;
+}
+
+.dmm-ask-send:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* A dish tapped in the answer flashes once where it sits in the menu. */
+.dmm-item-row.is-picked {
+  animation: dmm-picked 1.6s ease-out;
+}
+
+@keyframes dmm-picked {
+  0%,
+  30% {
+    background: rgba(0, 0, 0, 0.06);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dmm-item-row.is-picked {
+    animation: none;
+    background: rgba(0, 0, 0, 0.04);
+  }
+}

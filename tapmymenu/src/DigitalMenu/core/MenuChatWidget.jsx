@@ -2,48 +2,12 @@ import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import useTimedHint from "./hooks/useTimedHint";
 import { MessageCircle, X, Send, Sparkles } from "lucide-react";
 import HighlightedMessage from "./HighlightedMessage"
+import { sendToAgent, healthCheckAgent, buildAgentPayload, pushFIFO } from "./agentClient";
 
 // ---------------------------------------------------------------------------
 // Config
 // ---------------------------------------------------------------------------
-const MAX_MESSAGES = 10;
 const TEMPERATURE = 0.1;
-const AI_API_BASE = process.env.REACT_APP_AI_API_BASE;
-
-async function sendToAgent(payload) {
-  // console.log(payload)
-  // Example real implementation:
-  const res = await fetch(`${AI_API_BASE}/chat`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) throw new Error("Agent request failed");
-  const data = await res.json();
-  // console.log(data.Content)
-  return { content: data.Content };
-}
-
-async function healthCheckAgent() {
-  // Example real implementation:
-  // console.log(AI_API_BASE)
-  const res = await fetch(`${AI_API_BASE}/`, {
-    method: "GET",
-  });
-  if (!res.ok) return false;
-  if (res.status !== 200) {
-    return false
-  }
-  return true
-}
-
-function pushFIFO(list, item) {
-  const next = [...list, item];
-  if (next.length > MAX_MESSAGES) {
-    return next.slice(next.length - MAX_MESSAGES);
-  }
-  return next;
-}
 
 // ---------------------------------------------------------------------------
 // Color helpers
@@ -420,14 +384,7 @@ export default function MenuChatWidget({
   }, [isOpen]);
 
   const buildPayload = useCallback(
-    (updatedMessages) => ({
-      "3fc0469d66b2e72d3a7185687df9d459": restaurantName,
-      messages: updatedMessages.map((m) => ({
-        type: m.type,
-        content: m.content,
-      })),
-      temperature: TEMPERATURE,
-    }),
+    (updatedMessages) => buildAgentPayload(restaurantName, updatedMessages, TEMPERATURE),
     [restaurantName]
   );
 

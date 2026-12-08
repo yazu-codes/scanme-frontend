@@ -3,19 +3,16 @@ import { formatPrice, parseAllergens } from "../../../core";
 
 // No slide-in panel here — details expand inline. Local, per-row state
 // only; nothing shared, nothing to plumb up to the theme root.
-export default function MenuItemRow({ item }) {
+export default function MenuItemRow({ item, itemKey }) {
   const [expanded, setExpanded] = useState(true);
   
   const allergens = parseAllergens(item.allergens);
-  
-  if (allergens.length > 0) {
-    console.log("ALLERGENS", allergens)
-  }
-  
+
+
   const hasDetails = Boolean(item.description) || allergens.length > 0;
 
   return (
-    <div className="dmm-item-row">
+    <div className="dmm-item-row" data-dmm-key={itemKey}>
       <button
         type="button"
         className="dmm-item-header"
