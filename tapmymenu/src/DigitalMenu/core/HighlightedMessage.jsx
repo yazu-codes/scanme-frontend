@@ -7,7 +7,7 @@ import { useMemo } from "react";
 //
 // Example input:
 //   "Some plain text explaining the question. #!#{"id":"12","name":"Tofu Ramen"}#!# some other information"
-function parseHighlightedContent(content) {
+export function parseHighlightedContent(content) {
   const regex = /#!#(.*?)#!#/gs;
   const parts = [];
   let lastIndex = 0;
