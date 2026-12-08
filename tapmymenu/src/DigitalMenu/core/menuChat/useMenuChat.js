@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useOptionalAnalytics } from "../Analytics";
-import { sendToAgent, healthCheckAgent, buildAgentPayload, pushFIFO } from "../agentClient";
+import { sendToAgent, healthCheckAgent, buildAgentPayload, pushFIFO, localeNote } from "../agentClient";
+import { getLocaleCookie } from "../cookieUtils";
 import { buildIndex, findEntry, matchRefs, parseReply, itemKey, readIntentTag, guessIntent, nextFilter } from "./menuMatch";
 
 // State of the docked AI chat: the conversation, the latest answer and the
@@ -14,7 +15,7 @@ const TEMPERATURE = 0.1;
 // the agent name dishes (which drives the filter) and tag what the answer
 // should do to the filter (see nextFilter in menuMatch.js).
 const BRIEF_HINT =
-  "\n\n(Answer briefly, in 1-2 sentences, in the language of my question, and name the specific dishes from the menu that fit. " +
+  "\n\n(Answer briefly, in 1-2 sentences, in my language, and name the specific dishes from the menu that fit. " +
   "Start your answer with [[menu:new]] if I am asking for different dishes than before, [[menu:same]] if I am asking about " +
   "the dishes we were just discussing or about something other than choosing food, or [[menu:all]] if I want to see the whole menu.)";
 
@@ -55,6 +56,7 @@ export default function useMenuChat({ urlname, itemsByCategory, enabled }) {
   const [error, setError] = useState(false);
   const [reply, setReply] = useState(null);
   const [filter, setFilter] = useState(null); // Set of item keys, or null = whole menu
+  const turnRef = useRef(0); // questions asked so far, for the language note
 
   const index = useMemo(() => buildIndex(itemsByCategory), [itemsByCategory]);
 
@@ -71,13 +73,15 @@ export default function useMenuChat({ urlname, itemsByCategory, enabled }) {
   const ask = useCallback(
     async (question, intentOverride) => {
       if (sending) return;
-      const withUser = pushFIFO(messages, { type: "user", content: question });
+      turnRef.current += 1;
+      const sent = question + localeNote(getLocaleCookie(), turnRef.current);
+      const withUser = pushFIFO(messages, { type: "user", content: question, sent });
       setMessages(withUser);
       setSending(true);
       setError(false);
       if (track) track("ai_question", urlname);
       try {
-        const outgoing = withUser.map((m, i) => (i === withUser.length - 1 ? { ...m, content: m.content + BRIEF_HINT } : m));
+        const outgoing = withUser.map((m, i) => (i === withUser.length - 1 ? { ...m, sent: m.sent + BRIEF_HINT } : m));
         const { content } = await sendToAgent(buildAgentPayload(urlname, outgoing, TEMPERATURE));
         setMessages((prev) => pushFIFO(prev, { type: "assistant", content }));
         const tagged = readIntentTag(content);
@@ -115,6 +119,7 @@ export default function useMenuChat({ urlname, itemsByCategory, enabled }) {
     setFilter(null);
     setReply(null);
     setMessages([]);
+    turnRef.current = 0;
     setError(false);
     requestAnimationFrame(scrollToMenu);
   }, []);

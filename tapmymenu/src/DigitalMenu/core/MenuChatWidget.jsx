@@ -2,7 +2,8 @@ import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import useTimedHint from "./hooks/useTimedHint";
 import { MessageCircle, X, Send, Sparkles } from "lucide-react";
 import HighlightedMessage from "./HighlightedMessage"
-import { sendToAgent, healthCheckAgent, buildAgentPayload, pushFIFO } from "./agentClient";
+import { sendToAgent, healthCheckAgent, buildAgentPayload, pushFIFO, localeNote } from "./agentClient";
+import { getLocaleCookie } from "./cookieUtils";
 import { useChatMode } from "./menuChat/ChatMode";
 
 // ---------------------------------------------------------------------------
@@ -323,6 +324,8 @@ function BubbleChat({
   // Helper bubble next to the button: visible for 2s, then fades away.
   const hintPhase = useTimedHint(2000);
   const [messages, setMessages] = useState([]);
+  // Questions asked so far, for the language note (see localeNote).
+  const turnRef = useRef(0);
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
   const scrollRef = useRef(null);
@@ -393,7 +396,8 @@ function BubbleChat({
     const trimmed = input.trim();
     if (!trimmed || isSending) return;
 
-    const userMessage = { type: "user", content: trimmed };
+    turnRef.current += 1;
+    const userMessage = { type: "user", content: trimmed, sent: trimmed + localeNote(getLocaleCookie(), turnRef.current) };
     const withUser = pushFIFO(messages, userMessage);
 
     setMessages(withUser);

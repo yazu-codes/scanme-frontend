@@ -33,12 +33,26 @@ export async function healthCheckAgent() {
 }
 
 // restaurantName is the menu's url name. The key is what the agent expects.
+// A message may carry `sent`: the text the agent gets, when it differs from the
+// text shown to the guest (`content`), e.g. with the language note below.
 export function buildAgentPayload(restaurantName, messages, temperature) {
   return {
     "3fc0469d66b2e72d3a7185687df9d459": restaurantName,
-    messages: messages.map((m) => ({ type: m.type, content: m.content })),
+    messages: messages.map((m) => ({ type: m.type, content: m.sent ?? m.content })),
     temperature,
   };
+}
+
+// The guest's menu language (the app_locale cookie: "bg", "en", "de", ...) is
+// added to the 1st question and then to every LOCALE_EVERY-th one, so it stays
+// inside the last MAX_MESSAGES messages the agent sees and it keeps answering
+// in that language. The guest never sees the note.
+export const LOCALE_EVERY = 3;
+
+// turn: 1 for the conversation's first question, 2 for the next, ...
+export function localeNote(locale, turn) {
+  if (!locale || (turn - 1) % LOCALE_EVERY !== 0) return "";
+  return `\n\n[Guest language: ${locale}. Reply in this language unless I write in a different one.]`;
 }
 
 export function pushFIFO(list, item, max = MAX_MESSAGES) {
