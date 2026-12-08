@@ -7,7 +7,10 @@
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 1000;
+  /* Above the menu and the floating buttons (40), below every panel or sheet
+     they open (language and QR sheets 50, theme dish cards 300+), so those
+     open over the bar instead of under it. */
+  z-index: 45;
   background: var(--tmm-dock-bg, #fdfcf9);
   color: var(--tmm-dock-fg, #1a1a1a);
   border-top: 1px solid var(--tmm-dock-line, rgba(0, 0, 0, 0.12));
@@ -16,6 +19,25 @@
   font-size: 16px;
   line-height: 1.4;
   text-align: left;
+}
+
+/* Slides away while a dish card, drawer or the language / QR sheet is open. */
+.tmm-dock {
+  transition: transform 0.25s ease, visibility 0s linear 0s;
+}
+
+.tmm-dock.is-covered {
+  transform: translateY(110%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tmm-dock,
+  .tmm-dock.is-covered {
+    transition: none;
+  }
 }
 
 .tmm-dock *,
@@ -206,4 +228,18 @@
     animation: none;
     outline: 2px solid rgba(127, 127, 127, 0.5);
   }
+}
+
+/* Themes' own bottom-fixed buttons move up above the bar while it is shown
+   (DockedChat sets html.tmm-docked and --tmm-dock-h). The language and QR
+   buttons do the same in core/LocaleWidget and core/QRWidget. */
+html.tmm-docked .mk-top,
+html.tmm-docked .nr-top,
+html.tmm-docked .ln-top,
+html.tmm-docked .dml-theme-modern .dml-scroll-top {
+  bottom: calc(var(--tmm-dock-h, 0px) + 1rem) !important;
+}
+
+html.tmm-docked .cv-table-btn {
+  bottom: calc(var(--tmm-dock-h, 0px) + 18px) !important;
 }

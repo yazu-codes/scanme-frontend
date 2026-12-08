@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useMemo } from "react";
 import useTimedHint from "./hooks/useTimedHint";
 import { QrCode, X } from "lucide-react";
 import QRCodeCard from "./QRCodeCard";
+import { useChatMode } from "./menuChat/ChatMode";
 
 // ---------------------------------------------------------------------------
 // Config
@@ -331,7 +332,15 @@ export default function QRCodeWidget({
   accentColor = "#B23A48",
   itemSelect
 }) {
+  // Docked AI chat: sit just above the bar instead of where the bubble was.
+  const docked = useChatMode() === "docked";
   const [isOpen, setIsOpen] = useState(false);
+  // Tell the docked AI chat to step aside while this sheet is open.
+  useEffect(() => {
+    if (!docked || !isOpen) return undefined;
+    document.documentElement.classList.add("tmm-sheet-open");
+    return () => document.documentElement.classList.remove("tmm-sheet-open");
+  }, [docked, isOpen]);
   // Helper bubble next to the button: visible for 2s, then fades away.
   const hintPhase = useTimedHint(2000);
   const scrollRef = useRef(null);
@@ -403,7 +412,7 @@ export default function QRCodeWidget({
       <style>{scopedCss}</style>
 
       {!isOpen && (
-        <div style={styles.triggerWrap}>
+        <div style={docked ? { ...styles.triggerWrap, bottom: `calc(var(--tmm-dock-h, 0px) + 1rem)` } : styles.triggerWrap}>
           {hintPhase !== "gone" && (
             <div
               className={"menuchat-label" + (hintPhase === "leaving" ? " menuchat-label-leaving" : "")}

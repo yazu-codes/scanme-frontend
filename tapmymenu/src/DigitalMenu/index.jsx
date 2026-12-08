@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import useDigitalMenu from "./core/useDigitalMenu";
 import themes from "./themes";
-import { ChatModeProvider, chatModeFor } from "./core/menuChat/ChatMode";
+import { ChatModeProvider, DishOpenerProvider, chatModeFor } from "./core/menuChat/ChatMode";
 import useMenuChat from "./core/menuChat/useMenuChat";
 import DockedChat from "./core/menuChat/DockedChat";
 
@@ -44,7 +44,9 @@ export default function DigitalMenu({ urlname, theme = "luxury" }) {
   // AI chat: the floating bubble (inside each theme) or the docked bar that
   // filters the menu to the conversation (here, next to any theme).
   const chatMode = chatModeFor(menuData.config);
+  const dishOpener = useRef(null);
   const chat = useMenuChat({
+    dishOpener,
     urlname: menuData.urlname,
     itemsByCategory: menuData.itemsByCategory,
     enabled: chatMode === "docked",
@@ -57,8 +59,10 @@ export default function DigitalMenu({ urlname, theme = "luxury" }) {
 
   return (
     <ChatModeProvider value={chatMode}>
-      <Theme {...themeProps} />
-      {chat.available && menuData.status === "ready" ? <DockedChat chat={chat} /> : null}
+      <DishOpenerProvider value={dishOpener}>
+        <Theme {...themeProps} />
+        {chat.available && menuData.status === "ready" ? <DockedChat chat={chat} /> : null}
+      </DishOpenerProvider>
     </ChatModeProvider>
   );
 }

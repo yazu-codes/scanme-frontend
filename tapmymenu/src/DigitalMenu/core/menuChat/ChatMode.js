@@ -13,6 +13,14 @@ const ChatModeContext = createContext("docked");
 export const ChatModeProvider = ChatModeContext.Provider;
 export const useChatMode = () => useContext(ChatModeContext);
 
+// The theme's own "open this dish" function (the itemSelect it gives
+// MenuChatWidget), so the docked chat can open a suggested dish in the theme's
+// dish card even when that dish is on another screen (noir, ember, ...).
+// A ref: { current: fn | null }, filled by MenuChatWidget in docked mode.
+const DishOpenerContext = createContext(null);
+export const DishOpenerProvider = DishOpenerContext.Provider;
+export const useDishOpener = () => useContext(DishOpenerContext);
+
 export function chatModeFor(config) {
   return config && config.chat === "bubble" ? "bubble" : "docked";
 }
