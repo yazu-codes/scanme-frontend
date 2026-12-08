@@ -13,7 +13,7 @@ import CategorySection from "./components/CategorySection";
 import Footer from "./components/Footer";
 import AskBar from "./components/AskBar";
 import { LoadingScreen, ErrorScreen } from "./components/StatusScreen";
-import { buildIndex, findEntry, matchRefs, parseReply, itemKey } from "./menuMatch";
+import { buildIndex, findEntry, matchRefs, parseReply, itemKey, readIntentTag, guessIntent, nextFilter } from "./menuMatch";
 
 // "Minimal" — plain editorial list, no images/cards, no slide-in panel
 // (items expand inline instead), no sticky/scroll-spy nav. Deliberately
@@ -23,7 +23,8 @@ import { buildIndex, findEntry, matchRefs, parseReply, itemKey } from "./menuMat
 //
 // AI chat: docked at the bottom (components/AskBar). The agent answers
 // briefly, and the dishes it names (#!#{json}#!# in its reply) filter the
-// menu to the conversation until the guest taps "show the whole menu".
+// menu to the conversation. Each answer replaces, refines or clears the
+// filter (see nextFilter in menuMatch.js); "show the whole menu" clears it.
 // The bar only appears when the agent answers its health check.
 //
 // Same props as every other theme, straight from core/useDigitalMenu.
@@ -33,7 +34,9 @@ const TEMPERATURE = 0.1;
 // Added to the question that is sent (never shown): keeps answers short and
 // makes the agent name dishes, which is what drives the filtering.
 const BRIEF_HINT =
-  "\n\n(Answer briefly, in 1-2 sentences, in the language of my question, and name the specific dishes from the menu that fit.)";
+  "\n\n(Answer briefly, in 1-2 sentences, in the language of my question, and name the specific dishes from the menu that fit. " +
+  "Start your answer with [[menu:new]] if I am asking for different dishes than before, [[menu:same]] if I am asking about " +
+  "the dishes we were just discussing or about something other than choosing food, or [[menu:all]] if I want to see the whole menu.)";
 
 const STRINGS = {
   bg: {
@@ -92,8 +95,9 @@ export default function MinimalTheme({ urlname, status, owner, categories, items
     if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 16), behavior: "smooth" });
   };
 
+  // intentOverride: the starter chips are always a new search.
   const ask = useCallback(
-    async (question) => {
+    async (question, intentOverride) => {
       if (sending) return;
       const withUser = pushFIFO(messages, { type: "user", content: question });
       setMessages(withUser);
@@ -104,13 +108,14 @@ export default function MinimalTheme({ urlname, status, owner, categories, items
         const outgoing = withUser.map((m, i) => (i === withUser.length - 1 ? { ...m, content: m.content + BRIEF_HINT } : m));
         const { content } = await sendToAgent(buildAgentPayload(urlname, outgoing, TEMPERATURE));
         setMessages((prev) => pushFIFO(prev, { type: "assistant", content }));
-        const { parts, refs } = parseReply(content);
+        const tagged = readIntentTag(content);
+        const { parts, refs } = parseReply(tagged.content);
         const keys = matchRefs(index, refs);
+        const intent = intentOverride || tagged.intent || guessIntent(question);
         setReply({ parts });
-        // Filter only when the answer names dishes we can find; otherwise keep
-        // whatever the guest is looking at now.
-        if (keys.size > 0) {
-          setFilter(keys);
+        const next = nextFilter(filter, keys, intent);
+        if (next !== filter) {
+          setFilter(next);
           scrollToMenuTop();
         }
       } catch {
@@ -119,7 +124,7 @@ export default function MinimalTheme({ urlname, status, owner, categories, items
         setSending(false);
       }
     },
-    [messages, sending, index, urlname, track]
+    [messages, sending, index, urlname, track, filter]
   );
 
   const pick = useCallback(
