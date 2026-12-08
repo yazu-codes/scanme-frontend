@@ -6,7 +6,7 @@
 // Exact matches first; a partial name match is only accepted when it points
 // to exactly one dish, so "салата" never lights up every salad by accident.
 
-import { parseHighlightedContent } from "../../core/HighlightedMessage";
+import { parseHighlightedContent } from "../HighlightedMessage";
 
 export const normalize = (s) =>
   String(s ?? "")

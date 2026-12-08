@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import useDigitalMenu from "./core/useDigitalMenu";
 import themes from "./themes";
+import { ChatModeProvider, chatModeFor } from "./core/menuChat/ChatMode";
+import useMenuChat from "./core/menuChat/useMenuChat";
+import DockedChat from "./core/menuChat/DockedChat";
 
 // urlname -> which menu to fetch (core concern)
 // code -> menu code to use for QR
@@ -38,5 +41,24 @@ export default function DigitalMenu({ urlname, theme = "luxury" }) {
 
   const Theme = themes[menuData.config?.theme] || themes.luxury;
 
-  return <Theme {...menuData} />;
+  // AI chat: the floating bubble (inside each theme) or the docked bar that
+  // filters the menu to the conversation (here, next to any theme).
+  const chatMode = chatModeFor(menuData.config);
+  const chat = useMenuChat({
+    urlname: menuData.urlname,
+    itemsByCategory: menuData.itemsByCategory,
+    enabled: chatMode === "docked",
+  });
+  const { filterMenu, filterKey } = chat;
+  const themeProps = useMemo(() => {
+    if (!filterKey) return menuData;
+    return { ...menuData, ...filterMenu(menuData.categories, menuData.itemsByCategory), filtered: true };
+  }, [menuData, filterMenu, filterKey]);
+
+  return (
+    <ChatModeProvider value={chatMode}>
+      <Theme {...themeProps} />
+      {chat.available && menuData.status === "ready" ? <DockedChat chat={chat} /> : null}
+    </ChatModeProvider>
+  );
 }
