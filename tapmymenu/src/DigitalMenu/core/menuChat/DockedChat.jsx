@@ -326,9 +326,23 @@ export default function DockedChat({ chat }) {
                 p.type === "text" ? (
                   <span key={i}>{p.value}</span>
                 ) : (
-                  <button key={i} type="button" className="tmm-dock-dish-inline" onClick={() => pick(p.item)}>
+                  // A span, not a <button>: buttons don't wrap mid-name, so a long
+                  // dish name would push the text off the screen.
+                  <span
+                    key={i}
+                    role="button"
+                    tabIndex={0}
+                    className="tmm-dock-dish-inline"
+                    onClick={() => pick(p.item)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        pick(p.item);
+                      }
+                    }}
+                  >
                     {p.item.name}
-                  </button>
+                  </span>
                 )
               )}
             </p>

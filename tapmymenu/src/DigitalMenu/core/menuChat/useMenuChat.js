@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useOptionalAnalytics } from "../Analytics";
 import { getLocaleCookie } from "../cookieUtils";
 import { sendToAgent, healthCheckAgent, buildAgentPayload, pushFIFO, localeNote } from "../agentClient";
-import { buildIndex, findEntry, matchRefs, parseReply, readIntentTag, guessIntent, nextFilter } from "./menuMatch";
+import { buildIndex, findEntry, matchRefs, parseReply, readIntentTag, guessIntent, nextFilter, tidyReply } from "./menuMatch";
 import { quietScroll } from "./dockScroll";
 
 // State of the docked AI chat: the conversation, the latest answer and the
@@ -84,7 +84,7 @@ export default function useMenuChat({ urlname, itemsByCategory, enabled, dishOpe
         const { content } = await sendToAgent(buildAgentPayload(urlname, outgoing, TEMPERATURE));
         setMessages((prev) => pushFIFO(prev, { type: "assistant", content }));
         const tagged = readIntentTag(content);
-        const { parts, refs } = parseReply(tagged.content);
+        const { parts, refs } = parseReply(tidyReply(tagged.content));
         // Each dish in the answer gets its menu entry (for the price and to open it).
         const shownParts = parts.map((p) => (p.type === "item" ? { ...p, entry: findEntry(index, p.item) } : p));
         const keys = matchRefs(index, refs);
