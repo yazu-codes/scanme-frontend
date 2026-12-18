@@ -2,6 +2,11 @@ import React from "react";
 
 // Shared by the footer and the hamburger drawer: contacts list and the
 // owner's review / social links (menu_owner_review_links).
+//
+// The Wi-Fi field (menu_owner_wifi) doubles as a link: when it holds
+// "<title>:<url>" (e.g. "Бар меню:https://tapmy.menu/sky"), Noir shows a
+// link with that title instead of Wi-Fi details. Anything else is still
+// shown as Wi-Fi, so menus that use the field for Wi-Fi are unchanged.
 
 function PhoneIcon() {
   return (
@@ -30,12 +35,46 @@ function WifiIcon() {
   );
 }
 
+function LinkIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+      <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+// "<title>:<url>" -> { title, href, external }, or null when the field is
+// ordinary Wi-Fi text. The split is at the first ":" that is followed by an
+// address, so the "https:" inside the URL never counts. Accepted addresses:
+// http(s)://..., www...., a path on this site (/sky) or tapmy.menu/... .
+// Other bare names ("Hotel.Guest") stay Wi-Fi text, as they may be a network
+// name, and nothing else (javascript:, mailto:, ...) becomes a link.
+export function parseLinkField(value) {
+  const m = String(value || "").match(/^\s*([^\n]+?)\s*:\s*((?:https?:\/\/|www\.|\/(?!\/)|tapmy\.menu(?:[/?#]|$))\S*)\s*$/i);
+  if (!m) return null;
+  const title = m[1].trim();
+  let href = m[2];
+  if (!title) return null;
+  if (/^www\./i.test(href) || (!/^(https?:)?\/\//i.test(href) && !href.startsWith("/"))) href = `https://${href}`;
+  let url;
+  try {
+    url = new URL(href, window.location.origin);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+  const external = url.origin !== window.location.origin;
+  return { title, href: external ? url.href : `${url.pathname}${url.search}${url.hash}`, external };
+}
+
 export function hasContacts(owner) {
   return Boolean(owner.menu_owner_phone || owner.menu_owner_working_schedule || owner.menu_owner_wifi);
 }
 
 export function Contacts({ owner, strings }) {
   const { menu_owner_phone: phone, menu_owner_working_schedule: schedule, menu_owner_wifi: wifi } = owner;
+  const link = parseLinkField(wifi);
   return (
     <ul className="nr-contacts">
       {phone ? (
@@ -50,7 +89,15 @@ export function Contacts({ owner, strings }) {
           <span className="nr-prewrap">{schedule}</span>
         </li>
       ) : null}
-      {wifi ? (
+      {link ? (
+        <li className="nr-contacts-link">
+          <LinkIcon />
+          <a href={link.href} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+            {link.title}
+            <span aria-hidden="true"> →</span>
+          </a>
+        </li>
+      ) : wifi ? (
         <li>
           <WifiIcon />
           <span>

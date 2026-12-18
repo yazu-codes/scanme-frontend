@@ -1487,6 +1487,21 @@
   color: var(--nr-gold-bright);
 }
 
+/* The Wi-Fi field used as "<title>:<url>": a link to another menu or page. */
+.nr-contacts-link a {
+  color: var(--nr-gold);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nr-contacts-link a:hover,
+.nr-contacts-link a:focus-visible {
+  color: var(--nr-gold-bright);
+  border-bottom-color: currentColor;
+}
+
 .nr-prewrap {
   white-space: pre-line;
 }
