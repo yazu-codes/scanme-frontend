@@ -279,6 +279,32 @@
   color: var(--nr-faint);
 }
 
+/* ---------- Link in place of BG / EN (Wi-Fi field as "<title>:<url>") ---------- */
+.nr-header-link {
+  display: inline-flex;
+  align-items: center;
+  max-width: 46vw;
+  padding: 6px 2px;
+  font-size: 0.64em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--nr-gold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nr-header-link-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nr-header-link:hover,
+.nr-header-link:focus-visible {
+  color: var(--nr-gold-bright);
+}
+
 /* ---------- Pages ---------- */
 .nr-main {
   flex: 1;
