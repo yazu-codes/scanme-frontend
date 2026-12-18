@@ -279,6 +279,32 @@
   color: var(--nr-faint);
 }
 
+/* ---------- Link in place of BG / EN (Wi-Fi field as "<title>:<url>") ---------- */
+.nr-header-link {
+  display: inline-flex;
+  align-items: center;
+  max-width: 46vw;
+  padding: 6px 2px;
+  font-size: 0.64em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--nr-gold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nr-header-link-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nr-header-link:hover,
+.nr-header-link:focus-visible {
+  color: var(--nr-gold-bright);
+}
+
 /* ---------- Pages ---------- */
 .nr-main {
   flex: 1;
@@ -1485,6 +1511,21 @@
 
 .nr-contacts a:hover {
   color: var(--nr-gold-bright);
+}
+
+/* The Wi-Fi field used as "<title>:<url>": a link to another menu or page. */
+.nr-contacts-link a {
+  color: var(--nr-gold);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nr-contacts-link a:hover,
+.nr-contacts-link a:focus-visible {
+  color: var(--nr-gold-bright);
+  border-bottom-color: currentColor;
 }
 
 .nr-prewrap {
