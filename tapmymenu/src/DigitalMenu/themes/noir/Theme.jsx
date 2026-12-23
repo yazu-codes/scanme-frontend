@@ -40,10 +40,16 @@ import { getLocaleCookie } from "../../core/cookieUtils";
 //
 // Every prop comes straight from core/useDigitalMenu — purely
 // presentational, like every other theme.
-export default function NoirTheme({ urlname, status, owner, config, categories, itemsByCategory }) {
+export default function NoirTheme({ urlname, status, owner: apiOwner, config, categories, itemsByCategory }) {
   const track = useAnalytics();
   const locale = useMemo(() => getLocaleCookie(), []);
   const strings = getStrings(locale);
+  // In English, the owner's own slogan (menu_owner_slogan_en) beats the
+  // machine translation when it is filled in (see also utils.js for dishes).
+  const owner = useMemo(() => {
+    const own = locale === "en" && typeof apiOwner.menu_owner_slogan_en === "string" ? apiOwner.menu_owner_slogan_en.trim() : "";
+    return own ? { ...apiOwner, menu_owner_slogan: own } : apiOwner;
+  }, [apiOwner, locale]);
 
   const rootRef = useRef(null);
   const [drawerOpen, setDrawerOpen] = useState(false);

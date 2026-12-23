@@ -111,17 +111,34 @@ function indexOriginals(originalItems) {
 const sameText = (a, b) =>
   String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
 
-// Final display shape of one item. Adds, when the menu is translated:
+// The owner's own English text (name_en / description_en, typed in the
+// control panel) beats the machine translation whenever it is filled in.
+// The translated item carries them, and so does its original (same dish,
+// paired by pairKey), so either is fine; empty means "not written yet" and
+// the machine translation stays.
+const ownEnglish = (item, original, field) => {
+  const own = typeof item[field] === "string" ? item[field].trim() : "";
+  if (own) return own;
+  const fromOriginal = original && typeof original[field] === "string" ? original[field].trim() : "";
+  return fromOriginal || null;
+};
+
+// Final display shape of one item. In English, name / description come from
+// name_en / description_en when the owner filled them in. Adds, when the menu
+// is translated:
 //   original_name / original_description  the dish in the original
 //                                         language (omitted when identical,
 //                                         e.g. "Beefeater")
 // and restores picture_url from the original when the translation lost it.
-function localizeItem(item, fixGlued, originals) {
-  const name = fixGlued ? stripBilingualPrefix(item.name) : item.name;
-  const description = fixGlued ? stripBilingualPrefix(item.description) : item.description;
+function localizeItem(item, fixGlued, originals, locale) {
   const original = originals ? originals.get(pairKey(item)) : null;
+  const english = locale === "en";
+  const ownName = english ? ownEnglish(item, original, "name_en") : null;
+  const ownDescription = english ? ownEnglish(item, original, "description_en") : null;
+  const name = ownName || (fixGlued ? stripBilingualPrefix(item.name) : item.name);
+  const description = ownDescription || (fixGlued ? stripBilingualPrefix(item.description) : item.description);
 
-  if (!original && !fixGlued) return item;
+  if (!original && !fixGlued && !ownName && !ownDescription) return item;
   const out = { ...item, name, description };
   if (original) {
     if (original.name && !sameText(original.name, name)) out.original_name = original.name;
@@ -292,7 +309,7 @@ export function buildCategoryTree(categoryOrder, categories, itemsByCategory, lo
   const order = categories && categories.length ? categories : Object.keys(itemsByCategory);
   for (const category of order) {
     const items = (itemsByCategory[category] || []).map((i) => {
-      const out = localizeItem(i, fixGlued, originals);
+      const out = localizeItem(i, fixGlued, originals, locale);
       const original = originals ? originals.get(pairKey(i)) : null;
       if (original && original.category) out._original_category = original.category;
       return out;
