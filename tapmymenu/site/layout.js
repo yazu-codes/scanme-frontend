@@ -19,6 +19,12 @@ const COMPANY = {
   eik: process.env.COMPANY_EIK || "",
 };
 
+// Social profiles: shown in every footer and listed as sameAs in the structured data.
+const SOCIAL = [
+  { name: "Instagram", handle: "@tapmy.menu", url: "https://www.instagram.com/tapmy.menu/" },
+  { name: "TikTok", handle: "@tapmymenu.bg", url: "https://www.tiktok.com/@tapmymenu.bg" },
+];
+
 const LOCALES = { bg: "bg_BG", en: "en_GB", sq: "sq_AL", el: "el_GR" };
 
 const T = {
@@ -331,6 +337,7 @@ function renderPage(shared, o) {
       telephone: "+359878780915",
       email: "office@tapmy.menu",
       areaServed: { "@type": "Country", name: "Bulgaria" },
+      sameAs: SOCIAL.map((x) => x.url),
     },
   ];
   if (o.crumbs) graph.push(breadcrumbLd(o.crumbs));
@@ -431,6 +438,7 @@ function renderPage(shared, o) {
     `<div><span>${esc(t.phone)}</span><a href="tel:+359878780915">+359 878 780 915</a></div>` +
     `<div><span>Viber</span><a href="viber://chat?number=%2B359878780915">${esc(t.message)}</a></div>` +
     '<div><span>Email</span><a href="mailto:office@tapmy.menu">office@tapmy.menu</a></div>' +
+    SOCIAL.map((x) => `<div><span>${x.name}</span><a href="${x.url}" target="_blank" rel="noopener">${esc(x.handle)}</a></div>`).join("") +
     "</div></div>" +
     '<div class="tmm-foot-links">' +
     `<div><h3>${esc(t.products)}</h3><ul>${t.productLinks.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></div>` +
@@ -452,4 +460,4 @@ function renderPage(shared, o) {
   );
 }
 
-module.exports = { renderPage, SITE, T, COMPANY };
+module.exports = { renderPage, SITE, T, COMPANY, SOCIAL };
