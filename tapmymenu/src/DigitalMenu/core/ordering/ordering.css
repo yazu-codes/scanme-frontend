@@ -424,6 +424,42 @@
   text-align: left;
 }
 
+/* --- steps of an order --- */
+.tmm-order-sheet .tmm-order-steps {
+  display: flex;
+  gap: 0.35rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tmm-order-steps li {
+  flex: 1 1 auto; /* as wide as its words need, never broken mid-word */
+  padding-top: 0.4rem;
+  border-top: 4px solid var(--tmm-dock-line, rgba(0, 0, 0, 0.16));
+  font-size: 0.68rem;
+  line-height: 1.25;
+  color: var(--tmm-dock-muted, #6b6b6b);
+}
+
+/* Not enough room for five names: only the current step keeps its own. */
+@media (max-width: 389px) {
+  .tmm-order-steps li:not(.is-current) {
+    flex-basis: 0;
+    font-size: 0;
+  }
+}
+
+.tmm-order-steps .is-done,
+.tmm-order-steps .is-current {
+  border-top-color: var(--tmm-dock-fg, #1a1a1a);
+}
+
+.tmm-order-steps .is-current {
+  font-weight: 700;
+  color: inherit;
+}
+
 /* --- tracking link and the order's own page --- */
 .tmm-order-link-box {
   margin-bottom: 1.25rem;

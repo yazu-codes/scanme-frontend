@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import "./ordering.css";
 import { getLocaleCookie } from "../cookieUtils";
 import { ORDERING_API_BASE } from "./orderingClient";
+import { statusKey } from "./orderSteps";
 import OrderStatus, { Total } from "./OrderStatus";
 import STRINGS from "./strings";
 import useOrderStatus from "./useOrderStatus";
@@ -12,7 +13,7 @@ export default function OrderPage({ id }) {
   const strings = STRINGS[getLocaleCookie() === "bg" ? "bg" : "en"];
   const { order, problem } = useOrderStatus(ORDERING_API_BASE ? id : null);
   const text = strings.tracking;
-  const title = order ? `${strings.status[order.status][0]} – ${order.menu_name}` : text.label;
+  const title = order ? `${strings.status[statusKey(order)][0]} – ${order.menu_name}` : text.label;
 
   useEffect(() => {
     document.title = title;

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Check, Copy, Share2 } from "lucide-react";
 import { formatCents } from "./cart";
+import { orderSteps, statusKey } from "./orderSteps";
 
 export function Total({ strings, cents }) {
   return (
@@ -14,12 +15,22 @@ export function Total({ strings, cents }) {
 // What happened to an order, the way to find it again, and what's in it. Used
 // in the order sheet and on the order's own page.
 export default function OrderStatus({ strings, order }) {
-  const [title, text] = strings.status[order.status];
+  const [title, text] = strings.status[statusKey(order)];
+  const steps = orderSteps(order);
   return (
     <>
       <div className="tmm-order-status" role="status">
         <h3>{title}</h3>
         <p>{text}</p>
+        {steps.length > 0 ? (
+          <ol className="tmm-order-steps" aria-label={strings.steps}>
+            {steps.map(({ key, state }) => (
+              <li key={key} className={`is-${state}`} aria-current={state === "current" ? "step" : undefined}>
+                {key === "pending" ? strings.sent : strings.short[key]}
+              </li>
+            ))}
+          </ol>
+        ) : null}
         {order.owner_note ? (
           <p className="tmm-order-reply">
             <span>{strings.reply}</span>

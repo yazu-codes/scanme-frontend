@@ -8,6 +8,7 @@ import useThemeLook from "../hooks/useThemeLook";
 import { formatCents, matchesSearch, toCents } from "./cart";
 import DeliveryMap from "./DeliveryMap";
 import { choosePlace, deliveryFields, EMPTY_DELIVERY, foundAddress, movePoint, typeAddress } from "./deliveryPoint";
+import { statusKey } from "./orderSteps";
 import OrderStatus, { Total } from "./OrderStatus";
 import STRINGS from "./strings";
 import useOrdering from "./useOrdering";
@@ -40,7 +41,7 @@ export default function OrderWidget({ urlname, orderTypes, categories, itemsByCa
       >
         <ShoppingBag size={19} aria-hidden="true" />
         <span aria-live="polite">
-          {order ? strings.short[order.status] : count ? `${strings.order} (${count}) ${formatCents(total)}` : strings.order}
+          {order ? strings.short[statusKey(order)] : count ? `${strings.order} (${count}) ${formatCents(total)}` : strings.order}
         </span>
       </button>
       {open
