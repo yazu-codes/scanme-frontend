@@ -1,0 +1,373 @@
+/* Ordering (core/ordering/OrderWidget.jsx), shared by every theme. Colours and
+   typeface come from the theme through the --tmm-dock-* variables that
+   useThemeLook reads, the same ones the docked chat uses. */
+
+.tmm-order-btn {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tmm-dock-h, env(safe-area-inset-bottom, 0px)) + 1.4rem);
+  transform: translateX(-50%);
+  z-index: 44; /* just under the docked chat (45), over the round buttons (40) */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  /* Stays between the scroll-to-top button and the language / QR buttons. */
+  max-width: calc(100vw - 10.5rem);
+  min-height: 3rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--tmm-dock-bg, #fdfcf9);
+  border-radius: 999px;
+  background: var(--tmm-dock-fg, #1a1a1a);
+  color: var(--tmm-dock-bg, #fdfcf9);
+  font-family: var(--tmm-dock-font, inherit);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: opacity 0.2s ease, visibility 0s linear 0s;
+}
+
+.tmm-order-btn svg {
+  flex: 0 0 auto;
+}
+
+.tmm-order-btn.is-covered {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.tmm-order-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 600; /* over every theme's own panels (500) */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.tmm-order-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  height: 92vh;
+  height: 92dvh;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  background: var(--tmm-dock-bg, #fdfcf9);
+  color: var(--tmm-dock-fg, #1a1a1a);
+  font-family: var(--tmm-dock-font, inherit);
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: left;
+  outline: none;
+}
+
+@media (min-width: 640px) {
+  .tmm-order-overlay {
+    align-items: center;
+  }
+  .tmm-order-sheet {
+    height: min(92vh, 760px);
+    border-radius: 18px;
+  }
+}
+
+.tmm-order-sheet,
+.tmm-order-sheet * {
+  box-sizing: border-box;
+}
+
+.tmm-order-sheet ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tmm-order-sheet h2,
+.tmm-order-sheet h3 {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 700;
+  color: inherit;
+}
+
+.tmm-order-sheet h2 {
+  font-size: 1.2rem;
+}
+
+.tmm-order-sheet button,
+.tmm-order-sheet input {
+  font: inherit;
+  color: inherit;
+}
+
+.tmm-order-sheet button {
+  cursor: pointer;
+}
+
+.tmm-order-sheet button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.tmm-order-btn:focus-visible,
+.tmm-order-sheet button:focus-visible,
+.tmm-order-sheet input:focus-visible {
+  outline: 2px solid var(--tmm-dock-fg, #1a1a1a);
+  outline-offset: 2px;
+}
+
+.tmm-order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.25rem;
+  border-bottom: 1px solid var(--tmm-dock-line, rgba(0, 0, 0, 0.12));
+}
+
+.tmm-order-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--tmm-dock-line, rgba(0, 0, 0, 0.16));
+  border-radius: 50%;
+  background: transparent;
+}
+
+.tmm-order-error {
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  background: #b91c1c;
+  color: #fff;
+}
+
+.tmm-order-search {
+  padding: 0.8rem 1.25rem 0;
+}
+
+.tmm-order-search input,
+.tmm-order-field input {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--tmm-dock-muted, rgba(0, 0, 0, 0.5));
+  border-radius: 10px;
+  background: var(--tmm-dock-field, #fff);
+  font-size: 16px; /* smaller makes iPhones zoom in */
+}
+
+.tmm-order-sheet input::placeholder {
+  color: var(--tmm-dock-muted, #6b6b6b);
+  opacity: 1;
+}
+
+.tmm-order-form {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tmm-order-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem 1.25rem;
+}
+
+.tmm-order-body section + section {
+  margin-top: 1.5rem;
+}
+
+.tmm-order-body section h3 {
+  font-size: 1.05rem;
+}
+
+.tmm-order-dish {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--tmm-dock-line, rgba(0, 0, 0, 0.12));
+}
+
+.tmm-order-dish-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+
+.tmm-order-dish-text small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.85rem;
+  color: var(--tmm-dock-muted, #6b6b6b);
+}
+
+.tmm-order-price {
+  flex: 0 0 auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tmm-order-stepper {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.tmm-order-stepper > span {
+  min-width: 1.7rem;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tmm-order-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  overflow-wrap: anywhere;
+}
+
+.tmm-order-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  border: none;
+}
+
+.tmm-order-types legend,
+.tmm-order-field span {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.tmm-order-types label {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--tmm-dock-muted, rgba(0, 0, 0, 0.5));
+  border-radius: 10px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tmm-order-types label.is-on {
+  background: var(--tmm-dock-fg, #1a1a1a);
+  color: var(--tmm-dock-bg, #fdfcf9);
+}
+
+.tmm-order-types label:focus-within {
+  outline: 2px solid var(--tmm-dock-fg, #1a1a1a);
+  outline-offset: 2px;
+}
+
+.tmm-order-types input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tmm-order-field {
+  display: block;
+  margin-top: 1rem;
+}
+
+.tmm-order-field span {
+  display: block;
+}
+
+.tmm-order-muted {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--tmm-dock-muted, #6b6b6b);
+}
+
+.tmm-order-foot {
+  padding: 0.8rem 1.25rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--tmm-dock-line, rgba(0, 0, 0, 0.12));
+}
+
+.tmm-order-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tmm-order-sheet .tmm-order-main {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.6rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--tmm-dock-fg, #1a1a1a);
+  color: var(--tmm-dock-bg, #fdfcf9);
+  font-weight: 600;
+}
+
+.tmm-order-link {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.2rem;
+  border: none;
+  background: none;
+  text-decoration: underline;
+}
+
+.tmm-order-status {
+  margin-bottom: 1.25rem;
+  padding: 1.1rem;
+  border: 1px solid var(--tmm-dock-line, rgba(0, 0, 0, 0.16));
+  border-radius: 14px;
+}
+
+.tmm-order-status h3 {
+  font-size: 1.3rem;
+}
+
+.tmm-order-status p {
+  margin: 0.35rem 0 0;
+}
+
+.tmm-order-status .tmm-order-reply {
+  margin-top: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.tmm-order-reply span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--tmm-dock-muted, #6b6b6b);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tmm-order-btn,
+  .tmm-order-btn.is-covered {
+    transition: none;
+  }
+}

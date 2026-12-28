@@ -4,6 +4,12 @@ import themes from "./themes";
 import { ChatModeProvider, DishOpenerProvider, chatModeFor } from "./core/menuChat/ChatMode";
 import useMenuChat from "./core/menuChat/useMenuChat";
 import DockedChat from "./core/menuChat/DockedChat";
+import OrderWidget from "./core/ordering/OrderWidget";
+import { ORDERING_API_BASE } from "./core/ordering/orderingClient";
+
+// "?preview=1" shows the menu inside another page (see App.js): no real orders.
+const canOrder = () =>
+  Boolean(ORDERING_API_BASE) && new URLSearchParams(window.location.search).get("preview") !== "1";
 
 // urlname -> which menu to fetch (core concern)
 // code -> menu code to use for QR
@@ -57,6 +63,16 @@ export default function DigitalMenu({ urlname, theme = "luxury" }) {
       <DishOpenerProvider value={dishOpener}>
         <Theme {...menuData} />
         {chat.available && menuData.status === "ready" ? <DockedChat chat={chat} /> : null}
+        {menuData.status === "ready" && menuData.menu?.order_types?.length && canOrder() ? (
+          <OrderWidget
+            key={menuData.urlname}
+            urlname={menuData.urlname}
+            orderTypes={menuData.menu.order_types}
+            categories={menuData.categories}
+            itemsByCategory={menuData.itemsByCategory}
+            categoryOrder={menuData.config.category_order}
+          />
+        ) : null}
       </DishOpenerProvider>
     </ChatModeProvider>
   );

@@ -59,3 +59,15 @@ You should never need to touch `core/` to build a new theme. If a theme needs
 a new piece of *derived data* (not styling), that logic belongs in `core/`
 so every theme benefits from it — themes should only ever consume core, not
 duplicate its logic.
+
+## Ordering
+
+`core/ordering/` adds an order button and sheet next to any theme, like the
+docked chat. Themes don't need to know about it. It shows up only when both are
+true:
+
+- `REACT_APP_ORDERING_API_BASE` is set at build time to the address of
+  `scanme-ordering`
+- the menu's `order_types` (set by an admin in the dashboard) isn't empty
+
+The cart and the latest order live on the guest's phone, per menu.

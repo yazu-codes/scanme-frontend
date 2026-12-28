@@ -3,6 +3,7 @@ import "./dockedChat.css";
 import { getLocaleCookie } from "../cookieUtils";
 import { formatPrice } from "../utils";
 import { isGuestScroll } from "./dockScroll";
+import useThemeLook from "../hooks/useThemeLook";
 
 // The docked AI chat: always at the bottom of the screen, under any theme.
 // It shows the starter questions, the latest answer (clamped to 3 lines, with
@@ -49,34 +50,6 @@ const STRINGS = {
   },
 };
 
-// "rgb(12, 34, 56)" / "rgba(...)" -> [r, g, b, a] or null.
-function parseRgb(css) {
-  const m = String(css || "").match(/rgba?\(([^)]+)\)/);
-  if (!m) return null;
-  const [r, g, b, a = 1] = m[1].split(",").map((x) => parseFloat(x));
-  return [r, g, b, a];
-}
-
-// Reads the theme's page colour and typeface into CSS variables for the bar.
-function readThemeLook() {
-  const body = parseRgb(getComputedStyle(document.body).backgroundColor);
-  const html = parseRgb(getComputedStyle(document.documentElement).backgroundColor);
-  const bg = body && body[3] > 0 ? body : html && html[3] > 0 ? html : [253, 252, 249, 1];
-  const [r, g, b] = bg;
-  const dark = (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.5;
-  const fg = dark ? "245, 241, 234" : "26, 26, 26";
-  const main = document.querySelector("main") || document.body;
-  return {
-    "--tmm-dock-bg": `rgb(${r}, ${g}, ${b})`,
-    "--tmm-dock-fg": `rgb(${fg})`,
-    "--tmm-dock-muted": `rgba(${fg}, 0.62)`,
-    "--tmm-dock-line": `rgba(${fg}, 0.16)`,
-    "--tmm-dock-field": dark ? "rgba(255, 255, 255, 0.07)" : "#ffffff",
-    "--tmm-dock-send-fg": `rgb(${r}, ${g}, ${b})`,
-    "--tmm-dock-font": getComputedStyle(main).fontFamily || "inherit",
-  };
-}
-
 export default function DockedChat({ chat }) {
   const strings = STRINGS[getLocaleCookie() === "bg" ? "bg" : "en"];
   const { reply, sending, error, suggested, step, ask, pick, goTo, clear } = chat;
@@ -85,11 +58,7 @@ export default function DockedChat({ chat }) {
   const [text, setText] = useState("");
   const [expanded, setExpanded] = useState(false);
   const [clamped, setClamped] = useState(false);
-  const [look, setLook] = useState(null);
-  // A theme's dish card or drawer, or the language / QR sheet, is open:
-  // the bar steps out of the way. Themes lock page scrolling while a card is
-  // open (usePanelScrollLock); the sheets set html.tmm-sheet-open.
-  const [covered, setCovered] = useState(false);
+  const { look, covered } = useThemeLook();
   const barRef = useRef(null);
   const replyRef = useRef(null);
   const topRef = useRef(null);
@@ -97,27 +66,6 @@ export default function DockedChat({ chat }) {
   // then (see the height effect), so the page and the buttons never move.
   const holdRef = useRef(false);
   const applyRef = useRef(() => {});
-
-  // Follow the theme's look, including when it sets the page colour after us.
-  useEffect(() => {
-    const update = () => {
-      setLook(readThemeLook());
-      setCovered(
-        document.body.style.overflowY === "hidden" ||
-          document.body.style.overflow === "hidden" ||
-          document.documentElement.classList.contains("tmm-sheet-open")
-      );
-    };
-    update();
-    const mo = new MutationObserver(update);
-    mo.observe(document.body, { attributes: true, attributeFilter: ["style", "class"] });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
-    const t = setTimeout(update, 400);
-    return () => {
-      mo.disconnect();
-      clearTimeout(t);
-    };
-  }, []);
 
   // A new answer starts collapsed, and brings the full bar back.
   useEffect(() => {
