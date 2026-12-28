@@ -1,0 +1,49 @@
+// Talks to the scanme-ordering service (REACT_APP_ORDERING_API_BASE, a host or
+// a full address). Without it, menus simply have no order button.
+
+const RAW = String(process.env.REACT_APP_ORDERING_API_BASE || "").trim().replace(/\/+$/, "");
+export const ORDERING_API_BASE = RAW && !/^https?:\/\//.test(RAW) ? `https://${RAW}` : RAW;
+
+// code: see scanme-ordering's README; "network" when there was no usable answer.
+export class OrderingError extends Error {
+  constructor(code, details) {
+    super(code);
+    this.code = code;
+    this.details = details || {};
+  }
+}
+
+async function request(path, options) {
+  let res;
+  let body;
+  try {
+    res = await fetch(`${ORDERING_API_BASE}${path}`, options);
+    body = await res.json();
+  } catch {
+    throw new OrderingError("network");
+  }
+  if (!res.ok) throw new OrderingError(body.code || "network", body.details);
+  return body;
+}
+
+export function placeOrder(order) {
+  return request("/orders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(order),
+  });
+}
+
+export function getOrder(id) {
+  return request(`/orders/${encodeURIComponent(id)}`);
+}
+
+export function newRequestId() {
+  // crypto.randomUUID only exists on https pages.
+  if (window.crypto.randomUUID) return window.crypto.randomUUID();
+  const b = window.crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const hex = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+  return hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+}
