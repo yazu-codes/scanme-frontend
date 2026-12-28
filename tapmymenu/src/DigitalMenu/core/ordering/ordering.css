@@ -88,6 +88,7 @@
   padding: 0;
 }
 
+.tmm-order-sheet h1,
 .tmm-order-sheet h2,
 .tmm-order-sheet h3 {
   margin: 0;
@@ -96,6 +97,7 @@
   color: inherit;
 }
 
+.tmm-order-sheet h1,
 .tmm-order-sheet h2 {
   font-size: 1.2rem;
 }
@@ -363,6 +365,117 @@
   display: block;
   font-size: 0.85rem;
   color: var(--tmm-dock-muted, #6b6b6b);
+}
+
+/* --- delivery map --- */
+.tmm-order-map-block {
+  margin-top: 0.6rem;
+}
+
+.tmm-order-map-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tmm-order-map-tools button {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--tmm-dock-muted, rgba(0, 0, 0, 0.5));
+  border-radius: 10px;
+  background: transparent;
+  font-size: 0.92rem;
+}
+
+.tmm-order-map-block .tmm-order-muted {
+  margin-top: 0.6rem;
+}
+
+.tmm-order-map {
+  height: 240px;
+  margin-top: 0.7rem;
+  border: 1px solid var(--tmm-dock-line, rgba(0, 0, 0, 0.16));
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate; /* Leaflet's own z-indexes stay inside */
+}
+
+/* The map's own links and buttons keep their light colours on dark themes. */
+.tmm-order-map a {
+  color: #1a4f8b;
+}
+
+.tmm-order-places {
+  margin-top: 0.6rem !important;
+}
+
+.tmm-order-places button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
+  border: none;
+  border-bottom: 1px solid var(--tmm-dock-line, rgba(0, 0, 0, 0.12));
+  background: none;
+  text-align: left;
+}
+
+/* --- tracking link and the order's own page --- */
+.tmm-order-link-box {
+  margin-bottom: 1.25rem;
+}
+
+.tmm-order-link-box p {
+  margin: 0 0 0.5rem;
+  font-size: 0.92rem;
+}
+
+.tmm-order-link-box input {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--tmm-dock-line, rgba(0, 0, 0, 0.16));
+  border-radius: 10px;
+  background: var(--tmm-dock-field, #fff);
+  text-overflow: ellipsis;
+}
+
+.tmm-order-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #efece5;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.tmm-order-page .tmm-order-sheet {
+  height: auto;
+  min-height: 60vh;
+  border-radius: 0;
+  font-family: inherit;
+}
+
+@media (min-width: 640px) {
+  .tmm-order-page {
+    padding: 2rem 1rem;
+  }
+  .tmm-order-page .tmm-order-sheet {
+    border-radius: 18px;
+  }
+}
+
+.tmm-order-page a.tmm-order-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

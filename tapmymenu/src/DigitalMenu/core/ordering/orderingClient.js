@@ -26,16 +26,30 @@ async function request(path, options) {
   return body;
 }
 
-export function placeOrder(order) {
-  return request("/orders", {
+function post(path, body) {
+  return request(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(order),
+    body: JSON.stringify(body),
   });
+}
+
+export function placeOrder(order) {
+  return post("/orders", order);
 }
 
 export function getOrder(id) {
   return request(`/orders/${encodeURIComponent(id)}`);
+}
+
+// { lat, lng } -> { address, lat, lng }, or null where there is no address.
+export async function reverseGeocode(point) {
+  return (await post("/geocode/reverse", point)).place;
+}
+
+// near: { lat, lng } to look there first, or null.
+export async function searchAddress(query, near) {
+  return (await post("/geocode/search", { query, ...near })).places;
 }
 
 export function newRequestId() {

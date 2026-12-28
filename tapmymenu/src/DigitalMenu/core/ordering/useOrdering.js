@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cartLines, orderableGroups, sumLines } from "./cart";
-import { getOrder, newRequestId, placeOrder } from "./orderingClient";
+import { newRequestId, placeOrder } from "./orderingClient";
+import useOrderStatus from "./useOrderStatus";
 
 const MAX_QUANTITY = 50; // the service's limit
 const KEEP_ORDER_MS = 12 * 60 * 60 * 1000;
-const POLL_PENDING_MS = 8000;
-const POLL_DECIDED_MS = 30000;
 
 // Storage can be unavailable (private mode, blocked): then things last until
 // the page is closed.
@@ -41,7 +40,7 @@ export default function useOrdering({ urlname, categories, itemsByCategory, cate
   // The total the service answered with when it differs from the menu on screen.
   const [newTotal, setNewTotal] = useState(null);
   const [orderId, setOrderId] = useState(() => readActiveOrder(orderKey));
-  const [order, setOrder] = useState(null);
+  const { order, setOrder, problem } = useOrderStatus(orderId);
   const sending = useRef(false);
 
   useEffect(() => write("localStorage", cartKey, quantities), [cartKey, quantities]);
@@ -65,37 +64,13 @@ export default function useOrdering({ urlname, categories, itemsByCategory, cate
     });
   }, []);
 
-  // Follow the order until the guest closes it.
+  // The order is gone from the service: forget it.
   useEffect(() => {
-    if (!orderId) return undefined;
-    let stopped = false;
-    let timer = null;
-    async function poll() {
-      let wait = POLL_PENDING_MS;
-      try {
-        const latest = await getOrder(orderId);
-        if (stopped) return;
-        setOrder(latest);
-        if (latest.status === "rejected" || latest.status === "cancelled") return;
-        if (latest.status !== "pending") wait = POLL_DECIDED_MS;
-      } catch (err) {
-        if (stopped) return;
-        if (err.code === "order_not_found") {
-          write("localStorage", orderKey, null);
-          setOrderId(null);
-          setOrder(null);
-          return;
-        }
-        // Otherwise a hiccup: ask again.
-      }
-      timer = setTimeout(poll, wait);
-    }
-    poll();
-    return () => {
-      stopped = true;
-      clearTimeout(timer);
-    };
-  }, [orderId, orderKey]);
+    if (problem !== "order_not_found") return;
+    write("localStorage", orderKey, null);
+    setOrderId(null);
+    setOrder(null);
+  }, [problem, orderKey, setOrder]);
 
   // Throws an OrderingError when the order wasn't accepted.
   async function submit(type, customer) {
@@ -142,7 +117,7 @@ export default function useOrdering({ urlname, categories, itemsByCategory, cate
     write("localStorage", orderKey, null);
     setOrderId(null);
     setOrder(null);
-  }, [orderKey]);
+  }, [orderKey, setOrder]);
 
   return { groups, lines, quantities, count, total, change, submit, order, closeOrder };
 }

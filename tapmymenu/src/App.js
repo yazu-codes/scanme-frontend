@@ -9,6 +9,7 @@ import {
 } from "react-router-dom";
 import DigitalMenu from "./DigitalMenu/";
 import ReviewsPage from "./ReviewsPage";
+import OrderPage from "./DigitalMenu/core/ordering/OrderPage";
 // import LandingPage from "./LandingPage.world";
 import { AnalyticsProvider, useAnalytics } from "./DigitalMenu/core/Analytics";
 
@@ -20,6 +21,12 @@ const ANALYTICS_CLIENT_ID = "00000000-0000-4000-8000-000000000001";
  * every QR scan would count as two views.
  */
 const REDIRECT_ONLY = [/^\/qr\//, /^\/c\//];
+
+/**
+ * An order's address is what lets a guest see their order, so it must not be
+ * sent to analytics.
+ */
+const PRIVATE = [/^\/order\//];
 
 /**
  * Where a direct visit came from. Captured once, when the page first loads:
@@ -129,6 +136,11 @@ function CodeRoute({ review }) {
   return <DigitalMenu code={code} urlname={urlname} theme="luxury" />;
 }
 
+function OrderRoute() {
+  const { id } = useParams();
+  return <OrderPage key={id} id={id} />;
+}
+
 function ReviewRoute() {
   const { urlname } = useParams();
   return <ReviewsPage urlname={urlname} />;
@@ -140,7 +152,7 @@ function ReviewRoute() {
  */
 function TrackedRoutes() {
   const { pathname, search } = useLocation();
-  const skipView = REDIRECT_ONLY.some((re) => re.test(pathname));
+  const skipView = [...REDIRECT_ONLY, ...PRIVATE].some((re) => re.test(pathname));
   // "?preview=1": the menu is shown as a hover preview on tapmy.menu/clients.
   // Those aren't guest visits, so nothing is recorded in the client's analytics.
   const isPreview = new URLSearchParams(search).get("preview") === "1";
@@ -157,6 +169,7 @@ function TrackedRoutes() {
         <Route path="/qr/:urlname" element={<QrRoute />} />
         <Route path="/c/:code" element={<CodeRoute />} />
         <Route path="/c/:code/r" element={<CodeRoute review={true} />} />
+        <Route path="/order/:id" element={<OrderRoute />} />
         <Route path="/:urlname" element={<MenuRoute />} />
         <Route path="/:urlname/reviews" element={<ReviewRoute />} />
       </Routes>

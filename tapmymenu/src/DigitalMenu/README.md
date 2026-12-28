@@ -70,4 +70,11 @@ true:
   `scanme-ordering`
 - the menu's `order_types` (set by an admin in the dashboard) isn't empty
 
-The cart and the latest order live on the guest's phone, per menu.
+The cart and the latest order live on the guest's phone, per menu. Every order
+also has its own page, `/order/<id>` (`core/ordering/OrderPage.jsx`), which the
+guest can save or share. Its address is private: keep it out of analytics.
+
+For deliveries, `core/ordering/DeliveryMap.jsx` asks for the guest's location and
+shows a map. Addresses are looked up through `scanme-ordering`. The map pictures
+come from OpenStreetMap; set `REACT_APP_MAP_TILES_URL` (`https://.../{z}/{x}/{y}.png`)
+to use another provider, for example when traffic grows.

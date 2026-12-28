@@ -14,7 +14,7 @@
  *   /<menu>           client menu: title, description, canonical, Restaurant + Menu
  *                     structured data and the whole menu as plain HTML, fetched from
  *                     the menu API. React then loads and shows the themed menu as before.
- *   /qr/*, /c/*, /<menu>/reviews and unknown menus: the React app with noindex
+ *   /qr/*, /c/*, /order/*, /<menu>/reviews and unknown menus: the React app with noindex
  *   /sitemap.xml      landing pages + every client menu from the API's /yumm list
  *   /llms.txt         public/llms.txt + the list of client menus
  *   everything else   static files from build/
@@ -629,8 +629,8 @@ async function handle(req, res) {
     }
   }
 
-  // /qr/<menu>, /c/<code>, /c/<code>/r, /<menu>/reviews and anything else: the React app, not indexed.
-  const known = /^\/(qr|c)\//.test(p) || (parts.length === 2 && parts[1] === "reviews");
+  // /qr/<menu>, /c/<code>, /c/<code>/r, /order/<id>, /<menu>/reviews and anything else: the React app, not indexed.
+  const known = /^\/(qr|c|order)\//.test(p) || (parts.length === 2 && parts[1] === "reviews");
   return sendHtml(req, res, NOINDEX(), known ? 200 : 404, "public, max-age=60");
 }
 

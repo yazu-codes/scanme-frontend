@@ -6,6 +6,9 @@ import { getLocaleCookie } from "../cookieUtils";
 import useBackToClose from "../hooks/useBackToClose";
 import useThemeLook from "../hooks/useThemeLook";
 import { formatCents, matchesSearch, toCents } from "./cart";
+import DeliveryMap from "./DeliveryMap";
+import { choosePlace, deliveryFields, EMPTY_DELIVERY, foundAddress, movePoint, typeAddress } from "./deliveryPoint";
+import OrderStatus, { Total } from "./OrderStatus";
 import STRINGS from "./strings";
 import useOrdering from "./useOrdering";
 
@@ -168,15 +171,6 @@ function OrderSheet({ look, strings, orderTypes, ordering, onClose, returnFocus 
   );
 }
 
-function Total({ strings, cents }) {
-  return (
-    <p className="tmm-order-total">
-      <span>{strings.total}</span>
-      <strong>{formatCents(cents)}</strong>
-    </p>
-  );
-}
-
 function Dishes({ strings, ordering, onNext }) {
   const { groups, quantities, change, count, total } = ordering;
   const [query, setQuery] = useState("");
@@ -250,11 +244,15 @@ function Dishes({ strings, ordering, onNext }) {
   );
 }
 
-const EMPTY = { name: "", phone: "", table: "", room: "", address: "", note: "" };
+const EMPTY = { name: "", phone: "", table: "", room: "", note: "" };
 
 function Details({ strings, orderTypes, lines, total, onBack, onSubmit }) {
   const [type, setType] = useState(orderTypes[0]);
   const [customer, setCustomer] = useState(EMPTY);
+  const [place, setPlace] = useState(EMPTY_DELIVERY);
+  const onMove = useCallback((point, chosen) => setPlace((p) => movePoint(p, point, chosen)), []);
+  const onFound = useCallback((point, address) => setPlace((p) => foundAddress(p, point, address)), []);
+  const onChoose = useCallback((found) => setPlace((p) => choosePlace(p, found)), []);
   const [sending, setSending] = useState(false);
   const alive = useRef(true);
   useEffect(() => {
@@ -272,11 +270,12 @@ function Details({ strings, orderTypes, lines, total, onBack, onSubmit }) {
         {name !== "note" && !props.required ? ` (${strings.optional})` : ""}
       </span>
       <input
-        value={customer[name]}
+        value={name === "address" ? place.address : customer[name]}
         onChange={(e) => {
           // Read now: the updater can run after the event is over.
           const { value } = e.target;
-          setCustomer((c) => ({ ...c, [name]: value }));
+          if (name === "address") setPlace((p) => typeAddress(p, value));
+          else setCustomer((c) => ({ ...c, [name]: value }));
         }}
         {...props}
       />
@@ -287,7 +286,7 @@ function Details({ strings, orderTypes, lines, total, onBack, onSubmit }) {
     e.preventDefault();
     if (sending) return;
     setSending(true);
-    await onSubmit(type, customer);
+    await onSubmit(type, delivery ? { ...customer, ...deliveryFields(place) } : customer);
     if (alive.current) setSending(false);
   }
 
@@ -319,7 +318,20 @@ function Details({ strings, orderTypes, lines, total, onBack, onSubmit }) {
 
         {type === "table" ? field("table", { required: true, maxLength: 30 }) : null}
         {type === "room" ? field("room", { required: true, maxLength: 30 }) : null}
-        {delivery ? field("address", { required: true, maxLength: 300, autoComplete: "street-address" }) : null}
+        {delivery ? (
+          <>
+            {field("address", { required: true, maxLength: 300, autoComplete: "street-address" })}
+            <DeliveryMap
+              strings={strings}
+              address={place.address}
+              point={place.point}
+              stale={place.stale}
+              onMove={onMove}
+              onFound={onFound}
+              onChoose={onChoose}
+            />
+          </>
+        ) : null}
         {field("name", { required: delivery, maxLength: 100, autoComplete: "name" })}
         {field("phone", {
           required: delivery,
@@ -346,30 +358,10 @@ function Details({ strings, orderTypes, lines, total, onBack, onSubmit }) {
 }
 
 function Status({ strings, order, onAgain }) {
-  const [title, text] = strings.status[order.status];
   return (
     <>
       <div className="tmm-order-body">
-        <div className="tmm-order-status" role="status">
-          <h3>{title}</h3>
-          <p>{text}</p>
-          {order.owner_note ? (
-            <p className="tmm-order-reply">
-              <span>{strings.reply}</span>
-              {order.owner_note}
-            </p>
-          ) : null}
-        </div>
-        <ul className="tmm-order-lines">
-          {order.items.map((item, i) => (
-            <li key={i}>
-              <span>
-                {item.quantity} × {item.name}
-              </span>
-              <span className="tmm-order-price">{formatCents(item.unit_cents * item.quantity)}</span>
-            </li>
-          ))}
-        </ul>
+        <OrderStatus strings={strings} order={order} />
       </div>
       <div className="tmm-order-foot">
         <Total strings={strings} cents={order.total_cents} />
