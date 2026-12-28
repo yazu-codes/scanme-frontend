@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { LocateFixed, Search } from "lucide-react";
+import { findGuest, whereToAllow } from "./locate";
 import { reverseGeocode, searchAddress } from "./orderingClient";
 
 // The map under the delivery address: asks the phone where the guest is, shows
@@ -15,6 +16,7 @@ const ATTRIBUTION =
 const START = { center: [42.7, 25.3], zoom: 6 }; // Bulgaria, until we know better
 const CLOSE = 17;
 const EXACT_M = 150;
+const NO_ANSWER_MS = 30000;
 const LOOKUP_DELAY_MS = 600; // wait until the pin rests
 
 const PIN =
@@ -23,22 +25,25 @@ const PIN =
 // address: the written address, for "find on the map"
 // point:   { lat, lng } or null
 // stale:   the address no longer belongs to the point
-export default function DeliveryMap({ strings, address, point, stale, onMove, onFound, onChoose }) {
+// onAsk:   whether to ask for the location without a press of the button
+export default function DeliveryMap({ strings, address, point, stale, onAsk, onMove, onFound, onChoose }) {
   const boxRef = useRef(null);
   const mapRef = useRef(null); // { L, map, marker }
   const [mapState, setMapState] = useState("loading"); // loading | ready | failed
-  const [locating, setLocating] = useState(false);
   const [message, setMessage] = useState(null); // a key of strings.map
   const [searching, setSearching] = useState(false);
   const [places, setPlaces] = useState([]);
   const [area, setArea] = useState(null); // roughly where the guest is
   const alive = useRef(true);
   const lookup = useRef(null);
+  const silence = useRef(null);
+  const attempt = useRef(0);
   const pointRef = useRef(point);
   pointRef.current = point;
 
   const move = useCallback(
     (next, chosen) => {
+      attempt.current += 1; // an answer from the phone comes too late now
       setPlaces([]);
       setMessage(null);
       onMove(next, chosen);
@@ -57,46 +62,44 @@ export default function DeliveryMap({ strings, address, point, stale, onMove, on
   const moveRef = useRef(move);
   moveRef.current = move;
 
-  const locate = useCallback(() => {
-    if (!navigator.geolocation) {
-      setMessage("unavailable");
-      return;
+  const locate = useCallback(async () => {
+    attempt.current += 1;
+    const mine = attempt.current;
+    const outdated = () => !alive.current || mine !== attempt.current;
+    setMessage("waiting");
+    // Some browsers never answer when their question is ignored. The answer
+    // still counts if it comes later.
+    clearTimeout(silence.current);
+    silence.current = setTimeout(() => {
+      if (!outdated()) setMessage((now) => (now === "waiting" ? "unavailable" : now));
+    }, NO_ANSWER_MS);
+    try {
+      const { lat, lng, accuracy } = await findGuest();
+      if (outdated()) return;
+      if (accuracy > EXACT_M) {
+        // Computers often only know the town. Show it, but leave the exact
+        // place to the guest.
+        setArea({ lat, lng });
+        setMessage("rough");
+        return;
+      }
+      moveRef.current({ lat, lng }, false);
+    } catch (err) {
+      if (!outdated()) setMessage(err.message);
     }
-    setLocating(true);
-    setMessage(null);
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        if (!alive.current) return;
-        setLocating(false);
-        const here = { lat: coords.latitude, lng: coords.longitude };
-        if (coords.accuracy > EXACT_M) {
-          // Computers often only know the town. Show it, but leave the exact
-          // place to the guest.
-          setArea(here);
-          setMessage("rough");
-          return;
-        }
-        moveRef.current(here, false);
-      },
-      (err) => {
-        if (!alive.current) return;
-        setLocating(false);
-        setMessage(err.code === err.PERMISSION_DENIED ? "denied" : "unavailable");
-      },
-      { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
-    );
   }, []);
 
   useEffect(() => {
     alive.current = true;
-    // Choosing delivery is what asks for the location, but only once: coming
-    // back to this step keeps the pin.
-    if (!pointRef.current) locate();
+    // Choosing delivery is what asks for the location, but only once: after
+    // that it's the button.
+    if (!pointRef.current && onAsk()) locate();
     return () => {
       alive.current = false;
       clearTimeout(lookup.current);
+      clearTimeout(silence.current);
     };
-  }, [locate]);
+  }, [locate, onAsk]);
 
   useEffect(() => {
     let map = null;
@@ -147,6 +150,7 @@ export default function DeliveryMap({ strings, address, point, stale, onMove, on
   }, [mapState, point, stale]);
 
   async function find() {
+    attempt.current += 1; // the guest means the address they wrote
     setSearching(true);
     setPlaces([]);
     setMessage(null);
@@ -166,9 +170,9 @@ export default function DeliveryMap({ strings, address, point, stale, onMove, on
   return (
     <div className="tmm-order-map-block">
       <div className="tmm-order-map-tools">
-        <button type="button" onClick={locate} disabled={locating}>
+        <button type="button" className={point ? undefined : "is-first"} onClick={locate}>
           <LocateFixed size={17} aria-hidden="true" />
-          {locating ? text.locating : text.locate}
+          {text.locate}
         </button>
         <button type="button" onClick={find} disabled={searching || address.trim().length < 3}>
           <Search size={17} aria-hidden="true" />
@@ -177,7 +181,15 @@ export default function DeliveryMap({ strings, address, point, stale, onMove, on
       </div>
 
       <div aria-live="polite">
-        {message ? <p className="tmm-order-muted">{text[message]}</p> : null}
+        {message === "denied" ? (
+          <div className="tmm-order-notice">
+            <strong>{text.denied}</strong>
+            <p>{text.allow[whereToAllow(window.navigator)]}</p>
+            <p>{text.otherwise}</p>
+          </div>
+        ) : message ? (
+          <p className="tmm-order-notice">{text[message]}</p>
+        ) : null}
         {stale ? <p className="tmm-order-muted">{text.stale}</p> : null}
       </div>
 

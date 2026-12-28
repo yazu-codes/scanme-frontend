@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import Ornament from "./Ornament";
-import { parseAllergens } from "../../../core";
+import { AddToOrder, parseAllergens } from "../../../core";
 import { formatEuro, splitWeight } from "../utils";
 
 function CloseIcon() {
@@ -103,6 +103,7 @@ export default function DishModal({ item, open, onClose, strings }) {
               <div className="nr-modal-price">
                 <span className="nr-modal-price-label">{strings.price}</span>
                 <span className="nr-modal-price-value">{formatEuro(item.price)}</span>
+                <AddToOrder item={item} />
               </div>
             </div>
           </>

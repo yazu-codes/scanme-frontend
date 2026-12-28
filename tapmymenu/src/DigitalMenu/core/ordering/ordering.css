@@ -65,6 +65,8 @@
   line-height: 1.4;
   text-align: left;
   outline: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 @media (min-width: 640px) {
@@ -75,6 +77,32 @@
     height: min(92vh, 760px);
     border-radius: 18px;
   }
+}
+
+/* The keyboard is open: the overlay is only as tall as what's left of the
+   screen (useKeyboardRoom), and that goes to the form. */
+.is-typing .tmm-order-sheet {
+  height: 100%;
+  border-radius: 0;
+}
+
+.is-typing .tmm-order-head {
+  padding-block: 0.15rem;
+}
+
+.is-typing .tmm-order-foot {
+  padding-block: 0.4rem;
+}
+
+.is-typing .tmm-order-foot .tmm-order-main {
+  min-height: 2.75rem;
+  margin-top: 0;
+}
+
+.is-typing .tmm-order-foot .tmm-order-total,
+.is-typing .tmm-order-foot .tmm-order-link,
+.is-typing .tmm-order-latest {
+  display: none;
 }
 
 .tmm-order-sheet,
@@ -239,6 +267,85 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* --- +/− on the theme's own dishes: drawn in the text colour around it --- */
+.tmm-add {
+  position: relative; /* over a description that reaches under it */
+  z-index: 1;
+  flex: 0 0 auto;
+  display: inline-flex;
+  vertical-align: middle;
+  cursor: default;
+}
+
+.tmm-add.is-under {
+  float: right;
+  align-self: flex-end; /* where floats don't work */
+  margin: 0.45rem 0 0.35rem 0.75rem;
+}
+
+:has(> .tmm-add.is-under) {
+  display: flow-root !important; /* some themes' cards are flex columns */
+}
+
+/* The price stays next to it. */
+:has(+ .tmm-add:not(.is-under, .tmm-add-panel)) {
+  margin-left: auto;
+}
+
+.tmm-add.tmm-add-panel {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+}
+
+.tmm-add .tmm-order-stepper {
+  gap: 0.1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.tmm-add .tmm-order-icon {
+  position: relative;
+  width: 2.25rem;
+  height: 2.25rem;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  border: 1.5px solid currentColor;
+  color: inherit;
+  box-shadow: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* quick taps add, they don't zoom */
+}
+
+/* Bigger to the finger than to the eye. */
+.tmm-add .tmm-order-icon::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.tmm-add .tmm-order-icon:active {
+  opacity: 0.6;
+}
+
+.tmm-add .tmm-order-icon:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.tmm-order-sheet .tmm-order-icon {
+  touch-action: manipulation;
+}
+
+.tmm-add .tmm-order-stepper > span {
+  min-width: 1.5rem;
+}
+
 .tmm-order-lines li {
   display: flex;
   justify-content: space-between;
@@ -367,6 +474,26 @@
   color: var(--tmm-dock-muted, #6b6b6b);
 }
 
+/* --- between the new order and the ones underway --- */
+.tmm-order-sheet .tmm-order-latest,
+.tmm-order-earlier {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-bottom: 1px solid var(--tmm-dock-line, rgba(0, 0, 0, 0.12));
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.tmm-order-earlier {
+  padding-inline: 0;
+}
+
 /* --- delivery map --- */
 .tmm-order-map-block {
   margin-top: 0.6rem;
@@ -390,6 +517,25 @@
   border-radius: 10px;
   background: transparent;
   font-size: 0.92rem;
+}
+
+.tmm-order-sheet .tmm-order-map-tools .is-first {
+  border-color: transparent;
+  background: var(--tmm-dock-fg, #1a1a1a);
+  color: var(--tmm-dock-bg, #fdfcf9);
+  font-weight: 600;
+}
+
+.tmm-order-notice {
+  margin: 0.6rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--tmm-dock-muted, rgba(0, 0, 0, 0.5));
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.tmm-order-notice p {
+  margin: 0.4rem 0 0;
 }
 
 .tmm-order-map-block .tmm-order-muted {

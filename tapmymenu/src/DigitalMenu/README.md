@@ -55,6 +55,12 @@ accordion and ignores the menu's configured colors entirely).
 4. Register it in `themes/index.js`.
 5. Use it: `<DigitalMenu urlname="..." theme="yourTheme" />`.
 
+Menus can take orders. Put `<AddToOrder item={item} />` (from `core`) on the
+theme's dish card or row and in its dish details: it shows the +/− there, and
+nothing on menus that don't take orders. In rows with no room next to the name,
+place it right after the name-and-price line with `under`. The order button and
+its sheet come by themselves.
+
 You should never need to touch `core/` to build a new theme. If a theme needs
 a new piece of *derived data* (not styling), that logic belongs in `core/`
 so every theme benefits from it — themes should only ever consume core, not

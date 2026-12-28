@@ -5,6 +5,9 @@ import useOrderStatus from "./useOrderStatus";
 
 const MAX_QUANTITY = 50; // the service's limit
 const KEEP_ORDER_MS = 12 * 60 * 60 * 1000;
+const KEEP_EARLIER = 3;
+
+export const isOver = (order) => ["delivered", "rejected", "cancelled"].includes(order.status);
 
 // Storage can be unavailable (private mode, blocked): then things last until
 // the page is closed.
@@ -29,18 +32,26 @@ function readActiveOrder(key) {
   return saved && saved.id && Date.now() - saved.at < KEEP_ORDER_MS ? saved.id : null;
 }
 
-// The guest's cart and their latest order for one menu. Both are kept on their
-// phone, so they survive a reload and a language switch.
-export default function useOrdering({ urlname, categories, itemsByCategory, categoryOrder }) {
+function readEarlier(key) {
+  const saved = read("localStorage", key);
+  return Array.isArray(saved) ? saved.filter((o) => o && o.id && Date.now() - o.at < KEEP_ORDER_MS) : [];
+}
+
+// The guest's cart and their orders for one menu. All are kept on their phone,
+// so they survive a reload and a language switch. `order` is the latest one;
+// `earlier` are orders that were still on their way when they ordered again.
+export default function useOrdering({ enabled, urlname, categories, itemsByCategory, categoryOrder }) {
   const cartKey = `tmm-cart:${urlname}`;
   const orderKey = `tmm-order:${urlname}`;
+  const earlierKey = `tmm-orders-earlier:${urlname}`;
   const attemptKey = `tmm-order-attempt:${urlname}`;
 
   const [quantities, setQuantities] = useState(() => read("localStorage", cartKey) || {});
   // The total the service answered with when it differs from the menu on screen.
   const [newTotal, setNewTotal] = useState(null);
   const [orderId, setOrderId] = useState(() => readActiveOrder(orderKey));
-  const { order, setOrder, problem } = useOrderStatus(orderId);
+  const [earlier, setEarlier] = useState(() => readEarlier(earlierKey));
+  const { order, setOrder, problem } = useOrderStatus(enabled ? orderId : null);
   const sending = useRef(false);
 
   useEffect(() => write("localStorage", cartKey, quantities), [cartKey, quantities]);
@@ -95,6 +106,11 @@ export default function useOrdering({ urlname, categories, itemsByCategory, cate
 
       const placed = await placeOrder({ ...body, request_id: attempt.id });
       write("sessionStorage", attemptKey, null);
+      if (order && !isOver(order) && order.id !== placed.id) {
+        const before = [{ id: order.id, at: Date.now() }, ...earlier].slice(0, KEEP_EARLIER);
+        write("localStorage", earlierKey, before);
+        setEarlier(before);
+      }
       write("localStorage", orderKey, { id: placed.id, at: Date.now() });
       setOrder(placed);
       setOrderId(placed.id);
@@ -119,5 +135,5 @@ export default function useOrdering({ urlname, categories, itemsByCategory, cate
     setOrder(null);
   }, [orderKey, setOrder]);
 
-  return { groups, lines, quantities, count, total, change, submit, order, closeOrder };
+  return { groups, lines, quantities, count, total, change, submit, order, earlier, closeOrder };
 }

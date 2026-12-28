@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Allergens, CloseIcon, InfoIcon, OriginalName, formatEuro, splitWeight } from "../../shared/menuKit";
+import { AddToOrder } from "../../../core";
 import HeartButton from "./Heart";
 
 function ShareIcon() {
@@ -185,6 +186,7 @@ export default function Feed({
                       {weight ? <span className="cv-weight">{weight}</span> : null}
                       <Allergens allergens={item.allergens} className="cv-allergens" />
                     </div>
+                    <AddToOrder item={item} />
                   </div>
                   <div className="cv-reel-rail">
                     <div className="cv-rail-item">

@@ -8,6 +8,8 @@ export { default as useMenuData } from "./hooks/useMenuData";
 export { default as useGroupedMenuItems } from "./hooks/useGroupedMenuItems";
 export { default as useDocumentMeta } from "./hooks/useDocumentMeta";
 
+export { default as AddToOrder } from "./ordering/AddToOrder";
+
 export * from "./utils";
 export * from "./domHelpers";
 export * from "./constants";

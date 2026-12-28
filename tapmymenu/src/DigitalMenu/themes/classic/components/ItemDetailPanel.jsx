@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { formatPrice, parseAllergens } from "../../../core";
+import { AddToOrder, formatPrice, parseAllergens } from "../../../core";
 import AllergenTag from "./AllergenTag";
 
 function PanelImagePlaceholder() {
@@ -106,6 +106,7 @@ export default function ItemDetailPanel({ item, open, onClose }) {
                 <h2 className="dm-panel-name">{item.name}</h2>
                 <span className="dm-panel-price">€{formatPrice(item.price)}</span>
               </div>
+              <AddToOrder item={item} className="tmm-add-panel" />
 
               {item.description ? (
                 <p className="dm-panel-description">{item.description}</p>

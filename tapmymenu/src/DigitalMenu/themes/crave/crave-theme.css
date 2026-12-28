@@ -1434,3 +1434,11 @@
     background: linear-gradient(90deg, var(--mk-surface), transparent 30%, transparent 70%, var(--mk-surface));
   }
 }
+
+/* +/− on a photo card, on the heart's line and clear of it. */
+.cv-card-body .tmm-add {
+  margin-top: 0.7em;
+}
+.cv-reel-info .tmm-add {
+  margin-top: 0.9em;
+}

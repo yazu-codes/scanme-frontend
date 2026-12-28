@@ -1,5 +1,5 @@
 import React from "react";
-import { formatPrice, parseAllergens } from "../../../core";
+import { AddToOrder, formatPrice, parseAllergens } from "../../../core";
 import AllergenTag from "./AllergenTag";
 
 function ItemImagePlaceholder() {
@@ -62,6 +62,7 @@ export default function MenuItemCard({ item, onSelect }) {
           <h3 className="dm-item-name">{item.name}</h3>
           <span className="dm-item-price">€{formatPrice(item.price)}</span>
         </div>
+        <AddToOrder item={item} under />
 
         {item.description ? (
           <p className="dm-item-description">{item.description}</p>

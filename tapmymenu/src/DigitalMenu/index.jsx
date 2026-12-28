@@ -4,6 +4,7 @@ import themes from "./themes";
 import { ChatModeProvider, DishOpenerProvider, chatModeFor } from "./core/menuChat/ChatMode";
 import useMenuChat from "./core/menuChat/useMenuChat";
 import DockedChat from "./core/menuChat/DockedChat";
+import { OrderingProvider } from "./core/ordering/OrderingContext";
 import OrderWidget from "./core/ordering/OrderWidget";
 import { ORDERING_API_BASE } from "./core/ordering/orderingClient";
 
@@ -58,21 +59,23 @@ export default function DigitalMenu({ urlname, theme = "luxury" }) {
     enabled: chatMode === "docked",
   });
 
+  const takesOrders = Boolean(menuData.status === "ready" && menuData.menu?.order_types?.length && canOrder());
+
   return (
     <ChatModeProvider value={chatMode}>
       <DishOpenerProvider value={dishOpener}>
-        <Theme {...menuData} />
-        {chat.available && menuData.status === "ready" ? <DockedChat chat={chat} /> : null}
-        {menuData.status === "ready" && menuData.menu?.order_types?.length && canOrder() ? (
-          <OrderWidget
-            key={menuData.urlname}
-            urlname={menuData.urlname}
-            orderTypes={menuData.menu.order_types}
-            categories={menuData.categories}
-            itemsByCategory={menuData.itemsByCategory}
-            categoryOrder={menuData.config.category_order}
-          />
-        ) : null}
+        <OrderingProvider
+          key={menuData.urlname}
+          enabled={takesOrders}
+          urlname={menuData.urlname}
+          categories={menuData.categories}
+          itemsByCategory={menuData.itemsByCategory}
+          categoryOrder={menuData.config.category_order}
+        >
+          <Theme {...menuData} />
+          {chat.available && menuData.status === "ready" ? <DockedChat chat={chat} /> : null}
+          {takesOrders ? <OrderWidget orderTypes={menuData.menu.order_types} /> : null}
+        </OrderingProvider>
       </DishOpenerProvider>
     </ChatModeProvider>
   );

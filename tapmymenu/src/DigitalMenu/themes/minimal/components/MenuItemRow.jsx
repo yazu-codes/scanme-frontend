@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { formatPrice, parseAllergens } from "../../../core";
+import { AddToOrder, formatPrice, parseAllergens } from "../../../core";
 
 // No slide-in panel here — details expand inline. Local, per-row state
 // only; nothing shared, nothing to plumb up to the theme root.
@@ -24,6 +24,7 @@ export default function MenuItemRow({ item }) {
         <span className="dmm-item-leader" aria-hidden="true" />
         <span className="dmm-item-price">€{formatPrice(item.price)}</span>
       </button>
+      <AddToOrder item={item} under />
 
       {expanded ? (
         <div className="dmm-item-details">

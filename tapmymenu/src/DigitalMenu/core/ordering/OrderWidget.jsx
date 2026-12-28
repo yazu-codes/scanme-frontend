@@ -1,30 +1,37 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Minus, Plus, ShoppingBag, X } from "lucide-react";
+import { ChevronRight, ShoppingBag, X } from "lucide-react";
 import "./ordering.css";
 import { getLocaleCookie } from "../cookieUtils";
 import useBackToClose from "../hooks/useBackToClose";
 import useThemeLook from "../hooks/useThemeLook";
+import { Stepper } from "./AddToOrder";
 import { formatCents, matchesSearch, toCents } from "./cart";
 import DeliveryMap from "./DeliveryMap";
 import { choosePlace, deliveryFields, EMPTY_DELIVERY, foundAddress, movePoint, typeAddress } from "./deliveryPoint";
 import { statusKey } from "./orderSteps";
 import OrderStatus, { Total } from "./OrderStatus";
 import STRINGS from "./strings";
-import useOrdering from "./useOrdering";
+import { useSharedOrdering } from "./OrderingContext";
+import useKeyboardRoom from "./useKeyboardRoom";
+import { isOver } from "./useOrdering";
+
+const EMPTY = { name: "", phone: "", table: "", room: "", note: "" };
 
 // Ordering, under any theme: a button at the bottom of the screen that opens a
 // sheet to pick dishes, say where to bring them and follow the order. It takes
-// its colours and typeface from the theme (useThemeLook), so no theme has to
-// know about it. DigitalMenu/index.jsx only renders it when the place accepts
-// orders.
-export default function OrderWidget({ urlname, orderTypes, categories, itemsByCategory, categoryOrder }) {
+// its colours and typeface from the theme (useThemeLook). The themes' part is
+// the +/− on their dishes (AddToOrder). DigitalMenu/index.jsx only renders this
+// when the place accepts orders, inside OrderingProvider.
+export default function OrderWidget({ orderTypes }) {
   const strings = STRINGS[getLocaleCookie() === "bg" ? "bg" : "en"];
   const { look, covered } = useThemeLook();
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const buttonRef = useRef(null);
-  const ordering = useOrdering({ urlname, categories, itemsByCategory, categoryOrder });
+  // What the guest has filled in, for when they close the sheet to add a dish.
+  const draft = useRef({ type: orderTypes[0], customer: EMPTY, place: EMPTY_DELIVERY, asked: false });
+  const ordering = useSharedOrdering();
   const { groups, order, count, total } = ordering;
 
   if (groups.length === 0 && !order) return null;
@@ -41,7 +48,7 @@ export default function OrderWidget({ urlname, orderTypes, categories, itemsByCa
       >
         <ShoppingBag size={19} aria-hidden="true" />
         <span aria-live="polite">
-          {order ? strings.short[statusKey(order)] : count ? `${strings.order} (${count}) ${formatCents(total)}` : strings.order}
+          {count ? `${strings.order} (${count}) ${formatCents(total)}` : order ? strings.short[statusKey(order)] : strings.order}
         </span>
       </button>
       {open
@@ -51,6 +58,7 @@ export default function OrderWidget({ urlname, orderTypes, categories, itemsByCa
               strings={strings}
               orderTypes={orderTypes}
               ordering={ordering}
+              draft={draft}
               onClose={close}
               returnFocus={buttonRef}
             />,
@@ -61,13 +69,27 @@ export default function OrderWidget({ urlname, orderTypes, categories, itemsByCa
   );
 }
 
-function OrderSheet({ look, strings, orderTypes, ordering, onClose, returnFocus }) {
-  const { order, count, total } = ordering;
-  const [step, setStep] = useState("dishes");
+function OrderSheet({ look, strings, orderTypes, ordering, draft, onClose, returnFocus }) {
+  const { order, count } = ordering;
+  // Dishes that were added on the menu come first, then the order underway.
+  const [step, setStep] = useState(count > 0 ? "details" : null);
   const [error, setError] = useState(null);
   const sheetRef = useRef(null);
 
+  const room = useKeyboardRoom();
+  const typing = Boolean(room);
+
   useBackToClose(true, onClose);
+
+  // Keep the field the guest is typing in between the title and the keyboard.
+  useEffect(() => {
+    const field = document.activeElement;
+    const body = typing && field && field.closest(".tmm-order-body");
+    if (!body) return;
+    const { top, height } = field.getBoundingClientRect();
+    const box = body.getBoundingClientRect();
+    body.scrollTop += top + height / 2 - (box.top + box.height / 2);
+  }, [typing]);
 
   // The docked chat steps aside and the page behind doesn't scroll.
   useEffect(() => {
@@ -108,10 +130,16 @@ function OrderSheet({ look, strings, orderTypes, ordering, onClose, returnFocus 
     };
   }, [onClose, returnFocus]);
 
-  const view = order ? "status" : step === "details" && count > 0 ? "details" : "dishes";
+  let view = step || (order ? "status" : "dishes");
+  if (view === "status" && !order) view = "dishes";
+  if (view === "details" && count === 0) view = "dishes";
 
   return (
-    <div className="tmm-order-overlay" style={look || undefined} onClick={onClose}>
+    <div
+      className={`tmm-order-overlay${typing ? " is-typing" : ""}`}
+      style={{ ...look, ...(room ? { ...room, bottom: "auto" } : null) }}
+      onClick={onClose}
+    >
       <div
         className="tmm-order-sheet"
         ref={sheetRef}
@@ -128,6 +156,14 @@ function OrderSheet({ look, strings, orderTypes, ordering, onClose, returnFocus 
           </button>
         </div>
 
+        {order && view !== "status" ? (
+          <button type="button" className="tmm-order-latest" onClick={() => setStep("status")}>
+            <span>
+              {strings.latest}: <strong>{strings.short[statusKey(order)]}</strong>
+            </span>
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+        ) : null}
         {error && view !== "status" ? (
           <p className="tmm-order-error" role="alert">
             {error}
@@ -148,8 +184,8 @@ function OrderSheet({ look, strings, orderTypes, ordering, onClose, returnFocus 
           <Details
             strings={strings}
             orderTypes={orderTypes}
-            lines={ordering.lines}
-            total={total}
+            ordering={ordering}
+            draft={draft}
             onBack={() => {
               setError(null);
               setStep("dishes");
@@ -158,7 +194,8 @@ function OrderSheet({ look, strings, orderTypes, ordering, onClose, returnFocus 
               setError(null);
               try {
                 await ordering.submit(type, customer);
-                setStep("dishes");
+                draft.current = { ...draft.current, customer: { ...draft.current.customer, note: "" } };
+                setStep("status");
               } catch (err) {
                 const message = strings.errors[err.code] || strings.errors.other;
                 setError(message(formatCents(err.details?.total_cents || 0)));
@@ -166,14 +203,24 @@ function OrderSheet({ look, strings, orderTypes, ordering, onClose, returnFocus 
             }}
           />
         ) : null}
-        {view === "status" ? <Status strings={strings} order={order} onAgain={ordering.closeOrder} /> : null}
+        {view === "status" ? (
+          <Status
+            strings={strings}
+            ordering={ordering}
+            onAgain={() => {
+              if (isOver(order)) ordering.closeOrder();
+              setError(null);
+              setStep(count > 0 ? "details" : "dishes");
+            }}
+          />
+        ) : null}
       </div>
     </div>
   );
 }
 
 function Dishes({ strings, ordering, onNext }) {
-  const { groups, quantities, change, count, total } = ordering;
+  const { groups, count, total } = ordering;
   const [query, setQuery] = useState("");
   const found = groups
     .map((group) => ({ ...group, items: group.items.filter((item) => matchesSearch(item, query)) }))
@@ -196,41 +243,16 @@ function Dishes({ strings, ordering, onNext }) {
           <section key={category}>
             <h3>{category}</h3>
             <ul>
-              {items.map((item) => {
-                const quantity = quantities[item.id] || 0;
-                return (
-                  <li key={item.id} className="tmm-order-dish">
-                    <div className="tmm-order-dish-text">
-                      <span>{item.name}</span>
-                      {item.description ? <small>{item.description}</small> : null}
-                      <span className="tmm-order-price">{formatCents(toCents(item.price))}</span>
-                    </div>
-                    <div className="tmm-order-stepper">
-                      {quantity > 0 ? (
-                        <>
-                          <button
-                            type="button"
-                            className="tmm-order-icon"
-                            onClick={() => change(item, -1)}
-                            aria-label={strings.remove(item.name)}
-                          >
-                            <Minus size={17} />
-                          </button>
-                          <span aria-live="polite">{quantity}</span>
-                        </>
-                      ) : null}
-                      <button
-                        type="button"
-                        className="tmm-order-icon"
-                        onClick={() => change(item, 1)}
-                        aria-label={strings.add(item.name)}
-                      >
-                        <Plus size={17} />
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
+              {items.map((item) => (
+                <li key={item.id} className="tmm-order-dish">
+                  <div className="tmm-order-dish-text">
+                    <span>{item.name}</span>
+                    {item.description ? <small>{item.description}</small> : null}
+                    <span className="tmm-order-price">{formatCents(toCents(item.price))}</span>
+                  </div>
+                  <Stepper item={item} strings={strings} {...ordering} />
+                </li>
+              ))}
             </ul>
           </section>
         ))}
@@ -245,12 +267,20 @@ function Dishes({ strings, ordering, onNext }) {
   );
 }
 
-const EMPTY = { name: "", phone: "", table: "", room: "", note: "" };
-
-function Details({ strings, orderTypes, lines, total, onBack, onSubmit }) {
-  const [type, setType] = useState(orderTypes[0]);
-  const [customer, setCustomer] = useState(EMPTY);
-  const [place, setPlace] = useState(EMPTY_DELIVERY);
+function Details({ strings, orderTypes, ordering, draft, onBack, onSubmit }) {
+  const { lines, total } = ordering;
+  const [type, setType] = useState(draft.current.type);
+  const [customer, setCustomer] = useState(draft.current.customer);
+  const [place, setPlace] = useState(draft.current.place);
+  useEffect(() => {
+    draft.current = { ...draft.current, type, customer, place };
+  }, [draft, type, customer, place]);
+  // The first time delivery is chosen asks for the location, later the button.
+  const onAsk = useCallback(() => {
+    const first = !draft.current.asked;
+    draft.current.asked = true;
+    return first;
+  }, [draft]);
   const onMove = useCallback((point, chosen) => setPlace((p) => movePoint(p, point, chosen)), []);
   const onFound = useCallback((point, address) => setPlace((p) => foundAddress(p, point, address)), []);
   const onChoose = useCallback((found) => setPlace((p) => choosePlace(p, found)), []);
@@ -295,12 +325,13 @@ function Details({ strings, orderTypes, lines, total, onBack, onSubmit }) {
     <form className="tmm-order-form" onSubmit={submit}>
       <div className="tmm-order-body">
         <ul className="tmm-order-lines">
-          {lines.map(({ item, quantity, cents }) => (
-            <li key={item.id}>
-              <span>
-                {quantity} × {item.name}
-              </span>
-              <span className="tmm-order-price">{formatCents(cents)}</span>
+          {lines.map(({ item, cents }) => (
+            <li key={item.id} className="tmm-order-dish">
+              <div className="tmm-order-dish-text">
+                <span>{item.name}</span>
+                <span className="tmm-order-price">{formatCents(cents)}</span>
+              </div>
+              <Stepper item={item} strings={strings} {...ordering} />
             </li>
           ))}
         </ul>
@@ -327,6 +358,7 @@ function Details({ strings, orderTypes, lines, total, onBack, onSubmit }) {
               address={place.address}
               point={place.point}
               stale={place.stale}
+              onAsk={onAsk}
               onMove={onMove}
               onFound={onFound}
               onChoose={onChoose}
@@ -358,19 +390,24 @@ function Details({ strings, orderTypes, lines, total, onBack, onSubmit }) {
   );
 }
 
-function Status({ strings, order, onAgain }) {
+function Status({ strings, ordering, onAgain }) {
+  const { order, earlier, count } = ordering;
   return (
     <>
       <div className="tmm-order-body">
         <OrderStatus strings={strings} order={order} />
+        {earlier.map(({ id }) => (
+          <a key={id} className="tmm-order-earlier" href={`/order/${id}`} target="_blank" rel="noopener noreferrer">
+            {strings.earlier}
+            <ChevronRight size={18} aria-hidden="true" />
+          </a>
+        ))}
       </div>
       <div className="tmm-order-foot">
         <Total strings={strings} cents={order.total_cents} />
-        {order.status !== "pending" ? (
-          <button type="button" className="tmm-order-main" onClick={onAgain}>
-            {strings.again}
-          </button>
-        ) : null}
+        <button type="button" className="tmm-order-main" onClick={onAgain}>
+          {count > 0 ? strings.toCart(count) : strings.again}
+        </button>
       </div>
     </>
   );

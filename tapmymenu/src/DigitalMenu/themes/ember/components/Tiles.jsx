@@ -1,5 +1,6 @@
 import React, { memo } from "react";
 import { CategoryIcon, formatEuro, pressable, splitWeight } from "../../shared/menuKit";
+import { AddToOrder } from "../../../core";
 import { flavourNotes, levelCode } from "../utils";
 
 // A level on the level-select screen: code, picture (first dish photo
@@ -72,6 +73,7 @@ export const ItemTile = memo(function ItemTile({ item, n, iconKey, shisha, onOpe
       ) : null}
       <span className="em-tile-foot">
         <span className="em-price">{formatEuro(item.price)}</span>
+        <AddToOrder item={item} />
       </span>
     </article>
   );

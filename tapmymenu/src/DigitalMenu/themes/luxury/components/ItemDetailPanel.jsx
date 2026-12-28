@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 // import { motion } from "framer-motion";
-import { formatPrice, parseAllergens } from "../../../core";
+import { AddToOrder, formatPrice, parseAllergens } from "../../../core";
 import AllergenTag from "./AllergenTag";
 
 function PanelImagePlaceholder() {
@@ -108,6 +108,7 @@ export default function ItemDetailPanel({ item, open, onClose }) {
                 <h2 className="dml-panel-name">{item.name}</h2>
                 <span className="dml-panel-price">€{formatPrice(item.price)}</span>
               </div>
+              <AddToOrder item={item} className="tmm-add-panel" />
 
               {item.description ? (
                 <p className="dml-panel-description">{item.description}</p>

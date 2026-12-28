@@ -10,6 +10,7 @@ import {
   splitWeight,
   visibleItems,
 } from "../../shared/menuKit";
+import { AddToOrder } from "../../../core";
 import { CrossRow } from "./Stitches";
 
 // A dish as in the reference: bold name, price on the right in the
@@ -29,6 +30,7 @@ const Dish = memo(function Dish({ item, withThumb, onSelect }) {
           <h4 className="st-dish-name">{item.name}</h4>
           <span className="st-price">{formatEuro(item.price)}</span>
         </div>
+        <AddToOrder item={item} under />
         <OriginalName item={item} className="st-orig" />
         {description || weight ? (
           <p className="st-dish-desc">

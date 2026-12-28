@@ -13,14 +13,22 @@ export class OrderingError extends Error {
   }
 }
 
+// A request can be left without any answer, for example when the phone goes to
+// sleep in the middle of it. Give up on it instead of waiting forever.
+const ANSWER_MS = 15000;
+
 async function request(path, options) {
   let res;
   let body;
+  const giveUp = new AbortController();
+  const timer = setTimeout(() => giveUp.abort(), ANSWER_MS);
   try {
-    res = await fetch(`${ORDERING_API_BASE}${path}`, options);
+    res = await fetch(`${ORDERING_API_BASE}${path}`, { cache: "no-store", ...options, signal: giveUp.signal });
     body = await res.json();
   } catch {
     throw new OrderingError("network");
+  } finally {
+    clearTimeout(timer);
   }
   if (!res.ok) throw new OrderingError(body.code || "network", body.details);
   return body;

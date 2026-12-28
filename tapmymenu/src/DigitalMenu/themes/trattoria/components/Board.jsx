@@ -10,6 +10,7 @@ import {
   splitWeight,
   visibleItems,
 } from "../../shared/menuKit";
+import { AddToOrder } from "../../../core";
 
 // A dish as in the reference: name in bold serif with the price on the
 // right, an italic description under it. With photos, a small 4:3 frame
@@ -23,6 +24,7 @@ const Dish = memo(function Dish({ item, withThumb, onSelect }) {
           <h4 className="tr-dish-name">{item.name}</h4>
           <span className="tr-price">{formatEuro(item.price)}</span>
         </div>
+        <AddToOrder item={item} under />
         <OriginalName item={item} className="tr-orig" />
         {description || weight ? (
           <p className="tr-dish-desc">

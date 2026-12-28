@@ -128,12 +128,14 @@
 }
 
 .dmm-item-name {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-weight: 500;
 }
 
 .dmm-item-leader {
-  flex: 1;
+  flex: 1 1 1rem;
   border-bottom: 1px dotted var(--dmm-hairline);
   margin-bottom: 0.35em;
 }

@@ -1,5 +1,6 @@
 import React from "react";
 import useReveal from "../hooks/useReveal";
+import { AddToOrder } from "../../../core";
 import { formatEuro, splitWeight } from "../utils";
 
 function activate(e, fn) {
@@ -44,6 +45,7 @@ export default function DishCard({ item, onSelect }) {
         <div className="nr-dish-foot">
           <span className="nr-dish-weight">{weight}</span>
           <span className="nr-price">{formatEuro(item.price)}</span>
+          <AddToOrder item={item} />
         </div>
       </div>
     </article>
@@ -71,6 +73,7 @@ export function DishRow({ item, onSelect }) {
         <h3 className="nr-row-name">{item.name}</h3>
         <span className="nr-price">{formatEuro(item.price)}</span>
       </div>
+      <AddToOrder item={item} under />
       {item.original_name ? (
         <p className="nr-orig" lang="bg">
           {item.original_name}

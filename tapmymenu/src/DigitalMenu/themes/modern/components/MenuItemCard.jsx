@@ -1,5 +1,5 @@
 import React from "react";
-import { formatPrice, parseAllergens } from "../../../core";
+import { AddToOrder, formatPrice, parseAllergens } from "../../../core";
 import AllergenTag from "./AllergenTag";
 
 export default function MenuItemCard({ item, onSelect }) {
@@ -36,6 +36,7 @@ export default function MenuItemCard({ item, onSelect }) {
             €{formatPrice(item.price)}
           </span>
         </div>
+        <AddToOrder item={item} under />
 
         {item.description ? (
           <p className="dml-item-description">

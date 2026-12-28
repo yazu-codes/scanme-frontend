@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { parseAllergens } from "../../../../core";
+import { AddToOrder, parseAllergens } from "../../../../core";
 import { formatEuro, splitWeight } from "../menuData";
 import { CloseIcon } from "./Icons";
 import CategoryIcon from "./CategoryIcon";
@@ -107,6 +107,7 @@ export default function DishModal({ item, open, onClose, strings, placeholder })
               <div className="mk-sheet-price">
                 <span className="mk-kicker">{strings.price}</span>
                 <span className="mk-sheet-price-value">{formatEuro(item.price)}</span>
+                <AddToOrder item={item} />
               </div>
             </div>
           </>

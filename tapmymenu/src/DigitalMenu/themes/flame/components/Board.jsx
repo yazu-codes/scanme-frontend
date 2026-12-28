@@ -9,6 +9,7 @@ import {
   splitWeight,
   visibleItems,
 } from "../../shared/menuKit";
+import { AddToOrder } from "../../../core";
 import Brush from "./Brush";
 
 // Photo dish: the whole photo floating on a glow (never cropped), then
@@ -24,6 +25,7 @@ const DishCard = memo(function DishCard({ item, onSelect }) {
         <div className="fl-card-head">
           <h4 className="fl-dish-name">{item.name}</h4>
           <span className="fl-price">{formatEuro(item.price)}</span>
+          <AddToOrder item={item} />
         </div>
         <OriginalName item={item} className="fl-orig" />
         {description || weight ? (
@@ -53,6 +55,7 @@ const DishLine = memo(function DishLine({ item, onSelect }) {
         <span className="fl-line-dots" aria-hidden="true" />
         <span className="fl-price">{formatEuro(item.price)}</span>
       </p>
+      <AddToOrder item={item} under />
     </article>
   );
 });

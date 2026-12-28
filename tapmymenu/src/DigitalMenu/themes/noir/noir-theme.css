@@ -1146,6 +1146,20 @@
   margin-top: 20px;
 }
 
+/* With +/− (menus that take orders): on the right, next to both lines. */
+.nr-modal-price:has(.tmm-add) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.nr-modal-price .tmm-add {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.nr-modal-price .nr-modal-price-value {
+  margin-left: 0 !important;
+}
+
 .nr-modal-price-label {
   font-size: 0.58em;
   letter-spacing: 0.16em;

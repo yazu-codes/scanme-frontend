@@ -10,6 +10,7 @@ import {
   splitWeight,
   visibleItems,
 } from "../../shared/menuKit";
+import { AddToOrder } from "../../../core";
 
 // One dish as a diner price-list line: name · dotted leader · price, then
 // the original name (translated menus), size and a one-line description.
@@ -30,6 +31,7 @@ const Line = memo(function Line({ item, withThumb, onSelect }) {
           <span className="dn-dots" aria-hidden="true" />
           <span className="dn-price">{formatEuro(item.price)}</span>
         </div>
+        <AddToOrder item={item} under />
         <OriginalName item={item} className="dn-orig" />
         {weight || description ? (
           <p className="dn-line-sub">

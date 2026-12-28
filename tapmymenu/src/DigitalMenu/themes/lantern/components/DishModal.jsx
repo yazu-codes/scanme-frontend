@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { parseAllergens } from "../../../core";
+import { AddToOrder, parseAllergens } from "../../../core";
 import { formatEuro, splitWeight } from "../utils";
 import { CloseIcon } from "./Icons";
 import { BowlOrnament } from "./Ornaments";
@@ -99,6 +99,7 @@ export default function DishModal({ item, open, onClose, strings }) {
               <div className="ln-sheet-price">
                 <span className="ln-kicker">{strings.price}</span>
                 <span className="ln-sheet-price-value">{formatEuro(item.price)}</span>
+                <AddToOrder item={item} />
               </div>
             </div>
           </>

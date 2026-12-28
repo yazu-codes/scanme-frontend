@@ -10,6 +10,7 @@ import {
   splitWeight,
   visibleItems,
 } from "../../shared/menuKit";
+import { AddToOrder } from "../../../core";
 import { Squiggle } from "./Doodles";
 
 // A dish the reference's way: bold name with the price on the right,
@@ -24,6 +25,7 @@ const Dish = memo(function Dish({ item, withThumb, onSelect }) {
           <h4 className="tl-dish-name">{item.name}</h4>
           <span className="tl-price">{formatEuro(item.price)}</span>
         </div>
+        <AddToOrder item={item} under />
         <OriginalName item={item} className="tl-orig" />
         {description || weight ? (
           <p className="tl-dish-desc">

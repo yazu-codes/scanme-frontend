@@ -10,6 +10,7 @@ import {
   splitWeight,
   visibleItems,
 } from "../../shared/menuKit";
+import { AddToOrder } from "../../../core";
 import HeartButton from "./Heart";
 
 // Photo dish card: whole photo (4:3, never cropped), a tilted price
@@ -33,6 +34,7 @@ const Card = memo(function Card({ item, n, promo, data }) {
         <h4 className="cv-card-name">{item.name}</h4>
         <OriginalName item={item} className="cv-orig" />
         {weight ? <p className="cv-weight">{weight}</p> : null}
+        <AddToOrder item={item} />
       </div>
       <HeartButton
         on={on}
@@ -59,6 +61,7 @@ const Row = memo(function Row({ item, promo, data }) {
           <span className="cv-row-dots" aria-hidden="true" />
           <span className="cv-row-price">{formatEuro(item.price)}</span>
         </div>
+        <AddToOrder item={item} under />
         <OriginalName item={item} className="cv-orig" />
         {weight || description ? (
           <p className="cv-row-sub">

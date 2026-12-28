@@ -1,5 +1,5 @@
 import React, { memo } from "react";
-import { parseAllergens } from "../../../core";
+import { AddToOrder, parseAllergens } from "../../../core";
 import useReveal from "../hooks/useReveal";
 import { formatEuro, splitWeight } from "../utils";
 import { BowlOrnament } from "./Ornaments";
@@ -69,6 +69,7 @@ export const DishCard = memo(function DishCard({ item, onSelect }) {
             <AllergenPills allergens={allergens} />
           </div>
           <span className="ln-price">{formatEuro(item.price)}</span>
+          <AddToOrder item={item} />
         </div>
         {weight ? <p className="ln-meta">{weight}</p> : null}
         {description ? <p className="ln-card-desc">{description}</p> : null}
@@ -98,6 +99,7 @@ export const DishRow = memo(function DishRow({ item, onSelect }) {
         <span className="ln-row-dots" aria-hidden="true" />
         <span className="ln-price">{formatEuro(item.price)}</span>
       </div>
+      <AddToOrder item={item} under />
       {item.original_name ? (
         <p className="ln-orig" lang="bg">
           {item.original_name}
