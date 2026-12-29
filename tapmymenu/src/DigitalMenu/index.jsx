@@ -61,6 +61,17 @@ export default function DigitalMenu({ urlname, theme = "luxury" }) {
 
   const takesOrders = Boolean(menuData.status === "ready" && menuData.menu?.order_types?.length && canOrder());
 
+  // A menu that takes orders shows no slogan: guests order here, and slogans
+  // often say to call ("Call and order directly!"). Also in previews.
+  const ordersHere = Boolean(menuData.menu?.order_types?.length && ORDERING_API_BASE);
+  const themeData = useMemo(
+    () =>
+      ordersHere
+        ? { ...menuData, owner: { ...menuData.owner, menu_owner_slogan: "", menu_owner_slogan_en: "" } }
+        : menuData,
+    [menuData, ordersHere]
+  );
+
   return (
     <ChatModeProvider value={chatMode}>
       <DishOpenerProvider value={dishOpener}>
@@ -75,7 +86,7 @@ export default function DigitalMenu({ urlname, theme = "luxury" }) {
           itemsByCategory={menuData.itemsByCategory}
           categoryOrder={menuData.config.category_order}
         >
-          <Theme {...menuData} />
+          <Theme {...themeData} />
           {chat.available && menuData.status === "ready" ? <DockedChat chat={chat} /> : null}
           {takesOrders ? <OrderWidget /> : null}
         </OrderingProvider>

@@ -6,6 +6,7 @@
 // appear automatically. Wi-Fi details are never shown.
 
 const { esc, clean, meaningful } = require("./util");
+const { tagText, cuisineOf } = require("./ordering");
 
 // Venue type from the name (and slogan), first match wins.
 const TYPES = [
@@ -54,6 +55,8 @@ const STR = {
     cats: "категории",
     hours: "Работно време",
     open: "Вижте менюто →",
+    order: "Поръчайте онлайн →",
+    orderHours: { delivery: "Доставка", other: "Поръчки" },
     empty: "Списъкът с клиенти временно не може да се зареди. Опитайте отново след малко.",
     crumb: "Клиенти",
   },
@@ -69,6 +72,8 @@ const STR = {
     cats: "categories",
     hours: "Opening hours",
     open: "View the menu →",
+    order: "Order online →",
+    orderHours: { delivery: "Delivery", other: "Orders" },
     empty: "The client list can't be loaded right now. Please try again shortly.",
     crumb: "Clients",
   },
@@ -146,9 +151,12 @@ function clientsPage(lang, clients) {
 
   const cards = shown
     .map((c) => {
-      const slogan = lang === "en" && meaningful(c.sloganEn) ? clean(c.sloganEn) : meaningful(c.slogan) ? clean(c.slogan) : "";
+      // Clients that take orders (they come first, see server.js) show ordering instead of their slogan.
+      const orders = c.orders || null;
+      const slogan = orders ? "" : lang === "en" && meaningful(c.sloganEn) ? clean(c.sloganEn) : meaningful(c.slogan) ? clean(c.slogan) : "";
       const hours = /\d/.test(c.hours || "") ? clean(String(c.hours).replace(/\n+/g, " · ")) : "";
-      const type = venueType(c.name, c.slogan, lang);
+      const cuisine = cuisineOf(c.slug);
+      const type = cuisine ? cuisine.type[lang === "en" ? 1 : 0] : venueType(c.name, c.slogan, lang);
       const stats = c.stats && c.stats.items ? `${c.stats.items} ${s.items} · ${c.stats.cats.length} ${s.cats}` : "";
       const catsLine = c.stats && c.stats.cats.length ? c.stats.cats.slice(0, 4).join(", ") + (c.stats.cats.length > 4 ? "…" : "") : "";
       return (
@@ -160,11 +168,13 @@ function clientsPage(lang, clients) {
         (c.logo ? `<span class="tmm-client-logo"><img src="${esc(c.logo)}" alt="${esc(c.name)} logo" loading="lazy" decoding="async"></span>` : "") +
         `<span class="tmm-client-type">${esc(type)}</span>` +
         `<h2>${esc(c.name)}</h2>` +
+        (orders ? `<span class="tmm-order-tag">${esc(tagText(orders, lang))}</span>` : "") +
         (slogan ? `<p>${esc(slogan)}</p>` : "") +
         (stats ? `<p class="tmm-client-stats">${esc(stats)}</p>` : "") +
         (catsLine ? `<p>${esc(catsLine)}</p>` : "") +
         (hours ? `<p>${esc(s.hours)}: ${esc(hours)}</p>` : "") +
-        `<span class="tmm-client-go">${esc(s.open)}</span>` +
+        (orders ? `<p>${esc(s.orderHours[orders.delivery ? "delivery" : "other"])}: ${esc(orders.hours[lang] || orders.hours.bg)}</p>` : "") +
+        `<span class="tmm-client-go">${esc(orders ? s.order : s.open)}</span>` +
         "</div></a>"
       );
     })
