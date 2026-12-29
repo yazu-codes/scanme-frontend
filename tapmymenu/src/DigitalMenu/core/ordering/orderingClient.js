@@ -50,36 +50,39 @@ export function getOrder(id) {
   return request(`/orders/${encodeURIComponent(id)}`);
 }
 
-// Which map to show: { map: "osm" } or { map: "google", key }. Decided by the
-// service, so switching doesn't need a new version of this page.
-let mapConfig = null;
-export function getMapConfig() {
-  mapConfig =
-    mapConfig ||
-    request("/geocode/config").catch(() => {
-      mapConfig = null; // ask again next time
+// Which map to show, { map: "osm" } or { map: "google", key }, and whether there
+// are suggestions while typing (suggest). Decided by the service, so switching
+// doesn't need a new version of this page. menu: the restaurant's url name; the
+// service gets its streets ready.
+const mapConfigs = {};
+export function getMapConfig(menu) {
+  mapConfigs[menu] =
+    mapConfigs[menu] ||
+    request(`/geocode/config?${new URLSearchParams({ menu })}`).catch(() => {
+      delete mapConfigs[menu]; // ask again next time
       return { map: "osm" };
     });
-  return mapConfig;
+  return mapConfigs[menu];
 }
 
 // Places are { address, lat, lng, precision: "building" | "street" | "area" }.
-// map is the one on the page: Google's addresses only go with Google's map.
+// where: { menu, map }. Streets around that restaurant come first; map is the
+// one on the page, because Google's addresses only go with Google's map.
 // near: { lat, lng } to look there first, or null.
 
 // -> the place at a point, or null where there is no address.
-export async function reverseGeocode(map, { lat, lng }) {
-  return (await post("/geocode/reverse", { map, lat, lng })).place;
+export async function reverseGeocode(where, { lat, lng }) {
+  return (await post("/geocode/reverse", { ...where, lat, lng })).place;
 }
 
-export async function searchAddress(map, query, near) {
-  return (await post("/geocode/search", { map, query, lat: near?.lat, lng: near?.lng })).places;
+export async function searchAddress(where, query, near) {
+  return (await post("/geocode/search", { ...where, query, lat: near?.lat, lng: near?.lng })).places;
 }
 
-// While typing, with Google only: [{ id, address }]. session is one uuid from
-// the first letter until placeOf.
-export async function suggestAddresses(query, near, session) {
-  return (await post("/geocode/suggest", { query, session, lat: near?.lat, lng: near?.lng })).suggestions;
+// While typing. -> places, or with Google { id, address }: then placeOf has the
+// rest. session is one uuid from the first letter until placeOf.
+export async function suggestAddresses(where, query, near, session) {
+  return (await post("/geocode/suggest", { ...where, query, session, lat: near?.lat, lng: near?.lng })).suggestions;
 }
 
 export async function placeOf(id, session) {

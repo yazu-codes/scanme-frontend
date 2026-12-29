@@ -49,18 +49,28 @@ export function foundAddress(state, point, found) {
   return { ...state, found, stale: !state.chosen && !fits(state.address, found) };
 }
 
+const numbers = (text) => text.match(/\d+/g) || [];
+
 // A place was found for the address the guest wrote. picked: they chose it from
-// a list, so its full address replaces theirs, unless the map only knows the
-// street and theirs may have the number.
+// a list, so its full address replaces theirs, unless theirs has a number that
+// the map doesn't know.
 export function choosePlace(state, place, picked = false) {
+  const known = numbers(place.address);
+  const complete = numbers(state.address).every((n) => known.includes(n));
   return {
     ...state,
-    address: picked && place.precision === "building" ? place.address : state.address,
+    address: picked && complete ? place.address : state.address,
     point: { lat: place.lat, lng: place.lng },
     found: place.address,
     chosen: true,
     stale: false,
   };
+}
+
+// They picked a street or a district without a number: leave it ready for the
+// number to be written behind it, "ул. Пирин ".
+export function awaitNumber(state, place) {
+  return { ...state, address: `${place.address.split(",")[0]} ` };
 }
 
 const MAX_ADDRESS = 300; // the service's limit

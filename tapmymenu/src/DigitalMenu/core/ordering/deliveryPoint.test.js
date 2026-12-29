@@ -1,4 +1,5 @@
 import {
+  awaitNumber,
   beyondArea,
   choosePlace,
   clearPoint,
@@ -73,6 +74,7 @@ test("a place picked from the list replaces what was typed, unless the number wo
   expect(choosePlace(typed, building, true).address).toBe("ул. Пирин 5, Благоевград");
   expect(choosePlace(typed, building).address).toBe("пирин 5");
   expect(choosePlace(typed, street, true).address).toBe("пирин 5");
+  expect(choosePlace(typeAddress(EMPTY_DELIVERY, "пири"), street, true).address).toBe("ул. Пирин, Благоевград");
 });
 
 test("zooming far out takes the point away and keeps the address", () => {
@@ -88,4 +90,12 @@ test("warns outside the delivery area only", () => {
   expect(beyondArea(movePoint(located, home), undefined)).toBeNull();
   expect(beyondArea(EMPTY_DELIVERY, area)).toBeNull();
   expect(beyondArea({ ...movePoint(located, home), stale: true }, area)).toBeNull();
+});
+
+test("a street that was picked waits for its number", () => {
+  const street = { ...home, address: "ул. Пирин, Благоевград", precision: "street" };
+  const state = awaitNumber(choosePlace(typeAddress(EMPTY_DELIVERY, "пир"), street, true), street);
+  expect(state).toMatchObject({ address: "ул. Пирин ", point: home, stale: false });
+  // With the number the point isn't exact any more: it is looked up again.
+  expect(typeAddress(state, "ул. Пирин 5").stale).toBe(true);
 });

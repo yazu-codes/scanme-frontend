@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { History, LocateFixed, Search, X } from "lucide-react";
 import { createMap } from "./deliveryMaps";
 import {
+  awaitNumber,
   beyondArea,
   choosePlace,
   clearPoint,
@@ -32,6 +33,7 @@ import {
 
 const BULGARIA = { center: { lat: 42.7, lng: 25.3 }, zoom: 7 };
 const TOWN_ZOOM = 14;
+const AREA_ZOOM = 15;
 const STREET_ZOOM = 17;
 const DOOR_ZOOM = 18;
 const MIN_PIN_ZOOM = 14; // further out the pin could be anywhere in town
@@ -40,10 +42,10 @@ const FAIR_M = 30; // worse than this the guest should check the pin
 const SAVED_WITHIN_KM = 50; // an address in another town is of no use here
 const NO_ANSWER_MS = 30000;
 const LOOKUP_DELAY_MS = 600; // wait until the pin rests
-const TYPING_DELAY_MS = 300;
+const TYPING_DELAY_MS = 200;
 const LEAVE_DELAY_MS = 300; // a button that was tapped goes first
 const MIN_SEARCH = 5;
-const MIN_SUGGEST = 3;
+const MIN_SUGGEST = 2;
 
 const PIN = (
   <svg viewBox="0 0 32 42" width="32" height="42" aria-hidden="true">
@@ -57,14 +59,16 @@ const PIN = (
   </svg>
 );
 
+// menu:    the restaurant's url name
 // place, setPlace: the state of deliveryPoint.js
 // area:    where the restaurant is and how far it delivers, or nothing
 // onAsk:   whether to ask for the location without a press of the button
 // onSaved: the guest wants their last address again
-export default function DeliveryAddress({ strings, place, setPlace, area, onAsk, onSaved }) {
+export default function DeliveryAddress({ strings, menu, place, setPlace, area, onAsk, onSaved }) {
   const text = strings.map;
   const { address, point, stale } = place;
   const boxRef = useRef(null);
+  const inputRef = useRef(null);
   const mapRef = useRef(null);
   const [config, setConfig] = useState(null); // which map, see getMapConfig
   const [mapState, setMapState] = useState("loading"); // loading | ready | failed
@@ -72,6 +76,7 @@ export default function DeliveryAddress({ strings, place, setPlace, area, onAsk,
   const [message, setMessage] = useState(null); // { key of strings.map, value }
   const [searching, setSearching] = useState(false);
   const [choices, setChoices] = useState([]); // places or suggestions
+  const [typing, setTyping] = useState(false); // choices are for an unfinished address
   const [rough, setRough] = useState(null); // about where the guest is
   const [saved, setSaved] = useState(readDelivery);
 
@@ -84,7 +89,7 @@ export default function DeliveryAddress({ strings, place, setPlace, area, onAsk,
   const session = useRef(null);
   const searched = useRef(address); // no need to look it up again
   const latest = useRef();
-  latest.current = { place, area, rough, kind: config?.map };
+  latest.current = { place, area, rough, where: { menu, map: config?.map || "osm" } };
 
   const near = () => {
     const now = latest.current;
@@ -111,7 +116,7 @@ export default function DeliveryAddress({ strings, place, setPlace, area, onAsk,
       setPlace((p) => movePoint(p, next, chosen));
       later("lookup", LOOKUP_DELAY_MS, async () => {
         try {
-          const found = await reverseGeocode(latest.current.kind, next);
+          const found = await reverseGeocode(latest.current.where, next);
           if (!alive.current) return;
           setPlace((p) => {
             const filled = foundAddress(p, next, found ? found.address : "");
@@ -174,7 +179,7 @@ export default function DeliveryAddress({ strings, place, setPlace, area, onAsk,
     // Choosing delivery is what asks for the location, but only once, and not
     // when there is an address to offer: after that it's the button.
     if (!latest.current.place.point && !offerSaved && onAsk()) locate();
-    getMapConfig().then((found) => alive.current && setConfig(found));
+    getMapConfig(menu).then((found) => alive.current && setConfig(found));
     return () => {
       alive.current = false;
       if (locating.current) locating.current.abort();
@@ -210,7 +215,8 @@ export default function DeliveryAddress({ strings, place, setPlace, area, onAsk,
       if (gone) return;
       if (config.map === "google") {
         setMapState("loading");
-        setConfig({ map: "osm" });
+        // Ours has its own suggestions, if the restaurant is on the map.
+        setConfig({ map: "osm", suggest: Boolean(latest.current.area) });
       } else setMapState("failed"); // for example an old page after a new version
     };
     const now = latest.current;
@@ -274,7 +280,7 @@ export default function DeliveryAddress({ strings, place, setPlace, area, onAsk,
     searched.current = query;
     setSearching(true);
     try {
-      const found = await searchAddress(latest.current.kind, query, near());
+      const found = await searchAddress(latest.current.where, query, near());
       if (!alive.current || mine !== attempt.current) return;
       setSearching(false);
       const [first] = found;
@@ -284,7 +290,10 @@ export default function DeliveryAddress({ strings, place, setPlace, area, onAsk,
         mapRef.current?.show(first, TOWN_ZOOM, true);
         setMessage({ key: "areaOnly" });
       } else if (alike.length === 1) choose(first, false);
-      else setChoices(alike);
+      else {
+        setTyping(false);
+        setChoices(alike);
+      }
     } catch {
       if (!alive.current || mine !== attempt.current) return;
       setSearching(false);
@@ -298,8 +307,10 @@ export default function DeliveryAddress({ strings, place, setPlace, area, onAsk,
     if (query.length < MIN_SUGGEST) return;
     session.current = session.current || newRequestId();
     try {
-      const found = await suggestAddresses(query, near(), session.current);
-      if (alive.current && mine === attempt.current) setChoices(found);
+      const found = await suggestAddresses(latest.current.where, query, near(), session.current);
+      if (!alive.current || mine !== attempt.current) return;
+      setTyping(true);
+      setChoices(found);
     } catch {
       // They can still press the button.
     }
@@ -307,7 +318,19 @@ export default function DeliveryAddress({ strings, place, setPlace, area, onAsk,
 
   async function pick(choice) {
     if (!choice.id) {
+      const unfinished = typing && choice.needs_number;
       choose(choice, true);
+      if (unfinished) {
+        // Now the number: keep writing behind the street.
+        setMessage(null);
+        setPlace((p) => {
+          const next = awaitNumber(choice.precision === "area" ? clearPoint(p) : p, choice);
+          searched.current = next.address;
+          return next;
+        });
+        if (choice.precision === "area") mapRef.current?.show(choice, AREA_ZOOM, true);
+        inputRef.current?.focus();
+      }
       return;
     }
     interrupt();
@@ -326,7 +349,7 @@ export default function DeliveryAddress({ strings, place, setPlace, area, onAsk,
   function type(value) {
     interrupt();
     setPlace((p) => typeAddress(p, value));
-    if (config?.map === "google") later("suggest", TYPING_DELAY_MS, suggest);
+    if (config?.suggest) later("suggest", TYPING_DELAY_MS, suggest);
   }
 
   // They are done writing: put the pin there without another tap.
@@ -385,10 +408,11 @@ export default function DeliveryAddress({ strings, place, setPlace, area, onAsk,
         </label>
         <input
           id="tmm-order-address"
+          ref={inputRef}
           value={address}
           required
           maxLength={240}
-          autoComplete="street-address"
+          autoComplete={config?.suggest ? "off" : "street-address"}
           placeholder={text.placeholder}
           enterKeyHint="search"
           onChange={(e) => type(e.target.value)}
@@ -413,7 +437,7 @@ export default function DeliveryAddress({ strings, place, setPlace, area, onAsk,
 
       {choices.length > 0 ? (
         <div className="tmm-order-places">
-          {choices[0].id ? null : <p className="tmm-order-muted">{text.which}</p>}
+          {typing ? null : <p className="tmm-order-muted">{text.which}</p>}
           <ul aria-label={text.which}>
             {choices.map((choice) => (
               <li key={choice.id || choice.address}>

@@ -37,7 +37,7 @@ export function OrderingProvider({
     [canAdd, quantities, change, strings]
   );
   return (
-    <OrderingContext.Provider value={{ ...ordering, openTypes: open, laterTypes: later, deliveryArea }}>
+    <OrderingContext.Provider value={{ ...ordering, openTypes: open, laterTypes: later, deliveryArea, urlname }}>
       <DishContext.Provider value={dishes}>{children}</DishContext.Provider>
     </OrderingContext.Provider>
   );

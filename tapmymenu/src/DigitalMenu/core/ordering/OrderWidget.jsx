@@ -304,7 +304,7 @@ function Dishes({ strings, ordering, onNext }) {
 }
 
 function Details({ strings, ordering, draft, onBack, onSubmit }) {
-  const { lines, total, openTypes, laterTypes, deliveryArea } = ordering;
+  const { lines, total, openTypes, laterTypes, deliveryArea, urlname } = ordering;
   const [chosen, setType] = useState(draft.current.type);
   const type = openTypes.includes(chosen) ? chosen : openTypes[0];
   const [customer, setCustomer] = useState(draft.current.customer);
@@ -396,6 +396,7 @@ function Details({ strings, ordering, draft, onBack, onSubmit }) {
         {delivery ? (
           <DeliveryAddress
             strings={strings}
+            menu={urlname}
             place={place}
             setPlace={setPlace}
             area={deliveryArea}
