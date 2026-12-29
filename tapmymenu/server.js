@@ -51,6 +51,7 @@ const API_TIMEOUT = 4000;
 const { esc, clean, meaningful, truncate, ldJson, isHttpUrl } = require("./site/util");
 const { createSite } = require("./site");
 const { townOf } = require("./site/towns");
+const { orderingOf, cuisineOf, whereText, markClientLists } = require("./site/ordering");
 
 async function getJson(url) {
   const ctrl = new AbortController();
@@ -222,8 +223,9 @@ async function getMenu(slug) {
 }
 
 let ownersCache = { at: 0, owners: [] };
-// These clients come first (landing logo strip in every language, /clients), in this order;
-// everyone else keeps the API's order after them (the sort is stable).
+// Clients that take orders come first (landing logo strip in every language, /clients,
+// town pages), then these clients in this order; everyone else keeps the API's order
+// after them (the sorts are stable).
 const FEATURED_CLIENTS = ["babuch", "frame", "be-free", "jacks", "merul", "factory"];
 const featuredRank = (slug) => {
   const i = FEATURED_CLIENTS.indexOf(String(slug).toLowerCase());
@@ -246,6 +248,12 @@ async function getOwners() {
       }))
       .filter((o) => /^[a-z0-9][a-z0-9_-]*$/i.test(o.slug))
       .sort((a, b) => featuredRank(a.slug) - featuredRank(b.slug));
+    // Whether each one takes orders is only in its menu (the list doesn't say).
+    const menus = await Promise.allSettled(owners.map((o) => getMenu(o.slug)));
+    owners.forEach((o, i) => {
+      o.orders = menus[i].status === "fulfilled" ? orderingOf(menus[i].value) : null;
+    });
+    owners.sort((a, b) => Number(Boolean(b.orders)) - Number(Boolean(a.orders)));
     ownersCache = { at: Date.now(), owners };
   } catch (err) {
     console.error("client list:", err.message);
@@ -286,7 +294,11 @@ const priceOf = (item) => {
 function menuPage(slug, menu) {
   const owner = menu.menu_owner || {};
   const name = clean(owner.menu_owner_name) || slug;
-  const slogan = meaningful(owner.menu_owner_slogan) ? clean(owner.menu_owner_slogan) : "";
+  // Menus that take orders: everything is about ordering here, so no slogan
+  // (it often says to call, e.g. "Call and order directly!").
+  const orders = orderingOf(menu);
+  const cuisine = cuisineOf(slug);
+  const slogan = !orders && meaningful(owner.menu_owner_slogan) ? clean(owner.menu_owner_slogan) : "";
   const phone = clean(owner.menu_owner_phone);
   const logo = isHttpUrl(owner.menu_owner_logo_url) ? owner.menu_owner_logo_url.trim() : "";
   const cover = isHttpUrl(owner.menu_owner_place_background_url) ? owner.menu_owner_place_background_url.trim() : "";
@@ -299,16 +311,28 @@ function menuPage(slug, menu) {
   const town = townOf(slug);
   const t = town ? town.bg : "";
   // Venue first (what people search for), brand last; shortened so Google doesn't cut it (~60 chars).
+  // Menus that take orders lead with ordering: "Sakura – суши с доставка, Благоевград | поръчай онлайн".
+  const what = orders && (orders.delivery ? `${cuisine ? cuisine.bg : "поръчка"} с доставка` : "меню и поръчка онлайн");
   const title = [
+    ...(orders && t ? [`${name} – ${what}, ${t} | поръчай онлайн`, `${name} – ${what}, ${t} | TapMyMenu`, `${name} – ${what}, ${t}`] : []),
+    ...(orders ? [`${name} – ${what} | поръчай онлайн`, `${name} – ${what} | TapMyMenu`, `${name} – ${what}`] : []),
     ...(t ? [`${name} – меню и цени, ${t} | TapMyMenu`, `${name} – меню, ${t} | TapMyMenu`, `${name} – меню ${t}`] : []),
     `${name} – меню и цени | TapMyMenu`,
     `${name} – меню | TapMyMenu`,
     `${name} – меню и цени`,
   ].find((x, i, all) => x.length <= 60 || i === all.length - 1);
-  const generated =
-    `Менюто на ${name}${t ? ` в ${t}` : ""}` +
-    (cats.length ? `: ${cats.slice(0, 4).join(", ")}${cats.length > 4 ? " и още" : ""}` : "") +
-    `. ${count} предложения с цени – на вашия език, без приложение.`;
+  const catsText = cats.length ? `${cats.slice(0, 4).join(", ")}${cats.length > 4 ? " и още" : ""}` : "";
+  const orderText =
+    orders &&
+    (orders.delivery
+      ? `Поръчайте ${cuisine ? `${cuisine.bg} ` : ""}от ${name} с доставка${t ? ` в ${t}` : ""} направо от менюто – без обаждане и без приложение. Доставка: ${orders.hours.bg}.`
+      : `Поръчайте от ${name}${t ? ` в ${t}` : ""} ${whereText(orders, "bg")} направо от менюто – без приложение. Поръчки: ${orders.hours.bg}.`);
+  const generated = orders
+    ? // The categories only when they fit: the ordering hours must not be cut.
+      orderText + (catsText && orderText.length + catsText.length + 2 <= 160 ? ` ${catsText}.` : "")
+    : `Менюто на ${name}${t ? ` в ${t}` : ""}` +
+      (catsText ? `: ${catsText}` : "") +
+      `. ${count} предложения с цени – на вашия език, без приложение.`;
   const description = truncate(slogan ? `${slogan.replace(/[\s.!…]+$/u, "")}. ${generated}` : generated, 160);
 
   const venueId = `${url}#venue`;
@@ -325,7 +349,21 @@ function menuPage(slug, menu) {
         ...((cover || logo) && { image: cover || logo }),
         ...(logo && { logo }),
         address: { "@type": "PostalAddress", ...(town && { addressLocality: town.bg }), addressCountry: "BG" },
+        ...(cuisine && { servesCuisine: cuisine.schema }),
         hasMenu: { "@id": `${url}#menu` },
+        // Orders go through this page (the order button on the menu).
+        ...(orders && {
+          potentialAction: {
+            "@type": "OrderAction",
+            name: orders.delivery ? "Поръчка с доставка" : "Поръчка онлайн",
+            target: {
+              "@type": "EntryPoint",
+              urlTemplate: url,
+              inLanguage: "bg",
+              actionPlatform: ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"],
+            },
+          },
+        }),
       },
       {
         "@type": "Menu",
@@ -367,6 +405,7 @@ function menuPage(slug, menu) {
     '<main id="tmm-ssr">' +
     `<header><h1>${esc(name)}</h1>` +
     (slogan ? `<p>${esc(slogan)}</p>` : "") +
+    (orders ? orderBlock(name, t, cuisine, orders) : "") +
     (phone ? `<p>Телефон: <a href="tel:${esc(phone.replace(/[^\d+]/g, ""))}">${esc(phone)}</a></p>` : "") +
     "</header>" +
     groups
@@ -411,6 +450,22 @@ function menuPage(slug, menu) {
   );
 }
 
+// What a menu that takes orders says first, above the dishes.
+function orderBlock(name, town, cuisine, orders) {
+  const h = orders.delivery
+    ? `Поръчайте ${cuisine ? `${cuisine.bg} ` : ""}с доставка${town ? ` в ${town}` : ""}`
+    : `Поръчайте ${whereText(orders, "bg")}`;
+  return (
+    `<section class="order"><h2>${esc(h)}</h2>` +
+    `<p>Изберете от менюто на ${esc(name)} и поръчайте направо оттук – без обаждане и без приложение. ` +
+    "Виждате кога поръчката е приета и докъде е стигнала." +
+    (orders.delivery ? " Плащате при доставката." : " Плащате на място.") +
+    "</p>" +
+    `<p>${orders.delivery ? "Поръчки за доставка" : "Поръчки"}: ${esc(orders.hours.bg)}</p>` +
+    "</section>"
+  );
+}
+
 // ---------------------------------------------------------------- sitemap and llms.txt
 
 async function sitemap() {
@@ -452,7 +507,15 @@ async function llms() {
     base +
     "\n\n## Venues with a TapMyMenu digital menu\n" +
     "Each link opens the venue's current menu with prices (Bulgarian, translated on the page into the guest's language).\n" +
-    owners.map((o) => `- [${o.name || o.slug}](${SITE}/${o.slug})${o.slogan ? `: ${o.slogan}` : ""}`).join("\n") +
+    owners
+      .map((o) => {
+        const link = `- [${o.name || o.slug}](${SITE}/${o.slug})`;
+        if (!o.orders) return `${link}${o.slogan ? `: ${o.slogan}` : ""}`;
+        const cuisine = cuisineOf(o.slug);
+        const how = o.orders.delivery ? "for delivery" : `(${whereText(o.orders, "en")})`;
+        return `${link}: ${cuisine ? `${cuisine.en}; ` : ""}takes orders ${how} directly through this menu, ${o.orders.hours.en}`;
+      })
+      .join("\n") +
     "\n"
   );
 }
@@ -471,6 +534,16 @@ async function withLogos(html, lang) {
     `</ul><a class="tmm-logos-all" href="${clientsHref}">${lang === "en" ? "See all clients and their menus →" : "Вижте всички клиенти и менютата им →"}</a>` +
     "</div></section>";
   return html.replace('<div id="tmm-client-logos"></div>', strip);
+}
+
+// Town and segment pages list clients as plain HTML: those that take orders go
+// first there too, with a label.
+async function withOrdering(html) {
+  if (!html.includes('class="tmm-local-clients"')) return html;
+  const lang = (html.match(/<html lang="([a-z]+)"/) || [])[1];
+  if (lang !== "bg" && lang !== "en") return html;
+  const ordering = new Map((await getOwners()).filter((o) => o.orders).map((o) => [o.slug.toLowerCase(), o.orders]));
+  return markClientLists(html, ordering, lang);
 }
 
 // ---------------------------------------------------------------- static files
@@ -600,7 +673,8 @@ async function handle(req, res) {
   }
 
   const page = await site.handle(p);
-  if (page) return page.redirect ? redirect(res, page.redirect) : sendHtml(req, res, page.html, page.status, page.cache);
+  if (page && page.redirect) return redirect(res, page.redirect);
+  if (page) return sendHtml(req, res, await withOrdering(page.html), page.status, page.cache);
 
   const parts = p.split("/").filter(Boolean);
   if (parts.length === 1 && MENU_SLUG.test(parts[0]) && !path.extname(parts[0])) {

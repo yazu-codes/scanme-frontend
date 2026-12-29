@@ -81,6 +81,11 @@ Outside those hours there is no way to add dishes, only a notice with the next
 opening (`core/ordering/orderHours.js`). `scanme-ordering` refuses orders then,
 whatever the page shows.
 
+A menu that takes orders shows no slogan (`index.jsx` blanks it before the
+theme gets it): guests order on the page, and slogans often say to call. On the
+website such menus get ordering titles, descriptions and structured data and come
+first in client lists (`site/ordering.js`).
+
 The cart and the latest order live on the guest's phone, per menu. Every order
 also has its own page, `/order/<id>` (`core/ordering/OrderPage.jsx`), which the
 guest can save or share. It opens in a new tab once the order is sent; where the

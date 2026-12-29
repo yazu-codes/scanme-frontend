@@ -227,6 +227,9 @@ const PAGE_CSS = `
 #tmm-landing .tmm-prose ul.tmm-local-clients{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #tmm-landing .tmm-prose ul.tmm-local-clients li{margin:0;padding:14px 16px;border:1px solid var(--tmm-line);background:var(--tmm-card);font-size:16px}
 #tmm-landing .tmm-prose ul.tmm-local-clients a{text-decoration:none}
+/* clients that take orders */
+#tmm-landing .tmm-order-tag{display:inline-block;align-self:flex-start;margin:6px 0 2px;padding:3px 9px;border:1px solid var(--tmm-gold);color:var(--tmm-gold-light);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.4;vertical-align:middle}
+#tmm-landing .tmm-prose ul.tmm-local-clients .tmm-order-tag{margin:0 0 0 6px}
 @media (max-width:640px){#tmm-landing .tmm-prose ul.tmm-local-clients{grid-template-columns:1fr}}
 /* blog */
 #tmm-landing .tmm-posts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
