@@ -67,6 +67,8 @@ export default function DigitalMenu({ urlname, theme = "luxury" }) {
         <OrderingProvider
           key={menuData.urlname}
           enabled={takesOrders}
+          orderTypes={menuData.menu?.order_types}
+          orderHours={menuData.menu?.order_hours}
           urlname={menuData.urlname}
           categories={menuData.categories}
           itemsByCategory={menuData.itemsByCategory}
@@ -74,7 +76,7 @@ export default function DigitalMenu({ urlname, theme = "luxury" }) {
         >
           <Theme {...menuData} />
           {chat.available && menuData.status === "ready" ? <DockedChat chat={chat} /> : null}
-          {takesOrders ? <OrderWidget orderTypes={menuData.menu.order_types} /> : null}
+          {takesOrders ? <OrderWidget /> : null}
         </OrderingProvider>
       </DishOpenerProvider>
     </ChatModeProvider>

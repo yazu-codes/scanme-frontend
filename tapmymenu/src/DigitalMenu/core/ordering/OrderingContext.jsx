@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useMemo } from "react";
 import { getLocaleCookie } from "../cookieUtils";
 import STRINGS from "./strings";
+import useOrderHours from "./useOrderHours";
 import useOrdering from "./useOrdering";
 
 // One cart for the whole menu: the +/− on the dishes (AddToOrder, inside the
@@ -11,18 +12,30 @@ import useOrdering from "./useOrdering";
 const OrderingContext = createContext(null);
 const DishContext = createContext(null);
 
-// enabled: the place takes orders. Always rendered, also without orders, so
-// that the theme inside never has to start over.
-export function OrderingProvider({ enabled, urlname, categories, itemsByCategory, categoryOrder, children }) {
+// enabled: the place takes orders, during the orderHours of its orderTypes.
+// Always rendered, also without orders, so that the theme inside never has to
+// start over.
+export function OrderingProvider({
+  enabled,
+  orderTypes,
+  orderHours,
+  urlname,
+  categories,
+  itemsByCategory,
+  categoryOrder,
+  children,
+}) {
   const strings = STRINGS[getLocaleCookie() === "bg" ? "bg" : "en"];
   const ordering = useOrdering({ enabled, urlname, categories, itemsByCategory, categoryOrder });
+  const { open, later } = useOrderHours(orderTypes, orderHours);
   const { quantities, change } = ordering;
+  const canAdd = enabled && open.length > 0;
   const dishes = useMemo(
-    () => (enabled ? { quantities, change, strings } : null),
-    [enabled, quantities, change, strings]
+    () => (canAdd ? { quantities, change, strings } : null),
+    [canAdd, quantities, change, strings]
   );
   return (
-    <OrderingContext.Provider value={ordering}>
+    <OrderingContext.Provider value={{ ...ordering, openTypes: open, laterTypes: later }}>
       <DishContext.Provider value={dishes}>{children}</DishContext.Provider>
     </OrderingContext.Provider>
   );

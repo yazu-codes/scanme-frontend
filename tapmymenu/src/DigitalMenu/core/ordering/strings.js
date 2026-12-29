@@ -1,6 +1,20 @@
 const STRINGS = {
   bg: {
     order: "Поръчай",
+    // when: from openingText
+    opens: (when) => `Поръчки ${when}`,
+    closed: "В момента не приемаме поръчки.",
+    closedUntil: (when) => `В момента не приемаме поръчки. Отново ${when}. Избраните ястия ще останат тук.`,
+    // days: from today; day: 0 is Sunday
+    openingText: ({ days, day, time }) =>
+      `${
+        days === 0
+          ? ""
+          : days === 1
+          ? "утре "
+          : `${["в неделя", "в понеделник", "във вторник", "в сряда", "в четвъртък", "в петък", "в събота"][day]} `
+      }от ${time}`,
+    follow: "Отвори страницата на поръчката",
     title: "Вашата поръчка",
     close: "Затвори",
     search: "Търсене на ястие…",
@@ -96,6 +110,18 @@ const STRINGS = {
   },
   en: {
     order: "Order",
+    opens: (when) => `Orders ${when}`,
+    closed: "We're not taking orders right now.",
+    closedUntil: (when) => `We're not taking orders right now. We'll take them again ${when}. Your dishes will stay here.`,
+    openingText: ({ days, day, time }) =>
+      `${
+        days === 0
+          ? ""
+          : days === 1
+          ? "tomorrow "
+          : `on ${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][day]} `
+      }from ${time}`,
+    follow: "Open the order's page",
     title: "Your order",
     close: "Close",
     search: "Search for a dish…",

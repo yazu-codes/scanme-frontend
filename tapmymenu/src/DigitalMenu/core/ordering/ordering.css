@@ -33,6 +33,16 @@
   flex: 0 0 auto;
 }
 
+/* Outside the ordering hours: says when, and is not a button. */
+.tmm-order-btn.is-notice {
+  width: max-content;
+  margin: 0;
+  background: var(--tmm-dock-bg, #fdfcf9);
+  color: var(--tmm-dock-fg, #1a1a1a);
+  border-color: var(--tmm-dock-line, rgba(0, 0, 0, 0.12));
+  cursor: default;
+}
+
 .tmm-order-btn.is-covered {
   opacity: 0;
   visibility: hidden;
@@ -494,6 +504,12 @@
   padding-inline: 0;
 }
 
+.tmm-order-later {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 /* --- delivery map --- */
 .tmm-order-map-block {
   margin-top: 0.6rem;
@@ -653,10 +669,11 @@
   }
 }
 
-.tmm-order-page a.tmm-order-main {
+.tmm-order-sheet a.tmm-order-main {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   text-decoration: none;
 }
 

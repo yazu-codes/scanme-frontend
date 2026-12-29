@@ -83,7 +83,7 @@ export default function useOrdering({ enabled, urlname, categories, itemsByCateg
     setOrder(null);
   }, [problem, orderKey, setOrder]);
 
-  // Throws an OrderingError when the order wasn't accepted.
+  // -> the order. Throws an OrderingError when it wasn't accepted.
   async function submit(type, customer) {
     if (sending.current) return;
     sending.current = true;
@@ -116,6 +116,7 @@ export default function useOrdering({ enabled, urlname, categories, itemsByCateg
       setOrderId(placed.id);
       setQuantities({});
       setNewTotal(null);
+      return placed;
     } catch (err) {
       if (err.code === "price_changed") setNewTotal(err.details.total_cents);
       if (err.code === "items_unavailable") {

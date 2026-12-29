@@ -69,16 +69,22 @@ duplicate its logic.
 ## Ordering
 
 `core/ordering/` adds an order button and sheet next to any theme, like the
-docked chat. Themes don't need to know about it. It shows up only when both are
-true:
+docked chat; themes only place `<AddToOrder>` on their dishes. It shows up only
+when all of these are true:
 
 - `REACT_APP_ORDERING_API_BASE` is set at build time to the address of
   `scanme-ordering`
 - the menu's `order_types` (set by an admin in the dashboard) isn't empty
+- `order_hours` has times for them
+
+Outside those hours there is no way to add dishes, only a notice with the next
+opening (`core/ordering/orderHours.js`). `scanme-ordering` refuses orders then,
+whatever the page shows.
 
 The cart and the latest order live on the guest's phone, per menu. Every order
 also has its own page, `/order/<id>` (`core/ordering/OrderPage.jsx`), which the
-guest can save or share. Its address is private: keep it out of analytics.
+guest can save or share. It opens in a new tab once the order is sent; where the
+browser doesn't allow that, a button opens it. Its address is private: keep it out of analytics.
 
 For deliveries, `core/ordering/DeliveryMap.jsx` asks for the guest's location and
 shows a map. Addresses are looked up through `scanme-ordering`. The map pictures

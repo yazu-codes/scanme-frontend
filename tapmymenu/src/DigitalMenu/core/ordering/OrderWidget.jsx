@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronRight, ShoppingBag, X } from "lucide-react";
+import { ChevronRight, Clock, ExternalLink, ShoppingBag, X } from "lucide-react";
 import "./ordering.css";
 import { getLocaleCookie } from "../cookieUtils";
 import useBackToClose from "../hooks/useBackToClose";
@@ -9,8 +9,10 @@ import { Stepper } from "./AddToOrder";
 import { formatCents, matchesSearch, toCents } from "./cart";
 import DeliveryMap from "./DeliveryMap";
 import { choosePlace, deliveryFields, EMPTY_DELIVERY, foundAddress, movePoint, typeAddress } from "./deliveryPoint";
+import { openingFrom } from "./orderHours";
 import { statusKey } from "./orderSteps";
 import OrderStatus, { Total } from "./OrderStatus";
+import { openOrderTab, orderPath } from "./orderTab";
 import STRINGS from "./strings";
 import { useSharedOrdering } from "./OrderingContext";
 import useKeyboardRoom from "./useKeyboardRoom";
@@ -23,18 +25,32 @@ const EMPTY = { name: "", phone: "", table: "", room: "", note: "" };
 // its colours and typeface from the theme (useThemeLook). The themes' part is
 // the +/− on their dishes (AddToOrder). DigitalMenu/index.jsx only renders this
 // when the place accepts orders, inside OrderingProvider.
-export default function OrderWidget({ orderTypes }) {
+//
+// Outside the ordering hours there is a notice instead of the button. A guest
+// with an order underway still gets the button, to follow it.
+export default function OrderWidget() {
   const strings = STRINGS[getLocaleCookie() === "bg" ? "bg" : "en"];
   const { look, covered } = useThemeLook();
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const buttonRef = useRef(null);
   // What the guest has filled in, for when they close the sheet to add a dish.
-  const draft = useRef({ type: orderTypes[0], customer: EMPTY, place: EMPTY_DELIVERY, asked: false });
+  const draft = useRef({ type: null, customer: EMPTY, place: EMPTY_DELIVERY, asked: false });
   const ordering = useSharedOrdering();
-  const { groups, order, count, total } = ordering;
+  const { groups, order, openTypes, laterTypes, total } = ordering;
+  const closed = openTypes.length === 0;
+  const count = closed ? 0 : ordering.count;
 
   if (groups.length === 0 && !order) return null;
+  if (closed && !order && !open) {
+    if (laterTypes.length === 0) return null; // no hours set: not taking orders yet
+    return (
+      <p className={`tmm-order-btn is-notice${covered ? " is-covered" : ""}`} style={look || undefined}>
+        <Clock size={18} aria-hidden="true" />
+        <span>{strings.opens(strings.openingText(laterTypes[0].next))}</span>
+      </p>
+    );
+  }
 
   return (
     <>
@@ -56,7 +72,6 @@ export default function OrderWidget({ orderTypes }) {
             <OrderSheet
               look={look}
               strings={strings}
-              orderTypes={orderTypes}
               ordering={ordering}
               draft={draft}
               onClose={close}
@@ -69,10 +84,11 @@ export default function OrderWidget({ orderTypes }) {
   );
 }
 
-function OrderSheet({ look, strings, orderTypes, ordering, draft, onClose, returnFocus }) {
-  const { order, count } = ordering;
+function OrderSheet({ look, strings, ordering, draft, onClose, returnFocus }) {
+  const { order, count, openTypes, laterTypes } = ordering;
+  const closed = openTypes.length === 0;
   // Dishes that were added on the menu come first, then the order underway.
-  const [step, setStep] = useState(count > 0 ? "details" : null);
+  const [step, setStep] = useState(count > 0 && !closed ? "details" : null);
   const [error, setError] = useState(null);
   const sheetRef = useRef(null);
 
@@ -111,7 +127,7 @@ function OrderSheet({ look, strings, orderTypes, ordering, draft, onClose, retur
     const onKey = (e) => {
       if (e.key === "Escape") onClose();
       if (e.key !== "Tab") return;
-      const all = sheet.querySelectorAll("button:not(:disabled), input, textarea");
+      const all = sheet.querySelectorAll("button:not(:disabled), a[href], input, textarea");
       const first = all[0];
       const last = all[all.length - 1];
       const outside = !sheet.contains(document.activeElement) || document.activeElement === sheet;
@@ -133,6 +149,7 @@ function OrderSheet({ look, strings, orderTypes, ordering, draft, onClose, retur
   let view = step || (order ? "status" : "dishes");
   if (view === "status" && !order) view = "dishes";
   if (view === "details" && count === 0) view = "dishes";
+  if (view !== "status" && closed) view = "closed"; // also when it closes meanwhile
 
   return (
     <div
@@ -164,12 +181,21 @@ function OrderSheet({ look, strings, orderTypes, ordering, draft, onClose, retur
             <ChevronRight size={18} aria-hidden="true" />
           </button>
         ) : null}
-        {error && view !== "status" ? (
+        {error && (view === "dishes" || view === "details") ? (
           <p className="tmm-order-error" role="alert">
             {error}
           </p>
         ) : null}
 
+        {view === "closed" ? (
+          <div className="tmm-order-body">
+            <p role="status">
+              {laterTypes.length > 0
+                ? strings.closedUntil(strings.openingText(laterTypes[0].next))
+                : strings.closed}
+            </p>
+          </div>
+        ) : null}
         {view === "dishes" ? (
           <Dishes
             strings={strings}
@@ -183,7 +209,6 @@ function OrderSheet({ look, strings, orderTypes, ordering, draft, onClose, retur
         {view === "details" ? (
           <Details
             strings={strings}
-            orderTypes={orderTypes}
             ordering={ordering}
             draft={draft}
             onBack={() => {
@@ -192,11 +217,20 @@ function OrderSheet({ look, strings, orderTypes, ordering, draft, onClose, retur
             }}
             onSubmit={async (type, customer) => {
               setError(null);
+              const tab = openOrderTab(strings.sending);
               try {
-                await ordering.submit(type, customer);
+                const placed = await ordering.submit(type, customer);
+                tab.show(placed.id);
                 draft.current = { ...draft.current, customer: { ...draft.current.customer, note: "" } };
                 setStep("status");
               } catch (err) {
+                tab.close();
+                if (err.code === "ordering_closed") {
+                  // The page thought it was open: an old page or a wrong clock.
+                  const next = openingFrom(err.details.opens_at, new Date());
+                  setError(next ? strings.closedUntil(strings.openingText(next)) : strings.closed);
+                  return;
+                }
                 const message = strings.errors[err.code] || strings.errors.other;
                 setError(message(formatCents(err.details?.total_cents || 0)));
               }
@@ -267,9 +301,10 @@ function Dishes({ strings, ordering, onNext }) {
   );
 }
 
-function Details({ strings, orderTypes, ordering, draft, onBack, onSubmit }) {
-  const { lines, total } = ordering;
-  const [type, setType] = useState(draft.current.type);
+function Details({ strings, ordering, draft, onBack, onSubmit }) {
+  const { lines, total, openTypes, laterTypes } = ordering;
+  const [chosen, setType] = useState(draft.current.type);
+  const type = openTypes.includes(chosen) ? chosen : openTypes[0];
   const [customer, setCustomer] = useState(draft.current.customer);
   const [place, setPlace] = useState(draft.current.place);
   useEffect(() => {
@@ -336,10 +371,10 @@ function Details({ strings, orderTypes, ordering, draft, onBack, onSubmit }) {
           ))}
         </ul>
 
-        {orderTypes.length > 1 ? (
+        {openTypes.length > 1 ? (
           <fieldset className="tmm-order-types">
             <legend>{strings.how}</legend>
-            {orderTypes.map((t) => (
+            {openTypes.map((t) => (
               <label key={t} className={t === type ? "is-on" : undefined}>
                 <input type="radio" name="tmm-order-type" checked={t === type} onChange={() => setType(t)} />
                 {strings.types[t]}
@@ -347,6 +382,12 @@ function Details({ strings, orderTypes, ordering, draft, onBack, onSubmit }) {
             ))}
           </fieldset>
         ) : null}
+        {laterTypes.map(({ type: t, next }) => (
+          <p key={t} className="tmm-order-muted tmm-order-later">
+            <Clock size={16} aria-hidden="true" />
+            {strings.types[t]}: {strings.openingText(next)}
+          </p>
+        ))}
 
         {type === "table" ? field("table", { required: true, maxLength: 30 }) : null}
         {type === "room" ? field("room", { required: true, maxLength: 30 }) : null}
@@ -391,13 +432,13 @@ function Details({ strings, orderTypes, ordering, draft, onBack, onSubmit }) {
 }
 
 function Status({ strings, ordering, onAgain }) {
-  const { order, earlier, count } = ordering;
+  const { order, earlier, count, openTypes } = ordering;
   return (
     <>
       <div className="tmm-order-body">
         <OrderStatus strings={strings} order={order} />
         {earlier.map(({ id }) => (
-          <a key={id} className="tmm-order-earlier" href={`/order/${id}`} target="_blank" rel="noopener noreferrer">
+          <a key={id} className="tmm-order-earlier" href={orderPath(id)} target="_blank" rel="noopener noreferrer">
             {strings.earlier}
             <ChevronRight size={18} aria-hidden="true" />
           </a>
@@ -405,9 +446,15 @@ function Status({ strings, ordering, onAgain }) {
       </div>
       <div className="tmm-order-foot">
         <Total strings={strings} cents={order.total_cents} />
-        <button type="button" className="tmm-order-main" onClick={onAgain}>
-          {count > 0 ? strings.toCart(count) : strings.again}
-        </button>
+        <a className="tmm-order-main" href={orderPath(order.id)} target="_blank" rel="noopener noreferrer">
+          <ExternalLink size={18} aria-hidden="true" />
+          {strings.follow}
+        </a>
+        {openTypes.length > 0 ? (
+          <button type="button" className="tmm-order-link" onClick={onAgain}>
+            {count > 0 ? strings.toCart(count) : strings.again}
+          </button>
+        ) : null}
       </div>
     </>
   );

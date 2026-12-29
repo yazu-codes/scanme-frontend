@@ -9,7 +9,7 @@ const stop = (e) => e.stopPropagation();
 // The + (and − with the number once there is one) on a dish. Themes put it on
 // their cards, rows and dish details; it takes the text colour around it.
 // `under` puts it below the price, with the description beside it, for rows that
-// have no room next to the name. Renders nothing when the place doesn't take orders or the dish has no price.
+// have no room next to the name. Renders nothing when the place doesn't take orders now or the dish has no price.
 //
 // Cards open the dish when tapped, so taps and keys stay in here.
 export default function AddToOrder({ item, under, className }) {
