@@ -14,20 +14,38 @@ test("instructions fit the browser", () => {
 });
 
 describe("findGuest", () => {
-  afterEach(() => jest.restoreAllMocks());
-  const setUp = (answers, state, answerMs = 5000) => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+  });
+  const at = (accuracy, latitude = 42) => ({ latitude, longitude: 23, accuracy });
+  const place = (accuracy, lat = 42) => ({ lat, lng: 23, accuracy });
+
+  // watched: what the exact location answers, one after the other; asked: what
+  // the location without GPS does. Errors are { code }.
+  const setUp = ({ watched = [], asked, state, answerMs = 5000 }) => {
     let now = 0;
+    const calls = { cleared: 0, asked: 0, better: [] };
     jest.spyOn(Date, "now").mockImplementation(() => now);
-    const asked = [];
+    const answer = (a, ok, fail) => {
+      now += answerMs;
+      if (a.code) fail(a);
+      else ok({ coords: a });
+    };
     Object.defineProperty(navigator, "geolocation", {
       configurable: true,
       value: {
-        getCurrentPosition: (ok, fail, options) => {
-          asked.push(options.enableHighAccuracy);
-          const answer = answers.shift();
-          now += answerMs;
-          if (answer.code) fail(answer);
-          else ok({ coords: answer });
+        watchPosition: (ok, fail) => {
+          watched.forEach((a) => answer(a, ok, fail));
+          return 7;
+        },
+        clearWatch: (id) => {
+          expect(id).toBe(7);
+          calls.cleared += 1;
+        },
+        getCurrentPosition: (ok, fail) => {
+          calls.asked += 1;
+          answer(asked, ok, fail);
         },
       },
     });
@@ -35,30 +53,59 @@ describe("findGuest", () => {
       configurable: true,
       value: state ? { query: async () => ({ state }) } : undefined,
     });
-    return asked;
+    const stop = new AbortController();
+    calls.find = () => findGuest((p) => calls.better.push(p), stop.signal);
+    calls.stop = stop;
+    return calls;
   };
-  const here = { latitude: 42, longitude: 23, accuracy: 10 };
 
-  test("gives the position", async () => {
-    setUp([here]);
-    expect(await findGuest()).toEqual({ lat: 42, lng: 23, accuracy: 10 });
+  test("stops as soon as it is exact", async () => {
+    const calls = setUp({ watched: [at(12)] });
+    expect(await calls.find()).toEqual(place(12));
+    expect(calls.better).toEqual([place(12)]);
+    expect(calls.cleared).toBe(1);
   });
+
+  test("shows the first one and then only better ones", async () => {
+    const calls = setUp({ watched: [at(900), at(80, 42.1), at(300), at(9, 42.2)] });
+    expect(await calls.find()).toEqual(place(9, 42.2));
+    expect(calls.better).toEqual([place(900), place(80, 42.1), place(9, 42.2)]);
+  });
+
+  test("makes do with the best one after a while", async () => {
+    jest.useFakeTimers();
+    const calls = setUp({ watched: [at(900), at(60)] });
+    const found = calls.find();
+    jest.runOnlyPendingTimers();
+    expect(await found).toEqual(place(60));
+    expect(calls.cleared).toBe(1);
+  });
+
+  test("a guest who moves the pin meanwhile stops it", async () => {
+    const calls = setUp({ watched: [] });
+    const found = calls.find();
+    calls.stop.abort();
+    await expect(found).rejects.toThrow("stopped");
+    expect(calls.cleared).toBe(1);
+    expect(calls.asked).toBe(0);
+  });
+
   test("tries without GPS when that gives nothing", async () => {
-    const asked = setUp([{ code: 3 }, here]);
-    expect(await findGuest()).toEqual({ lat: 42, lng: 23, accuracy: 10 });
-    expect(asked).toEqual([true, false]);
+    const calls = setUp({ watched: [{ code: 3 }], asked: at(40) });
+    expect(await calls.find()).toEqual(place(40));
+    expect(calls.better).toEqual([place(40)]);
   });
+
   test("tells refused, closed and not found apart", async () => {
-    const asked = setUp([{ code: 1 }], "denied");
-    await expect(findGuest()).rejects.toThrow("denied");
-    expect(asked).toHaveLength(1);
-    setUp([{ code: 1 }], "prompt");
-    await expect(findGuest()).rejects.toThrow("dismissed");
-    setUp([{ code: 1 }], "prompt", 20); // refused before anybody could answer
-    await expect(findGuest()).rejects.toThrow("denied");
-    setUp([{ code: 1 }], null); // older iPhones have no permissions to look at
-    await expect(findGuest()).rejects.toThrow("denied");
-    setUp([{ code: 2 }, { code: 3 }]);
-    await expect(findGuest()).rejects.toThrow("unavailable");
+    const refused = { watched: [{ code: 1 }] };
+    const denied = setUp({ ...refused, state: "denied" });
+    await expect(denied.find()).rejects.toThrow("denied");
+    expect(denied.asked).toBe(0);
+    await expect(setUp({ ...refused, state: "prompt" }).find()).rejects.toThrow("dismissed");
+    // refused before anybody could answer
+    await expect(setUp({ ...refused, state: "prompt", answerMs: 20 }).find()).rejects.toThrow("denied");
+    // older iPhones have no permissions to look at
+    await expect(setUp(refused).find()).rejects.toThrow("denied");
+    await expect(setUp({ watched: [{ code: 2 }], asked: { code: 3 } }).find()).rejects.toThrow("unavailable");
   });
 });

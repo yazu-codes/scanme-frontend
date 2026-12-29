@@ -86,7 +86,13 @@ also has its own page, `/order/<id>` (`core/ordering/OrderPage.jsx`), which the
 guest can save or share. It opens in a new tab once the order is sent; where the
 browser doesn't allow that, a button opens it. Its address is private: keep it out of analytics.
 
-For deliveries, `core/ordering/DeliveryMap.jsx` asks for the guest's location and
-shows a map. Addresses are looked up through `scanme-ordering`. The map pictures
-come from OpenStreetMap; set `REACT_APP_MAP_TILES_URL` (`https://.../{z}/{x}/{y}.png`)
-to use another provider, for example when traffic grows.
+For deliveries, `core/ordering/DeliveryAddress.jsx` asks for the guest's location
+and shows a map that they move under a fixed pin. It opens at the restaurant when
+the menu has a `delivery_area` (set by an admin in the dashboard), and warns
+guests outside its radius. Addresses are looked up through `scanme-ordering`.
+
+That service also decides which map is shown (`GET /geocode/config`): OpenStreetMap,
+or Google once its keys are configured there, with suggestions while typing. Both
+are in `core/ordering/deliveryMaps.js`. If Google's can't load, OpenStreetMap is
+used. Set `REACT_APP_MAP_TILES_URL` (`https://.../{z}/{x}/{y}.png`) for other
+map pictures than openstreetmap.org's, for example when traffic grows.

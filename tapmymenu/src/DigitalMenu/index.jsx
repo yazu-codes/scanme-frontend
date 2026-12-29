@@ -69,6 +69,7 @@ export default function DigitalMenu({ urlname, theme = "luxury" }) {
           enabled={takesOrders}
           orderTypes={menuData.menu?.order_types}
           orderHours={menuData.menu?.order_hours}
+          deliveryArea={menuData.menu?.delivery_area}
           urlname={menuData.urlname}
           categories={menuData.categories}
           itemsByCategory={menuData.itemsByCategory}

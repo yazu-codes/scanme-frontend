@@ -1,4 +1,15 @@
-import { choosePlace, deliveryFields, EMPTY_DELIVERY, foundAddress, movePoint, typeAddress } from "./deliveryPoint";
+import {
+  beyondArea,
+  choosePlace,
+  clearPoint,
+  deliveryFields,
+  distanceKm,
+  EMPTY_DELIVERY,
+  foundAddress,
+  fullAddress,
+  movePoint,
+  typeAddress,
+} from "./deliveryPoint";
 
 const home = { lat: 42.1, lng: 23.1 };
 const work = { lat: 42.2, lng: 23.2 };
@@ -46,4 +57,35 @@ test("a late answer for an earlier point is ignored", () => {
 test("typing before the address is found keeps the guest's text", () => {
   const typed = typeAddress(movePoint(EMPTY_DELIVERY, work), "ул. Домашна 7");
   expect(deliveryFields(foundAddress(typed, work, "ул. Работна 1"))).toEqual({ address: "ул. Домашна 7" });
+});
+
+test("the entrance, floor and flat go on the same line, in Bulgarian", () => {
+  const state = { ...located, entrance: " Б ", floor: "3", apartment: "" };
+  expect(fullAddress(state)).toBe("ул. Работна 1, Благоевград, вх. Б, ет. 3");
+  expect(fullAddress({ ...state, entrance: "вх. Б", floor: "Етаж 3", apartment: "12" })).toMatch(/, вх\. Б, ет\. 3, ап\. 12$/);
+  expect(fullAddress({ ...state, address: "я".repeat(299) })).toHaveLength(300);
+});
+
+test("a place picked from the list replaces what was typed, unless the number would get lost", () => {
+  const typed = typeAddress(EMPTY_DELIVERY, "пирин 5");
+  const building = { ...home, address: "ул. Пирин 5, Благоевград", precision: "building" };
+  const street = { ...home, address: "ул. Пирин, Благоевград", precision: "street" };
+  expect(choosePlace(typed, building, true).address).toBe("ул. Пирин 5, Благоевград");
+  expect(choosePlace(typed, building).address).toBe("пирин 5");
+  expect(choosePlace(typed, street, true).address).toBe("пирин 5");
+});
+
+test("zooming far out takes the point away and keeps the address", () => {
+  expect(deliveryFields(clearPoint(located))).toEqual({ address: "ул. Работна 1, Благоевград" });
+});
+
+test("warns outside the delivery area only", () => {
+  const area = { ...work, radius_km: 5 };
+  expect(distanceKm(home, work)).toBeCloseTo(13.85, 1);
+  expect(beyondArea(located, area)).toBeNull();
+  expect(beyondArea(movePoint(located, home), area)).toBeCloseTo(13.85, 1);
+  expect(beyondArea(movePoint(located, home), { ...area, radius_km: 0 })).toBeNull();
+  expect(beyondArea(movePoint(located, home), undefined)).toBeNull();
+  expect(beyondArea(EMPTY_DELIVERY, area)).toBeNull();
+  expect(beyondArea({ ...movePoint(located, home), stale: true }, area)).toBeNull();
 });

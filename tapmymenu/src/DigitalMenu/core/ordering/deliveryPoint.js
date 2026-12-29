@@ -11,6 +11,9 @@ export const EMPTY_DELIVERY = {
   found: "", // the address the map gave for the point
   chosen: false, // the guest put the pin there, not their phone's location
   stale: false, // the address was changed by hand and no longer fits the point
+  entrance: "",
+  floor: "",
+  apartment: "",
 };
 
 const same = (text) => text.trim().toLowerCase();
@@ -29,6 +32,11 @@ export function movePoint(state, point, chosen = false) {
   return { ...state, point, stale: false, chosen };
 }
 
+// The map shows too much to point at a door.
+export function clearPoint(state) {
+  return { ...state, point: null, stale: false, chosen: false };
+}
+
 // The map found the address of a point. Never overwrites what the guest wrote,
 // only an empty field or what an earlier point had filled in.
 export function foundAddress(state, point, found) {
@@ -41,12 +49,55 @@ export function foundAddress(state, point, found) {
   return { ...state, found, stale: !state.chosen && !fits(state.address, found) };
 }
 
-// The guest picked a search result for the address they wrote.
-export function choosePlace(state, place) {
-  return { ...state, point: { lat: place.lat, lng: place.lng }, found: place.address, chosen: true, stale: false };
+// A place was found for the address the guest wrote. picked: they chose it from
+// a list, so its full address replaces theirs, unless the map only knows the
+// street and theirs may have the number.
+export function choosePlace(state, place, picked = false) {
+  return {
+    ...state,
+    address: picked && place.precision === "building" ? place.address : state.address,
+    point: { lat: place.lat, lng: place.lng },
+    found: place.address,
+    chosen: true,
+    stale: false,
+  };
+}
+
+const MAX_ADDRESS = 300; // the service's limit
+
+// The address as one line. In Bulgarian whatever the guest reads: it is for the
+// restaurant and its driver.
+export function fullAddress({ address, entrance, floor, apartment }) {
+  const inside = (label, value) => {
+    // Some write "вх. Б" in the field that is already called that.
+    const text = (value || "").replace(/^\s*(вход|вх|етаж|ет|апартамент|ап)(\.\s*|\s+)/i, "").trim();
+    return text && `${label} ${text}`;
+  };
+  return [address.trim(), inside("вх.", entrance), inside("ет.", floor), inside("ап.", apartment)]
+    .filter(Boolean)
+    .join(", ")
+    .slice(0, MAX_ADDRESS);
 }
 
 // What goes into the order.
-export function deliveryFields({ address, point, stale }) {
+export function deliveryFields(state) {
+  const { point, stale } = state;
+  const address = fullAddress(state);
   return point && !stale ? { address, lat: point.lat, lng: point.lng } : { address };
+}
+
+export function distanceKm(a, b) {
+  const rad = Math.PI / 180;
+  const h =
+    Math.sin(((b.lat - a.lat) * rad) / 2) ** 2 +
+    Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lng - a.lng) * rad) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+// How far outside the place's delivery area the order would go: the distance
+// from the place in km, or null when it is inside or nobody can tell.
+export function beyondArea({ point, stale }, area) {
+  if (!area || !area.radius_km || !point || stale) return null;
+  const km = distanceKm(area, point);
+  return km > area.radius_km ? km : null;
 }

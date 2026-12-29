@@ -13,12 +13,14 @@ const OrderingContext = createContext(null);
 const DishContext = createContext(null);
 
 // enabled: the place takes orders, during the orderHours of its orderTypes.
+// deliveryArea: { lat, lng, radius_km } of the place, or nothing.
 // Always rendered, also without orders, so that the theme inside never has to
 // start over.
 export function OrderingProvider({
   enabled,
   orderTypes,
   orderHours,
+  deliveryArea,
   urlname,
   categories,
   itemsByCategory,
@@ -35,7 +37,7 @@ export function OrderingProvider({
     [canAdd, quantities, change, strings]
   );
   return (
-    <OrderingContext.Provider value={{ ...ordering, openTypes: open, laterTypes: later }}>
+    <OrderingContext.Provider value={{ ...ordering, openTypes: open, laterTypes: later, deliveryArea }}>
       <DishContext.Provider value={dishes}>{children}</DishContext.Provider>
     </OrderingContext.Provider>
   );

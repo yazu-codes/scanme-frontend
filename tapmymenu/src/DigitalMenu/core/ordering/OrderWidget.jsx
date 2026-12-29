@@ -7,8 +7,9 @@ import useBackToClose from "../hooks/useBackToClose";
 import useThemeLook from "../hooks/useThemeLook";
 import { Stepper } from "./AddToOrder";
 import { formatCents, matchesSearch, toCents } from "./cart";
-import DeliveryMap from "./DeliveryMap";
-import { choosePlace, deliveryFields, EMPTY_DELIVERY, foundAddress, movePoint, typeAddress } from "./deliveryPoint";
+import DeliveryAddress from "./DeliveryAddress";
+import { deliveryFields, EMPTY_DELIVERY } from "./deliveryPoint";
+import { saveDelivery } from "./lastDelivery";
 import { openingFrom } from "./orderHours";
 import { statusKey } from "./orderSteps";
 import OrderStatus, { Total } from "./OrderStatus";
@@ -221,6 +222,7 @@ function OrderSheet({ look, strings, ordering, draft, onClose, returnFocus }) {
               try {
                 const placed = await ordering.submit(type, customer);
                 tab.show(placed.id);
+                if (type === "delivery") saveDelivery(draft.current);
                 draft.current = { ...draft.current, customer: { ...draft.current.customer, note: "" } };
                 setStep("status");
               } catch (err) {
@@ -302,7 +304,7 @@ function Dishes({ strings, ordering, onNext }) {
 }
 
 function Details({ strings, ordering, draft, onBack, onSubmit }) {
-  const { lines, total, openTypes, laterTypes } = ordering;
+  const { lines, total, openTypes, laterTypes, deliveryArea } = ordering;
   const [chosen, setType] = useState(draft.current.type);
   const type = openTypes.includes(chosen) ? chosen : openTypes[0];
   const [customer, setCustomer] = useState(draft.current.customer);
@@ -316,9 +318,10 @@ function Details({ strings, ordering, draft, onBack, onSubmit }) {
     draft.current.asked = true;
     return first;
   }, [draft]);
-  const onMove = useCallback((point, chosen) => setPlace((p) => movePoint(p, point, chosen)), []);
-  const onFound = useCallback((point, address) => setPlace((p) => foundAddress(p, point, address)), []);
-  const onChoose = useCallback((found) => setPlace((p) => choosePlace(p, found)), []);
+  const onSaved = useCallback((saved) => {
+    setPlace({ ...EMPTY_DELIVERY, ...saved.place });
+    setCustomer((c) => ({ ...c, name: c.name || saved.name || "", phone: c.phone || saved.phone || "" }));
+  }, []);
   const [sending, setSending] = useState(false);
   const alive = useRef(true);
   useEffect(() => {
@@ -336,12 +339,11 @@ function Details({ strings, ordering, draft, onBack, onSubmit }) {
         {name !== "note" && !props.required ? ` (${strings.optional})` : ""}
       </span>
       <input
-        value={name === "address" ? place.address : customer[name]}
+        value={customer[name]}
         onChange={(e) => {
           // Read now: the updater can run after the event is over.
           const { value } = e.target;
-          if (name === "address") setPlace((p) => typeAddress(p, value));
-          else setCustomer((c) => ({ ...c, [name]: value }));
+          setCustomer((c) => ({ ...c, [name]: value }));
         }}
         {...props}
       />
@@ -392,19 +394,14 @@ function Details({ strings, ordering, draft, onBack, onSubmit }) {
         {type === "table" ? field("table", { required: true, maxLength: 30 }) : null}
         {type === "room" ? field("room", { required: true, maxLength: 30 }) : null}
         {delivery ? (
-          <>
-            {field("address", { required: true, maxLength: 300, autoComplete: "street-address" })}
-            <DeliveryMap
-              strings={strings}
-              address={place.address}
-              point={place.point}
-              stale={place.stale}
-              onAsk={onAsk}
-              onMove={onMove}
-              onFound={onFound}
-              onChoose={onChoose}
-            />
-          </>
+          <DeliveryAddress
+            strings={strings}
+            place={place}
+            setPlace={setPlace}
+            area={deliveryArea}
+            onAsk={onAsk}
+            onSaved={onSaved}
+          />
         ) : null}
         {field("name", { required: delivery, maxLength: 100, autoComplete: "name" })}
         {field("phone", {
